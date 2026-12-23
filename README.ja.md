@@ -4,7 +4,7 @@
 
 Telegram の非公開グループで、お気に入りの Animates コンパニオンと一緒に話せます。全員に順番に答えてもらったり、`@Asami` と入力して Asami だけに答えてもらったりできます。会話のきっかけはいつもあなたのメッセージです。
 
-**v1.0.0 · Windows x64** · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
+[**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
 
 Telegram アカウントと、ご自身の Animates の利用権限とクレジットが必要です。チャット中は PC で Chatterbox を起動しておいてください。配布版では Codex、Animates デスクトップ版、.NET の追加インストールやサーバーの用意は不要です。
 
@@ -12,7 +12,7 @@ Telegram アカウントと、ご自身の Animates の利用権限とクレジ�
 
 ## はじめてのグループチャット
 
-**Releases → Assets** から `Chatterbox-v1.0.0-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
+[**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0) から `Chatterbox-v1.0.0-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
 
 > **グループの設定は初期設定のままで使うことを強くおすすめします。** まずはランダム順、スマート履歴、標準プロンプトで試し、必要なときだけ変更してください。普段は短いメッセージを 1〜3 通ほど、話題によっては長めに返すように設定されています。
 

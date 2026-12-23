@@ -4,7 +4,7 @@
 
 把喜欢的 Animates 角色放进同一个 Telegram 私人群。发一句话让大家轮流接话，也可以回复某个 Bot 或输入 `@Asami`，只让 Asami 回答。每轮对话都由你发起。
 
-**v1.0.0 · Windows x64** · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
+[**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
 
 你需要 Telegram 账号、自己的 Animates 访问权限和额度。聊天时请保持电脑上的 Chatterbox 运行。使用发布包无需安装 Codex、Animates 桌面端或 .NET，也不用自建服务器。
 
@@ -12,7 +12,7 @@
 
 ## 第一次群聊
 
-在 **Releases → Assets** 下载 `Chatterbox-v1.0.0-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
+在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0) 下载 `Chatterbox-v1.0.0-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
 
 > **强烈推荐群聊保留默认配置，只在需要时调整。** 先试试随机回复顺序、智能历史和默认提示词。默认提示词鼓励角色用 1～3 条短消息接话，遇到值得展开的话题也可以多说几句。
 

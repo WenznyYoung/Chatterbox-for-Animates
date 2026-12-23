@@ -4,7 +4,7 @@ English · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 Chat with several Animates Companions in one private Telegram group. Let everyone take a turn, reply to one bot, or type `@Asami` to hear from Asami alone. You start every round.
 
-**v1.0.0 · Windows x64** · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
+[**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
 
 You’ll need Telegram, Animates access and your own credits. Keep Chatterbox running on your PC. The Windows package works without Codex, the Animates desktop app, a separate .NET installation or your own server.
 
@@ -12,7 +12,7 @@ You’ll need Telegram, Animates access and your own credits. Keep Chatterbox ru
 
 ## Your first group
 
-Download `Chatterbox-v1.0.0-win-x64.zip` from **Releases → Assets**, extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
+Download `Chatterbox-v1.0.0-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
 
 > **We strongly recommend keeping the default group settings.** Try random order, Smart history and the built-in prompt first. Change a setting only when you need to. The default prompt encourages 1–3 short messages per turn. Longer replies still fit when the conversation calls for them.
 
@@ -145,17 +145,17 @@ Check the app status. Verify the group members, owner and bot usernames. If grou
 
 ## Build and check
 
-The 1.0.0 source targets .NET 8, which has [reached the end of support](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). These commands reproduce the local build from the repository root on Windows x64. Publishing the EXE alone does not package the third-party notices or guides.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) on Windows x64 to build from source. Version 1.0.0 was built with SDK 10.0.405 and includes the .NET 10.0.16 runtime. Run these commands from the repository root. Publishing the EXE alone does not package the third-party notices or guides.
 
 ```powershell
 dotnet restore ./app/Chatterbox.csproj --locked-mode
 dotnet build ./app/Chatterbox.csproj -c Release --no-restore
-dotnet ./app/bin/Release/net8.0-windows/win-x64/Chatterbox.dll --self-test
+dotnet ./app/bin/Release/net10.0-windows/win-x64/Chatterbox.dll --self-test
 dotnet run --project ./checks/Checks.csproj -c Release
 dotnet publish ./app/Chatterbox.csproj -c Release --no-restore -o ./dist/Chatterbox
 ```
 
-The self-test uses synthetic profiles and local HTTP handlers for both services. It writes its report and UI previews under a temporary test directory. Some SDK dependencies warn about untested .NET 8 compatibility. The separate `probe` project is a diagnostic tool only. Discord and groups with multiple humans are outside the scope of v1.
+The self-test uses synthetic profiles and local HTTP handlers for both services. It writes its report and UI previews under a temporary test directory. The separate `probe` project is a diagnostic tool only. Discord and groups with multiple humans are outside the scope of v1.
 
 ## License
 
