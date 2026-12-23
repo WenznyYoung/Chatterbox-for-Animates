@@ -9,6 +9,8 @@ folder = pathlib.Path(sys.argv[1])
 
 
 class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
     def log_message(self, *args):
         pass
 
@@ -68,4 +70,5 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(dict(ok=True, result=result))
 
 
+ThreadingHTTPServer.request_queue_size = 32
 ThreadingHTTPServer(("127.0.0.1", 8765), Handler).serve_forever()

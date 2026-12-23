@@ -23,7 +23,12 @@ sealed class Emulator() : DelegatingHandler(new SocketsHttpHandler { UseProxy=fa
         var json=await request.Content!.ReadAsStringAsync(ct);
         using var copy=new HttpRequestMessage(HttpMethod.Post,"http://10.0.2.2:8765/"+method)
             { Content=new StringContent(json,Encoding.UTF8,"application/json") };
-        return await base.SendAsync(copy,ct);
+        try { return await base.SendAsync(copy,ct); }
+        catch (HttpRequestException ex)
+        {
+            Android.Util.Log.Error("RelayCheck",$"{method} {ex.HttpRequestError} {ex.InnerException?.Message}");
+            throw;
+        }
     }
 }
 #endif

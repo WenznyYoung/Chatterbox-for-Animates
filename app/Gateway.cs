@@ -158,6 +158,17 @@ sealed class Gateway(Account account, HttpClient http, Action save)
 
     public async Task<RoomCheck> Verify(Group group, CancellationToken ct)
     {
+        try { return await CheckRoster(group,ct); }
+        catch (HttpRequestException) when (OperatingSystem.IsAndroid() && !ct.IsCancellationRequested)
+        {
+            // Mobile network changes may reset reads. Require a complete new check before any delivery.
+            await Task.Delay(1000,ct);
+            return await CheckRoster(group,ct);
+        }
+    }
+
+    async Task<RoomCheck> CheckRoster(Group group, CancellationToken ct)
+    {
         var leader = account.Bots[group.Listener];
         long chat_id = group.Id;
         var info = Call(leader, "getChat", new { chat_id }, ct);

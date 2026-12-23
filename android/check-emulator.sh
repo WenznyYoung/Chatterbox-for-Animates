@@ -18,7 +18,9 @@ package=io.github.wenznyyoung.chatterbox.check
 component=$package/io.github.wenznyyoung.chatterbox.preview.MainActivity
 apk=$(find android/bin/Release -iname '*-signed.apk' -print -quit)
 test -f "$apk"
-adb install -g "$apk"
+adb install --no-incremental -g "$apk"
+# Let the new emulator finish configuring its network before opening the first socket.
+sleep 20
 adb shell locksettings set-disabled false
 adb shell input keyevent 224
 adb shell wm dismiss-keyguard
