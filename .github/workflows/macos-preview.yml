@@ -15,12 +15,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
+          - runner: macos-26
             rid: osx-arm64
             arch: arm64
-          - runner: macos-15-intel
+            other: osx-x64
+          - runner: macos-26-intel
             rid: osx-x64
             arch: x86_64
+            other: osx-arm64
     env:
       RID: ${{ matrix.rid }}
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
@@ -64,14 +66,12 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 5
-      - name: Independently check ARM packaging on Intel
-        if: matrix.rid == 'osx-x64'
-        run: bash desktop/package-macos.sh osx-arm64 "$RUNNER_TEMP/cross"
+      - name: Check archive and signature for the other architecture
+        run: bash desktop/package-macos.sh ${{ matrix.other }} "$RUNNER_TEMP/cross"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: matrix.rid == 'osx-x64'
         with:
-          name: cross-osx-arm64
-          path: ${{ runner.temp }}/cross/Chatterbox-v1.1.0-macos-beta.3-osx-arm64.zip*
+          name: cross-${{ matrix.other }}
+          path: ${{ runner.temp }}/cross/Chatterbox-v1.1.0-macos-beta.3-${{ matrix.other }}.zip*
           compression-level: 0
           if-no-files-found: error
           retention-days: 5
