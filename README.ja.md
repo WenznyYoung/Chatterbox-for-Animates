@@ -6,6 +6,8 @@ Telegram の非公開グループで、お気に入りの Animates コンパニ�
 
 [**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
 
+[**↑ Discord 対応に投票**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) · [**🌐 表示言語を提案**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) · [**💡 提案を見る**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) · [**＋ 新機能を提案**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas)
+
 Telegram アカウントと、ご自身の Animates の利用権限とクレジットが必要です。チャット中は PC で Chatterbox を起動しておいてください。配布版では Codex、Animates デスクトップ版、.NET の追加インストールやサーバーの用意は不要です。
 
 > **参加者はあなたと専用のコンパニオン Bot だけにしてください。** 非公開グループでトピックをオフにします。会話は Telegram が処理し、メッセージと選択した履歴は Animates に送信されます。返信ごとにクレジットを消費する場合があります。@ で返信相手を指定しても、後でほかのコンパニオンに会話が共有されることがあります。
@@ -50,6 +52,12 @@ Telegram で自分が所有者の非公開グループを作ります。「グ�
 <img src="docs/guide/group-ja.png" width="700" alt="Asami と Benny のグループでランダム順とスマート履歴を有効にした例">
 
 </details>
+
+## 次にほしい機能は？
+
+GitHub にログインして、[Discord 対応の投稿](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) または [希望する言語のコメント](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) の **↑** で投票できます。希望の言語がまだなければ、返信ではなく新しいコメントに 1 言語ずつ書いてください。
+
+ほかの機能については、まず [Ideas](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) で同じ提案を探してみてください。あればその投稿に投票し、なければ [新しい提案を書く](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas) から、1 件につき 1 つのアイデアを自由に投稿できます。
 
 ## 不具合を見つけたら
 

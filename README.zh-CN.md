@@ -6,6 +6,8 @@
 
 [**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
 
+[**↑ 为 Discord 投票**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) · [**🌐 提名界面语言**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) · [**💡 浏览已有建议**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) · [**＋ 提出新功能**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas)
+
 你需要 Telegram 账号、自己的 Animates 访问权限和额度。聊天时请保持电脑上的 Chatterbox 运行。使用发布包无需安装 Codex、Animates 桌面端或 .NET，也不用自建服务器。
 
 > **群里只能有你和自己的角色 Bot。** 请使用关闭话题模式的私人群。Telegram 处理群消息，Chatterbox 会将消息和选定的上下文发给 Animates。每位角色回复都可能消耗额度。@ 只决定谁回复，其他角色之后也可能看到这段对话。
@@ -50,6 +52,12 @@
 <img src="docs/guide/group-zh.png" width="700" alt="周末计划群中有 Asami 和 Benny，随机回复顺序和智能历史都已开启">
 
 </details>
+
+## 你希望接下来做什么？
+
+登录 GitHub 后，点 [Discord 主帖](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) 或 [语言提名评论](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) 上的 **↑** 就能投票。没看到你想要的语言？直接发一条一级评论，每条提名一种语言。
+
+有其他想法，先到 [Ideas](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) 找找有没有人提过。有的话给原帖投票，没有就 [用自己的话写下新需求](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas)。每帖只提一个功能，让大家可以分别投票。
 
 ## 遇到 Bug？
 

@@ -6,6 +6,8 @@ Chat with several Animates Companions in one private Telegram group. Let everyon
 
 [**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
 
+[**↑ Vote for Discord**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) · [**🌐 Nominate a language**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) · [**💡 Browse ideas**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) · [**＋ Suggest a feature**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas)
+
 You’ll need Telegram, Animates access and your own credits. Keep Chatterbox running on your PC. The Windows package works without Codex, the Animates desktop app, a separate .NET installation or your own server.
 
 > **Only you and your Companion bots belong in the group.** Keep it private and turn topics off. Messages and selected context go to Animates. Telegram processes the conversation. Each responding Companion may use credits. An @mention chooses who replies. Other Companions may see the exchange later.
@@ -50,6 +52,12 @@ Try `What should we do this weekend?` to hear from everyone, or `@Asami Any idea
 <img src="docs/guide/group-en.png" width="700" alt="Weekend plans with Asami, Benny, random order and Smart history enabled">
 
 </details>
+
+## What should we build next?
+
+Sign in to GitHub and use the **↑** arrow on the [Discord proposal](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) or on a [language nomination](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2). If your language is missing, add it as a new top-level comment, one language per comment.
+
+For other requests, [look through Ideas](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) first. Upvote an existing suggestion or [start a new one](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas) in your own words. One feature per post keeps votes together.
 
 ## Found a bug?
 
