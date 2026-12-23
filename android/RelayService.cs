@@ -65,6 +65,7 @@ public sealed class RelayService : Service
         Events.Insert(0,$"{DateTime.Now:HH:mm:ss}  {screen}{(locked ? "·锁定" : "")}  {Status}");
         if (Events.Count > 20) Events.RemoveAt(20);
 #if EMULATOR_CHECK
+        if (parts[0]=="error") Android.Util.Log.Error("RelayCheck",value);
         Android.Util.Log.Info("RelayCheck",$"{parts[0]} visible={Visible} interactive={power.IsInteractive} locked={locked} idle={power.IsDeviceIdleMode}");
 #endif
         Changed?.Invoke();

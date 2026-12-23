@@ -335,11 +335,11 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
                     if (errors > 0) status("live");
                     return batch;
                 }
-                catch (Exception e) when (!scope.IsCancellationRequested && errors < 4 && e is HttpRequestException or TaskCanceledException)
+                catch (Exception e) when (!scope.IsCancellationRequested && (errors < 4 || OperatingSystem.IsAndroid()) && e is HttpRequestException or TaskCanceledException)
                 {
-                    StopTurns();
+                    // Polling can disconnect as a phone wakes. Each bubble still requires a fresh roster check.
                     status("retry");
-                    await Task.Delay((errors + 1) * 2000, scope.Token);
+                    await Task.Delay(Math.Min(errors + 1, 15) * 2000, scope.Token);
                 }
             }
         }

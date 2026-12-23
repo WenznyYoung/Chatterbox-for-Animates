@@ -63,6 +63,19 @@ if grep -Fxq reply-4 "$state/outbox"; then
 else
   echo "OBSERVED network suspended or delayed in forced idle"
 fi
+# Probe a second time after Android has had time to apply its idle network rules.
+if grep -Fxq reply-4 "$state/outbox"; then
+  echo 5 > "$state/inbox"
+  sleep 15
+  adb shell dumpsys deviceidle get deep
+  if grep -Fxq reply-5 "$state/outbox"; then
+    echo "OBSERVED reply later in forced idle"
+  else
+    echo "OBSERVED delayed second probe while idle"
+  fi
+else
+  echo "Deferred fifth probe until wake"
+fi
 adb shell dumpsys deviceidle unforce
 adb shell input keyevent 224
 adb shell wm dismiss-keyguard
@@ -72,11 +85,17 @@ for _ in {1..60}; do
   sleep 1
 done
 grep -Fx reply-4 "$state/outbox"
-echo 5 > "$state/inbox"
-for _ in {1..40}; do
+if [[ $(cat "$state/inbox") == 4 ]]; then echo 5 > "$state/inbox"; fi
+for _ in {1..60}; do
   if grep -Fxq reply-5 "$state/outbox"; then break; fi
   sleep 1
 done
 grep -Fx reply-5 "$state/outbox"
-test "$(wc -l < "$state/outbox")" -eq 5
+echo 6 > "$state/inbox"
+for _ in {1..60}; do
+  if grep -Fxq reply-6 "$state/outbox"; then break; fi
+  sleep 1
+done
+grep -Fx reply-6 "$state/outbox"
+test "$(wc -l < "$state/outbox")" -eq 6
 echo "PASS recovery and no duplicate replies"
