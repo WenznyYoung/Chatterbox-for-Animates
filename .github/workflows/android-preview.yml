@@ -23,7 +23,13 @@ jobs:
           dotnet-version: '10.0.405'
       - name: Prepare disposable Android 15 emulator
         run: |
-          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "Android SDK at $ANDROID_HOME"
+          ls "$ANDROID_HOME/cmdline-tools"
+          command -v sdkmanager
           sudo chgrp "$(id -gn)" /dev/kvm
           sudo chmod g+rw /dev/kvm
           image="system-images;android-35;google_apis;x86_64"
@@ -31,6 +37,8 @@ jobs:
           echo no | avdmanager create avd --force --name relay --package "$image" --device pixel_6
       - name: Build isolated test APK
         run: |
+          dotnet new globaljson --sdk-version 10.0.405 --roll-forward disable
+          dotnet --version
           dotnet workload install android --skip-manifest-update
           dotnet restore android --locked-mode
           sed -i 's/usesCleartextTraffic="false"/usesCleartextTraffic="true"/' android/Properties/AndroidManifest.xml
