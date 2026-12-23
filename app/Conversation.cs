@@ -239,6 +239,7 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
     readonly SemaphoreSlim sync = new(1);
     public event Action<Group>? Changed;
     public Action<long,long,long>? FirstBubble { get; init; }
+    public bool PingOnly { get; init; }
     public Func<string,bool> Authorized { get; init; } = _ => true;
     public void Clear() { foreach (var room in rooms.Values) room.Clear(); rooms.Clear(); }
     public void Forget(Group g) { if (rooms.Remove(g.Id, out var room)) room.Clear(); }
@@ -317,8 +318,9 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
         if (active.Count == 0) throw new ProbeError("Private · no verified group");
         var offsets = new Dictionary<string,long>();
         foreach (var role in active.Select(g => g.Listener).Distinct()) offsets[role] = await Fresh(role, ct);
-        foreach (var name in active.SelectMany(g => g.Roles.Except(g.Muted)).Distinct())
-            _ = companion.Warm(name, scope.Token);
+        if (!PingOnly)
+            foreach (var name in active.SelectMany(g => g.Roles.Except(g.Muted)).Distinct())
+                _ = companion.Warm(name, scope.Token);
         status("live");
 
         // Exactly one getUpdates stream per listener bot, even when it serves several groups.
@@ -372,6 +374,15 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
                         continue;
                     }
                     if (room.Paused) continue;
+                    if (PingOnly)
+                    {
+                        if (!Conversation.Human(msg,account.Owner) || (string?)msg!["text"] != "/ping") continue;
+                        status("ping");
+                        await gateway.Verify(g,scope.Token);
+                        await gateway.Send(role,g.Id,"Pong · Chatterbox Android",scope.Token);
+                        status("pong");
+                        continue;
+                    }
                     var elapsed = Stopwatch.StartNew();
                     // Some Telegram groups omit service messages. Reconcile before adding the
                     // owner's first new message so it is on the correct side of the join boundary.

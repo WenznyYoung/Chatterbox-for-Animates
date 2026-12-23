@@ -20,3 +20,7 @@ state/
 .chatterbox/
 *.bin
 *.tmp
+*.keystore
+*.jks
+*.apk
+Chatterbox-rooms*.json

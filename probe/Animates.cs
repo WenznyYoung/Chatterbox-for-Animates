@@ -88,7 +88,11 @@ static class Animates
             {
                 ProtocolVersion = "2025-06-18",
                 InitializationTimeout = TimeSpan.FromMinutes(5),
-                ClientInfo = new() { Name = "chatterbox", Version = "1.1.0-macos-beta.4" }
+    #if ANDROID
+            ClientInfo = new() { Name = "chatterbox-android", Version = "1.0-android-preview.1" }
+#else
+            ClientInfo = new() { Name = "chatterbox", Version = "1.1.0-macos-beta.4" }
+#endif
             }, cancellationToken: ct);
             return new(client, transport);
         }

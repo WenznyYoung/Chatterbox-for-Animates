@@ -1,0 +1,50 @@
+name: Android relay check
+on:
+  push:
+    branches: [android-preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.405'
+      - name: Prepare disposable Android 15 emulator
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          image="system-images;android-35;google_apis;x86_64"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "emulator" "$image"
+          echo no | avdmanager create avd --force --name relay --package "$image" --device pixel_6
+      - name: Build isolated test APK
+        run: |
+          dotnet workload install android --skip-manifest-update
+          dotnet restore android --locked-mode
+          sed -i 's/usesCleartextTraffic="false"/usesCleartextTraffic="true"/' android/Properties/AndroidManifest.xml
+          dotnet publish android -c Release --no-restore -p:EmulatorCheck=true
+      - name: Test foreground, background, screen off, Doze and recovery
+        timeout-minutes: 10
+        run: |
+          "$ANDROID_HOME/emulator/emulator" -avd relay -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -accel on -no-metrics > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          emulator=$!
+          trap 'tail -25 "$RUNNER_TEMP/emulator.log"; kill "$emulator" || true' EXIT
+          for i in {1..120}; do
+            if adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
+            kill -0 "$emulator" || exit 1
+            sleep 2
+          done
+          adb shell getprop sys.boot_completed | grep 1
+          bash android/check-emulator.sh
