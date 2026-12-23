@@ -2,6 +2,13 @@ using System.Text.RegularExpressions;
 
 namespace Chatterbox;
 
+enum PhotoResult { Skipped, Existing, Uploaded, Failed }
+
+interface IAvatarSource
+{
+    Task<PhotoResult> Fill(Account account, string name, HttpClient http, CancellationToken ct);
+}
+
 sealed class Gateway(Account account, HttpClient http, Action save)
 {
     readonly Telegram api = new(http, "");
@@ -45,7 +52,7 @@ sealed class Gateway(Account account, HttpClient http, Action save)
     }
 
     // Match only a locally initiated creation. Preserve other pending Companion events before acknowledging.
-    public async Task<PhotoResult> Create(string name, Action<Uri> open, CancellationToken ct, LocalAvatars? avatars = null)
+    public async Task<PhotoResult> Create(string name, Action<Uri> open, CancellationToken ct, IAvatarSource? avatars = null)
     {
         if (account.Bots.ContainsKey(name)) throw new ProbeError("Already connected");
         var manager = account.Manager!;

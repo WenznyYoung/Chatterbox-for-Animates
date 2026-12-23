@@ -6,9 +6,7 @@ using System.Net.Http.Headers;
 
 namespace Chatterbox;
 
-enum PhotoResult { Skipped, Existing, Uploaded, Failed }
-
-sealed class LocalAvatars(string localAppData)
+sealed class LocalAvatars(string localAppData) : IAvatarSource
 {
     readonly string install = Path.Combine(localAppData,"AnimateApp","current");
     public string Folder => Path.Combine(install,"WebUI","assets","icons");
