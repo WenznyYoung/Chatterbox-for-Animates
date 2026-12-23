@@ -6,15 +6,29 @@ Telegram の非公開グループで、お気に入りの Animates コンパニ�
 
 [**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
 
+[**macOS ベータ 1**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.1) · [**Apple Silicon · M シリーズ**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.1/Chatterbox-v1.1.0-macos-beta.1-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.1/Chatterbox-v1.1.0-macos-beta.1-osx-x64.zip)
+
+<details>
+<summary><strong>Mac でのインストールと初回起動</strong></summary>
+
+1. ** → この Mac について** で、チップが Apple M シリーズなら **Apple Silicon**、プロセッサが Intel なら **Intel** を選びます。
+2. Finder で ZIP をダブルクリックします。**Chatterbox.app** を「アプリケーション」に移動し、そこから開きます。
+3. このベータ版はアドホック署名のみで、Apple の公証を受けていません。開発元を確認できないと表示されたら、入手先と [SHA-256 チェックサム](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.1) を確認してください。信頼できる場合に限り「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で承認します。破損やマルウェアの警告が出たら起動を中止してください。[Apple の案内](https://support.apple.com/en-us/102445)
+4. 以下の手順でグループを作成します。画像は Windows 版です。Mac ではメニューバーのアイコンから再表示と終了ができます。テスト専用の Bot を使い、同じ Bot を複数の端末で同時に動かさないでください。ローカル画像の読み込みは Windows 版のみです。
+
+起動できなかった場合も、チップ名、macOS のバージョン、どの操作で止まったかをお知らせください。[Mac 版のソースとビルド手順](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.1/desktop/README.md)
+
+</details>
+
 [**↑ Discord 対応に投票**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) · [**🌐 表示言語を提案**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) · [**💡 提案を見る**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) · [**＋ 新機能を提案**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas)
 
-Telegram アカウントと、ご自身の Animates の利用権限とクレジットが必要です。チャット中は PC で Chatterbox を起動しておいてください。配布版では Codex、Animates デスクトップ版、.NET の追加インストールやサーバーの用意は不要です。
+Telegram アカウントと、ご自身の Animates の利用権限とクレジットが必要です。チャット中は パソコンで Chatterbox を起動しておいてください。配布版では Codex、Animates デスクトップ版、.NET の追加インストールやサーバーの用意は不要です。
 
 > **参加者はあなたと専用のコンパニオン Bot だけにしてください。** 非公開グループでトピックをオフにします。会話は Telegram が処理し、メッセージと選択した履歴は Animates に送信されます。返信ごとにクレジットを消費する場合があります。@ で返信相手を指定しても、後でほかのコンパニオンに会話が共有されることがあります。
 
 ## はじめてのグループチャット
 
-[**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0) から `Chatterbox-v1.0.0-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
+**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0) から `Chatterbox-v1.0.0-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
 
 > **グループの設定は初期設定のままで使うことを強くおすすめします。** まずはランダム順、スマート履歴、標準プロンプトで試し、必要なときだけ変更してください。普段は短いメッセージを 1〜3 通ほど、話題によっては長めに返すように設定されています。
 
@@ -40,7 +54,7 @@ Telegram で自分が所有者の非公開グループを作ります。「グ�
 
 ### 4. 最初のメッセージを送る
 
-画面下の「開始」を押します。「準備完了」と「一時停止」が表示されたら、Telegram で新しいメッセージを送ります。確認済みの全グループで受信が始まります。ウィンドウを閉じてもトレイに残ります。終了するにはトレイのアイコンを右クリックします。再起動後はもう一度「開始」を押してください。
+画面下の「開始」を押します。「準備完了」と「一時停止」が表示されたら、Telegram で新しいメッセージを送ります。確認済みの全グループで受信が始まります。ウィンドウを閉じても動作は続きます。終了は Windows のトレイまたは Mac のメニューバーから行います。再起動後はもう一度「開始」を押してください。
 
 <img src="docs/guide/start-ja.png" width="700" alt="登録完了後に右下に表示される「開始」ボタン">
 
@@ -61,7 +75,7 @@ GitHub にログインして、[Discord 対応の投稿](https://github.com/Wenz
 
 ## 不具合を見つけたら
 
-このリポジトリの [**Issues**](https://github.com/WenznyYoung/Chatterbox-for-Animates/issues) で報告するか、Animates の Discord で **@Wenzny** にメンションしてください。バージョン、再現手順、期待した動作があると助かります。画像を共有する前にトークン、認証リンク、個人的な会話を隠してください。1.0.0 でグループチャットに使えるのは Telegram のみです。
+このリポジトリの [**Issues**](https://github.com/WenznyYoung/Chatterbox-for-Animates/issues) で報告するか、Animates の Discord で **@Wenzny** にメンションしてください。バージョン、再現手順、期待した動作があると助かります。画像を共有する前にトークン、認証リンク、個人的な会話を隠してください。現在、グループチャットに使えるのは Telegram のみです。
 
 ## よくある質問
 
@@ -119,14 +133,14 @@ Windows 版 Animates と `%LOCALAPPDATA%\AnimateApp\current\WebUI\assets\icons` 
 <details>
 <summary>ユーザー名が使用済みの場合は？</summary>
 
-子 Bot には `@Asami_k7m2q9_bot` のように、中央に英小文字と数字が混ざった 6 文字を入れます。大文字と小文字の違いだけでは区別できません。使用済みと表示されたら作成画面を閉じ、「使用済み？再生成」で最新の候補だけを確定します。すでに作成した場合は「再開」か「Bot 確認」を使ってください。
+子 Bot には `@Asami_k7m2q9_bot` のように、中央に英小文字と数字が混ざった 6 文字を入れます。大文字と小文字の違いだけでは区別できません。使用済みと表示されたら作成画面を閉じ、「使用済み？再生成」（Mac では「名前を変更」）で最新の候補だけを確定します。すでに作成した場合は「再開」か「Bot 確認」を使ってください。
 
 </details>
 
 <details>
 <summary>Too many tries と表示されたら？</summary>
 
-「スキップ」で作成済みの Bot だけで進めます。認証と候補名は保存されます。再生成を繰り返さず、Telegram が示した時間を待って「再開」してください。作成画面は Telegram 側にあり、アプリには待ち時間が届かない場合があります。[Bot API](https://core.telegram.org/bots/api#responseparameters) から待ち時間が届いた場合は秒数を表示します。[所有できる Bot 数の上限](https://core.telegram.org/method/bots.createBot) は別の制限です。
+「スキップ」（Mac では「キャンセル」）で作成済みの Bot だけで進めます。認証と候補名は保存されます。再生成を繰り返さず、Telegram が示した時間を待って「再開」してください。作成画面は Telegram 側にあり、アプリには待ち時間が届かない場合があります。[Bot API](https://core.telegram.org/bots/api#responseparameters) から待ち時間が届いた場合は秒数を表示します。[所有できる Bot 数の上限](https://core.telegram.org/method/bots.createBot) は別の制限です。
 
 </details>
 
@@ -140,7 +154,7 @@ Windows 版 Animates と `%LOCALAPPDATA%\AnimateApp\current\WebUI\assets\icons` 
 <details>
 <summary>保存先は？</summary>
 
-設定と認証情報は現在の Windows ユーザー用に暗号化し、`%USERPROFILE%\.chatterbox\v1` に保存します。会話はディスクに保存せず、処理段階と一部のエラー分類を記録します。リセットしても Telegram の Bot や履歴、サービス側の認証は残ります。トークン、認証リンク、設定ファイルを共有しないでください。
+設定と認証情報は現在の Windows ユーザー用に暗号化し、`%USERPROFILE%\.chatterbox\v1` に保存します。Mac ベータ版はログインキーチェーンの鍵で設定と認証情報を暗号化し、`~/Library/Application Support/Chatterbox for Animates/preview` に保存します。会話はディスクに保存しません。Windows 版では処理段階と一部のエラー分類を記録します。リセットしても Telegram の Bot や履歴、サービス側の認証は残ります。トークン、認証リンク、設定ファイルを共有しないでください。
 
 </details>
 
