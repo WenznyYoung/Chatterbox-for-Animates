@@ -129,6 +129,7 @@ sealed partial class ChatWindow : Window
         if (Content is DockPanel previous)
         {
             previous.Children.Remove(scroll);
+            previous.Children.Remove(bottom);
             actions.Children.Clear();
         }
         var title=Row(new Image {Source=logo,Width=38,Height=38},Label("Chatterbox",23,Ink,true),Label("for Animates",13,Sub));
@@ -166,7 +167,6 @@ sealed partial class ChatWindow : Window
     readonly Border bottom=new();
     void Footer()
     {
-        if (bottom.Parent is DockPanel old) old.Children.Remove(bottom);
         if (bottom.Child is DockPanel panel) panel.Children.Clear();
         bottom.Child=null;
         actions.Children.Clear();

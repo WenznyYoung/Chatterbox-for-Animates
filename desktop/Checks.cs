@@ -85,6 +85,22 @@ sealed partial class ChatWindow
         account.Language = 2;
         Draw();
         Shot("03-pair-ja");
+        using (active = new CancellationTokenSource())
+        {
+            Draw();
+            foreach (bool binding in new[]{false,true})
+            {
+                creating = binding ? null : "Asami";
+                pairing = binding ? "/bind synthetic" : null;
+                Footer();
+                UpdateLayout();
+                if (bottom.Parent != Content || actions.Children.Count != 2 || !bottom.IsEffectivelyVisible)
+                    throw new InvalidOperationException("Missing retry and cancel controls");
+            }
+            Console.WriteLine("PASS creation and pairing controls stay visible");
+        }
+        active=null;
+        creating=pairing=null;
         account.Groups.Add(new Group {Id=-55,Title="Weekend café",Roles=new(){"Asami","Benny"},Listener="Asami"});
         current = account.Groups[0];
         account.Language = 0;
