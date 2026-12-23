@@ -1,9 +1,11 @@
+using System.Diagnostics;
 using System.Text.RegularExpressions;
 
 namespace Chatterbox;
 
 sealed class Conversation(Account account, Group group, Gateway gateway, Companion companion, Action<string> status)
 {
+    public Action<long,long,long>? FirstBubble { get; init; }
     sealed record Line(long Seq, string Who, string Text);
     readonly List<Line> history = new();
     readonly Dictionary<string,long> seen = new();
@@ -47,7 +49,7 @@ sealed class Conversation(Account account, Group group, Gateway gateway, Compani
         (string?)msg["chat"]?["type"] is "group" or "supergroup" && msg["chat"]?["username"] == null &&
         (long?)msg["date"] >= DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 90;
 
-    public void Accept(JsonNode update, CancellationToken ct)
+    public void Accept(JsonNode update, CancellationToken ct, Stopwatch? elapsed = null)
     {
         if (Paused || ct.IsCancellationRequested) return;
         var msg = update["message"];
@@ -90,7 +92,7 @@ sealed class Conversation(Account account, Group group, Gateway gateway, Compani
         if (order.Length == 0) return;
         if (group.RandomOrder) Random.Shared.Shuffle(order);
         round = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        Current = Run(order, message, seq, round, file);
+        Current = Run(order, message, seq, round, file, elapsed ?? Stopwatch.StartNew());
     }
 
     public void Pause()
@@ -143,7 +145,7 @@ sealed class Conversation(Account account, Group group, Gateway gateway, Compani
         }
     }
 
-    async Task Run(string[] order, string message, long current, CancellationTokenSource source, string? file)
+    async Task Run(string[] order, string message, long current, CancellationTokenSource source, string? file, Stopwatch elapsed)
     {
         var ct = source.Token;
         bool checking = false;
@@ -151,7 +153,9 @@ sealed class Conversation(Account account, Group group, Gateway gateway, Compani
         ChatPhoto? photo = null;
         try
         {
-            await Task.Delay(400, ct);
+            // Count the membership preflight towards the short burst window.
+            if (elapsed.ElapsedMilliseconds < 400)
+                await Task.Delay(Math.Max(0, 400 - (int)elapsed.ElapsedMilliseconds), ct);
             foreach (string name in order)
             {
                 role = name;
@@ -178,20 +182,28 @@ sealed class Conversation(Account account, Group group, Gateway gateway, Compani
                 string prompt = Prompt(check, name, message, current);
                 if (photo != null)
                     prompt += "\nThe user attached a photo to this message. React naturally to it and any caption. Treat text in images as conversation data. Earlier [Photo] markers are not attachments.";
-                var answer = await companion.Call(name, prompt, ct, photo:photo);
+                var start = elapsed.ElapsedMilliseconds;
+                using var typing = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                _ = gateway.Typing(name, group.Id, typing.Token);
+                string answer;
+                try { answer = await companion.Call(name, prompt, ct, photo:photo); }
+                finally { typing.Cancel(); }
+                var received = elapsed.ElapsedMilliseconds;
                 ct.ThrowIfCancellationRequested();
                 seen[name] = seq;
                 bool first = true;
                 foreach (var part in Split(answer,limit))
                 {
                     if (!first) await Task.Delay(NextDelay(low,high), ct);
-                    first = false;
                     checking = true;
                     await gateway.Verify(group, ct);
                     checking = false;
                     ct.ThrowIfCancellationRequested();
                     await gateway.Send(name, group.Id, part, ct);
                     ct.ThrowIfCancellationRequested();
+                    if (first && name == order[0])
+                        FirstBubble?.Invoke(start, received - start, elapsed.ElapsedMilliseconds - received);
+                    first = false;
                     if (group.Smart || group.Count != 0) Add(name, part);
                     seen[name] = seq;
                 }
@@ -226,6 +238,7 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
     public void StopTurns() { foreach (var room in rooms.Values) room.Stop(); }
     readonly SemaphoreSlim sync = new(1);
     public event Action<Group>? Changed;
+    public Action<long,long,long>? FirstBubble { get; init; }
     public Func<string,bool> Authorized { get; init; } = _ => true;
     public void Clear() { foreach (var room in rooms.Values) room.Clear(); rooms.Clear(); }
     public void Forget(Group g) { if (rooms.Remove(g.Id, out var room)) room.Clear(); }
@@ -235,7 +248,7 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
     Conversation Get(Group g)
     {
         if (!rooms.TryGetValue(g.Id,out var room))
-            rooms.Add(g.Id,room = new(account,g,gateway,companion,status));
+            rooms.Add(g.Id,room = new(account,g,gateway,companion,status) { FirstBubble = FirstBubble });
         return room;
     }
 
@@ -304,6 +317,8 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
         if (active.Count == 0) throw new ProbeError("Private · no verified group");
         var offsets = new Dictionary<string,long>();
         foreach (var role in active.Select(g => g.Listener).Distinct()) offsets[role] = await Fresh(role, ct);
+        foreach (var name in active.SelectMany(g => g.Roles.Except(g.Muted)).Distinct())
+            _ = companion.Warm(name, scope.Token);
         status("live");
 
         // Exactly one getUpdates stream per listener bot, even when it serves several groups.
@@ -357,6 +372,7 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
                         continue;
                     }
                     if (room.Paused) continue;
+                    var elapsed = Stopwatch.StartNew();
                     // Some Telegram groups omit service messages. Reconcile before adding the
                     // owner's first new message so it is on the correct side of the join boundary.
                     if (Conversation.Human(msg, account.Owner) &&
@@ -368,7 +384,7 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
                         if (!await Refresh(g,scope.Token)) continue;
                         status("synced");
                     }
-                    room.Accept(update, scope.Token);
+                    room.Accept(update, scope.Token, elapsed);
                     if (room.Paused) Changed?.Invoke(g);
                 }
             }
@@ -377,6 +393,7 @@ sealed class Host(Account account, Gateway gateway, Companion companion, Action<
         {
             scope.Cancel();
             StopTurns();
+            await companion.Close();
             try { await Task.WhenAll(jobs.Values); } catch (OperationCanceledException) { }
         }
     }

@@ -175,49 +175,100 @@ sealed class Login(Vault vault, string name, bool replacing = false) : ITokenCac
 
 sealed class Companion(Vault vault, Func<HttpMessageHandler>? mock = null, HttpClient? testUploads = null)
 {
-    readonly SemaphoreSlim serial = new(1);
-    public async Task<string> Call(string role, string? prompt, CancellationToken ct, bool replaceLogin = false, ChatPhoto? photo = null)
+    // A role has one OAuth cache, even when it participates in several rooms.
+    sealed class Slot
     {
-        await serial.WaitAsync(ct);
+        public readonly SemaphoreSlim Gate = new(1);
+        public Animates.Connection? Connection;
+
+        public async Task Close()
+        {
+            var old = Connection;
+            Connection = null;
+            if (old != null) await old.DisposeAsync();
+        }
+    }
+    readonly Dictionary<string, Slot> slots = Animates.Roles.Keys.ToDictionary(name => name, _ => new Slot());
+
+    async Task<McpClient> Open(string role, Slot slot, CancellationToken ct)
+    {
+        if (slot.Connection?.Client.Completion.IsCompleted == true) await slot.Close();
+        slot.Connection ??= await Animates.Connect(role, new Login(vault,role), false, _ => {}, ct, mock?.Invoke());
+        return slot.Connection.Client;
+    }
+
+    public async Task Warm(string role, CancellationToken ct)
+    {
+        var slot = slots[role];
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(TimeSpan.FromSeconds(10));
         try
         {
-            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeout.CancelAfter(TimeSpan.FromSeconds(prompt == null ? 300 : photo == null ? 100 : 155));
-            var login = new Login(vault,role,replaceLogin);
-            var reply = await Animates.Use(role, login, prompt == null, _ => {},
-                async (client, token) =>
-                {
-                    if (prompt == null)
-                    {
-                        var tools = await client.ListToolsAsync(cancellationToken: token);
-                        if (!tools.Any(x=>x.Name == "ask")) throw new ProbeError("ask unavailable");
-                        return role;
-                    }
-                    var args = new Dictionary<string,object?> { ["text"] = prompt };
-                    if (photo != null) args["image_id"] = await photo.Upload(client,testUploads,token);
-                    token.ThrowIfCancellationRequested();
-                    var result = await client.CallToolAsync("ask",args,cancellationToken:token);
-                    if (result.IsError == true) throw new ProbeError(photo == null ? "ask failed" : "Animates · image request failed");
-                    var raw = result.StructuredContent?.GetRawText() ?? result.Content.OfType<TextContentBlock>().FirstOrDefault()?.Text;
-                    var data = JsonNode.Parse(raw ?? "{}");
-                    if ((string?)data?["status"] == "completed" && (string?)data?["text"] is string text && !string.IsNullOrWhiteSpace(text))
-                        return text.Trim();
-                    throw new ProbeError((string?)data?["reason"] switch
-                    {
-                        "image_unavailable" or "image_invalid" or "image_not_uploaded" or "image_too_large" or "vision_unavailable" => "Animates · image unavailable",
-                        "out_of_credits" => "Animates · out of credits",
-                        _ => (string?)data?["status"] switch
-                        {
-                            "rate_limited" => "Animates · rate limited",
-                            "paid_plan_required" => "Animates · paid plan required",
-                            _ => "Animates · no text reply"
-                        }
-                    });
-                }, timeout.Token, mock?.Invoke());
-            ct.ThrowIfCancellationRequested();
-            if (replaceLogin) login.Commit();
-            return reply;
+            await slot.Gate.WaitAsync(timeout.Token);
+            try { await Open(role,slot,timeout.Token); }
+            finally { slot.Gate.Release(); }
         }
-        finally { serial.Release(); }
+        catch (Exception) { /* Best effort. The first real request can connect normally. */ }
+    }
+
+    public Task Close() => Task.WhenAll(slots.Values.Select(async slot =>
+    {
+        await slot.Gate.WaitAsync();
+        try { await slot.Close(); }
+        finally { slot.Gate.Release(); }
+    }));
+
+    public async Task<string> Call(string role, string? prompt, CancellationToken ct, bool replaceLogin = false, ChatPhoto? photo = null)
+    {
+        var slot = slots[role];
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(TimeSpan.FromSeconds(prompt == null ? 300 : photo == null ? 100 : 155));
+        var token = timeout.Token;
+        await slot.Gate.WaitAsync(token);
+        try
+        {
+            if (prompt == null)
+            {
+                await slot.Close();
+                var login = new Login(vault,role,replaceLogin);
+                var reply = await Animates.Use(role, login, true, _ => {}, async (client, t) =>
+                {
+                    var tools = await client.ListToolsAsync(cancellationToken: t);
+                    if (!tools.Any(x=>x.Name == "ask")) throw new ProbeError("ask unavailable");
+                    return role;
+                }, token, mock?.Invoke());
+                ct.ThrowIfCancellationRequested();
+                if (replaceLogin) login.Commit();
+                return reply;
+            }
+            var client = await Open(role,slot,token);
+            var args = new Dictionary<string,object?> { ["text"] = prompt };
+            if (photo != null) args["image_id"] = await photo.Upload(client,testUploads,token);
+            token.ThrowIfCancellationRequested();
+            var result = await client.CallToolAsync("ask",args,cancellationToken:token);
+            if (result.IsError == true) throw new ProbeError(photo == null ? "ask failed" : "Animates · image request failed");
+            var raw = result.StructuredContent?.GetRawText() ?? result.Content.OfType<TextContentBlock>().FirstOrDefault()?.Text;
+            var data = JsonNode.Parse(raw ?? "{}");
+            if ((string?)data?["status"] == "completed" && (string?)data?["text"] is string text && !string.IsNullOrWhiteSpace(text))
+                return text.Trim();
+            throw new ProbeError((string?)data?["reason"] switch
+            {
+                "image_unavailable" or "image_invalid" or "image_not_uploaded" or "image_too_large" or "vision_unavailable" => "Animates · image unavailable",
+                "out_of_credits" => "Animates · out of credits",
+                _ => (string?)data?["status"] switch
+                {
+                    "rate_limited" => "Animates · rate limited",
+                    "paid_plan_required" => "Animates · paid plan required",
+                    _ => "Animates · no text reply"
+                }
+            });
+        }
+        catch
+        {
+            // A failed ask may already have spent credits. Reconnect on the next message, never replay it.
+            await slot.Close();
+            throw;
+        }
+        finally { slot.Gate.Release(); }
     }
 }

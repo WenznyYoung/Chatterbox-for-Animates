@@ -153,11 +153,8 @@ sealed class Gateway(Account account, HttpClient http, Action save)
     {
         var leader = account.Bots[group.Listener];
         long chat_id = group.Id;
-        var chat = await Call(leader, "getChat", new { chat_id }, ct);
-        if ((long?)chat["id"] != chat_id || (string?)chat["type"] is not ("group" or "supergroup") ||
-            chat["username"] != null || chat["active_usernames"] is JsonArray { Count: > 0 } ||
-            chat["linked_chat_id"] != null || (bool?)chat["is_forum"] == true)
-            throw new ProbeError("Private group only · no public link, channel or forum");
+        var info = Call(leader, "getChat", new { chat_id }, ct);
+        var count = MemberCount(group,ct);
         // Each bot confirms its own membership. No bot needs admin rights to inspect other users.
         var ownerCheck = Call(leader, "getChatAdministrators", new { chat_id }, ct);
         var members = group.Roles.Select(async name =>
@@ -168,13 +165,17 @@ sealed class Gateway(Account account, HttpClient http, Action save)
                 throw new ProbeError(name + " · check group membership");
             return bot.Id;
         }).ToArray();
-        await Task.WhenAll(members.Cast<Task>().Append(ownerCheck));
+        await Task.WhenAll(members.Cast<Task>().Append(ownerCheck).Append(info).Append(count));
+        var chat = info.Result;
+        if ((long?)chat["id"] != chat_id || (string?)chat["type"] is not ("group" or "supergroup") ||
+            chat["username"] != null || chat["active_usernames"] is JsonArray { Count: > 0 } ||
+            chat["linked_chat_id"] != null || (bool?)chat["is_forum"] == true)
+            throw new ProbeError("Private group only · no public link, channel or forum");
         var confirmed = members.Select(x => x.Result).ToHashSet();
         if (ownerCheck.Result.AsArray().Any(m => (long?)m?["user"]?["id"] == account.Owner &&
             (string?)m?["status"] is "creator" or "administrator" && (bool?)m?["user"]?["is_bot"] == false))
             confirmed.Add(account.Owner);
-        var count = await MemberCount(group,ct);
-        var check = new RoomCheck(chat_id, true, count, confirmed);
+        var check = new RoomCheck(chat_id, true, count.Result, confirmed);
         if (!Policy(group).CanDeliver(check)) throw new ProbeError("Private · verify owner and selected bots only");
         group.Title = (string?)chat["title"] ?? "Private";
         return check;
@@ -185,6 +186,19 @@ sealed class Gateway(Account account, HttpClient http, Action save)
         var bot = account.Bots[role];
         var file = await Call(bot,"getFile",new { file_id=fileId },ct);
         return await ChatPhoto.Read(http,bot,file,ct);
+    }
+
+    public async Task Typing(string name, long chat, CancellationToken ct)
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(TimeSpan.FromSeconds(4));
+            do
+            {
+                await Call(account.Bots[name], "sendChatAction", new { chat_id = chat, action = "typing" }, ct);
+            } while (await timer.WaitForNextTickAsync(ct));
+        }
+        catch (Exception) { /* A missing typing indicator must never block a reply. */ }
     }
 
     public async Task Send(string name, long chat, string text, CancellationToken ct)

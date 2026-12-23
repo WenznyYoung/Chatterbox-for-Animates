@@ -40,7 +40,12 @@ public partial class MainWindow : Window
         gateway = new(account, http, Save);
         companion = new(vault);
         previewMode = preview;
-        host = new(account, gateway, companion, Report) { Authorized = Ready };
+        host = new(account, gateway, companion, Report) {
+            Authorized = Ready,
+            FirstBubble = (a,b,c) => State.ToolTip = T($"First bubble · checks {a} ms · Animates {b} ms · delivery {c} ms",
+                $"首条气泡 · 准备 {a} 毫秒 · Animates {b} 毫秒 · 发送 {c} 毫秒",
+                $"最初の吹き出し · 準備 {a} ms · Animates {b} ms · 送信 {c} ms")
+        };
         host.Changed += g =>
         {
             if (page == 2 && account.Groups.ElementAtOrDefault(room) == g) Draw();
@@ -236,7 +241,7 @@ public partial class MainWindow : Window
             "photosOff" => T("Enable photo sharing in Group chat","请先在群聊页开启「分享图片」","グループチャットで写真の共有をオンにしてください"),
             "photo" => T("Loading photo…","正在读取图片…","写真を読み込んでいます…"),
             "album" => T("Send one photo at a time","请单独发送一张图片","写真は1枚ずつ送信してください"),
-            "ask" => T("Waiting for","等待回复","返信待ち"),
+            "ask" => T("Typing…","正在输入…","入力中…"),
             "unsafe" => T("Group paused. Check members and restart.","群组已暂停，请核对群成员后重新启动","メンバーを確認して再開してください"),
             "retry" => T("Reconnecting…","正在重新连接…","再接続中…"),
             "error" when reauthorize => T("Pause and update your login under Companions","请暂停监听，到「角色」页更新授权","一時停止して「コンパニオン」で認証を更新してください"),

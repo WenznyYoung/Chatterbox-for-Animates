@@ -34,6 +34,22 @@ static class Animates
         Action<string> log, Func<McpClient, CancellationToken, Task<string>> run, CancellationToken ct,
         HttpMessageHandler? testTransport = null, Action<Uri>? openBrowser = null)
     {
+        await using var connection = await Connect(name, cache, interactive, log, ct, testTransport, openBrowser);
+        return await run(connection.Client, ct);
+    }
+
+    internal sealed record Connection(McpClient Client, HttpClientTransport Transport) : IAsyncDisposable
+    {
+        public async ValueTask DisposeAsync()
+        {
+            try { await Client.DisposeAsync(); }
+            finally { await Transport.DisposeAsync(); }
+        }
+    }
+
+    internal static async Task<Connection> Connect(string name, ITokenCache? cache, bool interactive,
+        Action<string> log, CancellationToken ct, HttpMessageHandler? testTransport = null, Action<Uri>? openBrowser = null)
+    {
         string slug = Roles[name];
         using var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
@@ -64,15 +80,23 @@ static class Animates
             }
         };
         log($"MCP · {name} · discovering OAuth and registering a native client…");
-        using var http = new HttpClient(testTransport ?? new TraceHandler(log)) { Timeout = TimeSpan.FromMinutes(5) };
-        await using var transport = new HttpClientTransport(options, http);
-        await using var client = await McpClient.CreateAsync(transport, new McpClientOptions
+        var http = new HttpClient(testTransport ?? new TraceHandler(log)) { Timeout = TimeSpan.FromMinutes(5) };
+        var transport = new HttpClientTransport(options, http, ownsHttpClient: true);
+        try
         {
-            ProtocolVersion = "2025-06-18",
-            InitializationTimeout = TimeSpan.FromMinutes(5),
-            ClientInfo = new() { Name = "chatterbox", Version = "1.0.2" }
-        }, cancellationToken: ct);
-        return await run(client, ct);
+            var client = await McpClient.CreateAsync(transport, new McpClientOptions
+            {
+                ProtocolVersion = "2025-06-18",
+                InitializationTimeout = TimeSpan.FromMinutes(5),
+                ClientInfo = new() { Name = "chatterbox", Version = "1.0.3" }
+            }, cancellationToken: ct);
+            return new(client, transport);
+        }
+        catch
+        {
+            await transport.DisposeAsync();
+            throw;
+        }
     }
 
     // Native OAuth runs in the browser. Discovery and DCR do not share web session cookies.

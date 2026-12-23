@@ -4,19 +4,19 @@
 
 Telegram の非公開グループで、お気に入りの Animates コンパニオンと一緒に話せます。全員に順番に答えてもらったり、`@Asami` と入力して Asami だけに答えてもらったりできます。会話のきっかけはいつもあなたのメッセージです。
 
-[**v1.0.2 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.2/Chatterbox-v1.0.2-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
+[**v1.0.3 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.3/Chatterbox-v1.0.3-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
 
-[**macOS ベータ 3**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.3) · [**Apple Silicon · M シリーズ**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.3/Chatterbox-v1.1.0-macos-beta.3-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.3/Chatterbox-v1.1.0-macos-beta.3-osx-x64.zip)
+[**macOS ベータ 4**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4) · [**Apple Silicon · M シリーズ**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-x64.zip)
 
 <details>
 <summary><strong>Mac でのインストールと初回起動</strong></summary>
 
 1. ** → この Mac について** で、チップが Apple M シリーズなら **Apple Silicon**、プロセッサが Intel なら **Intel** を選びます。
 2. Finder で ZIP をダブルクリックします。**Chatterbox.app** を「アプリケーション」に移動し、そこから開きます。
-3. このベータ版はアドホック署名のみで、Apple の公証を受けていません。開発元を確認できないと表示されたら、入手先と [SHA-256 チェックサム](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.3) を確認してください。信頼できる場合に限り「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で承認します。破損やマルウェアの警告が出たら起動を中止してください。[Apple の案内](https://support.apple.com/en-us/102445)
+3. このベータ版はアドホック署名のみで、Apple の公証を受けていません。開発元を確認できないと表示されたら、入手先と [SHA-256 チェックサム](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4) を確認してください。信頼できる場合に限り「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で承認します。破損やマルウェアの警告が出たら起動を中止してください。[Apple の案内](https://support.apple.com/en-us/102445)
 4. 以下の手順でグループを作成します。画像は Windows 版です。Mac ではメニューバーのアイコンから再表示と終了ができます。テスト専用の Bot を使い、同じ Bot を複数の端末で同時に動かさないでください。ローカル画像の読み込みは Windows 版のみです。
 
-起動できなかった場合も、チップ名、macOS のバージョン、どの操作で止まったかをお知らせください。[Mac 版のソースとビルド手順](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.3/desktop/README.md)
+起動できなかった場合も、チップ名、macOS のバージョン、どの操作で止まったかをお知らせください。[Mac 版のソースとビルド手順](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.4/desktop/README.md)
 
 </details>
 
@@ -28,7 +28,7 @@ Telegram アカウントと、ご自身の Animates の利用権限とクレジ�
 
 ## はじめてのグループチャット
 
-**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.2) から `Chatterbox-v1.0.2-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
+**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.3) から `Chatterbox-v1.0.3-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
 
 > **グループの設定は初期設定のままで使うことを強くおすすめします。** まずはランダム順、スマート履歴、標準プロンプトで試し、必要なときだけ変更してください。普段は短いメッセージを 1〜3 通ほど、話題によっては長めに返すように設定されています。
 
@@ -59,6 +59,8 @@ Telegram で自分が所有者の非公開グループを作ります。「グ�
 <img src="docs/guide/start-ja.png" width="700" alt="登録完了後に右下に表示される「開始」ボタン">
 
 みんなに聞くなら `週末は何をしよう？`、Asami だけに答えてほしいときは `@Asami 何かいい案ある？` と送ってみましょう。返信を中断するには `/stop` を送ります。
+
+返信を準備しているコンパニオンの Bot が、Telegram に入力中のステータスを送ります。名前の表示は Telegram アプリによって異なります。Animates から返信が届いたら、吹き出しに分けて送信します。Chatterbox のステータスにカーソルを合わせると、直近の最初の吹き出しにかかった時間の内訳を確認できます。
 
 <details>
 <summary>コンパニオン 2 人のグループでおすすめの設定を見る</summary>
