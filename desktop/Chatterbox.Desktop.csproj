@@ -6,7 +6,7 @@
     <RuntimeIdentifiers>osx-arm64;osx-x64;win-x64</RuntimeIdentifiers>
     <Nullable>enable</Nullable>
     <AssemblyName>Chatterbox</AssemblyName>
-    <Version>1.1.0-macos-beta.2</Version>
+    <Version>1.1.0-macos-beta.3</Version>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <DebugType>none</DebugType>
     <AvaloniaVersion>12.2.2</AvaloniaVersion>
