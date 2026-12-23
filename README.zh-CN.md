@@ -20,13 +20,37 @@
 
 </details>
 
+[**Android Alpha 1**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.1) · [**下载 APK**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.2.0-android-alpha.1/Chatterbox-Android-Alpha-1.apk) · Android 9 及以上 · 无需电脑
+
+<details>
+<summary><strong>Android 安装和首次群聊图解，全程只需复制两次</strong></summary>
+
+在手机上核对 [SHA-256 校验值](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.1)，打开 APK 安装。如果系统要求允许该来源安装应用，装完后请关闭这项权限。请确保手机可以访问 Telegram 和 Animates，并准备好登录用的浏览器。
+
+1. **第一次复制，获取管理 Bot 的 Token。** 点「打开 BotFather」，发送 `/newbot`，设置显示名和以 `bot` 结尾的唯一用户名。把 Token 粘贴到 Chatterbox，点「核对 Token」并确认用户名。
+2. **建议先选两位角色。** 逐位在浏览器批准授权，返回 Chatterbox 后，用同一个 Telegram 账号确认创建 Bot。保留预填的用户名，程序会自动获取每个角色 Bot 的 Token。
+3. **第二次复制，发送绑定命令。** 在 Telegram 新建私人群，只加入你和选好的角色 Bot，管理 Bot 留在群外。等所有角色进群，点「复制 /bind 命令」，7 分钟内粘贴到该群并发送。
+4. **点「开始监听」并允许通知。** 看到「监听中」后切到 Telegram 打个招呼。可以从通知栏停止监听，手机重启后需要重新开始监听。
+
+截图来自 Android 15 模拟器，使用模拟账号。点击图片可放大。
+
+<img src="docs/guide/android-manager.png" width="195" alt="填写管理 Bot 的 Token"> <img src="docs/guide/android-selection.png" width="195" alt="选择角色"> <img src="docs/guide/android-invite.png" width="195" alt="复制绑定命令"> <img src="docs/guide/android-listening.png" width="195" alt="开始监听后的状态">
+
+建议先用默认设置。**图片分享默认开启**，如需修改，请先停止监听，再进入「群聊设置」。系统省电限制可能导致回复延迟。遇到问题时，欢迎反馈机型、Android 版本和卡住的步骤。
+
+**想复用 Windows 上的群？** 先暂停电脑端监听，用同一个 Windows 账号在 PowerShell 7 运行 [Export-Rooms.ps1](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.2.0-android-alpha.1/android/Export-Rooms.ps1)，只把生成的 `Chatterbox-rooms.json` 私下传到手机。首次配置页点「导入桌面端群聊」，填入原管理 Bot 的 Token，再逐位授权即可。文件不含 Token，但包含群和账号标识，请勿公开分享。
+
+[Android 版源码](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/v1.2.0-android-alpha.1/android)
+
+</details>
+
 [**↑ 为 Discord 投票**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) · [**🌐 提名界面语言**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) · [**💡 浏览已有建议**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) · [**＋ 提出新功能**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas)
 
-你需要 Telegram 账号、自己的 Animates 访问权限和额度。聊天时请保持电脑上的 Chatterbox 运行。使用发布包无需安装 Codex、Animates 桌面端或 .NET，也不用自建服务器。
+你需要 Telegram 账号、自己的 Animates 访问权限和额度。**同一批 Bot 只在一台设备上开启 Chatterbox 监听**，之后可以从登录同一账号的任意 Telegram 客户端发消息。无需安装 Codex、Animates 桌面端或 .NET，也不用自建服务器。
 
 > **群里只能有你和自己的角色 Bot。** 请使用关闭话题模式的私人群。Telegram 处理群消息，Chatterbox 会将消息和选定的上下文发给 Animates。每位角色回复都可能消耗额度。@ 只决定谁回复，其他角色之后也可能看到这段对话。
 
-## 第一次群聊
+## 第一次群聊（Windows 和 macOS）
 
 **Windows** · 在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.3) 下载 `Chatterbox-v1.0.3-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
 
@@ -71,7 +95,7 @@
 
 ## 分享图片
 
-新建群和未保存过这项设置的旧群**默认开启「分享图片」**。升级会保留已保存的开关状态，原来存为关闭的群仍会关闭。要调整时，在「群聊」页选择对应的群即可。可以直接发一张图，也可以配上说明。在图片说明里写 `@Benny 你觉得怎么样？`，就只把图片发给 Benny。没有点名时，按原有顺序让参与本轮的角色看图回复。回复可能消耗额度。
+新建群和未保存过这项设置的旧群**默认开启「分享图片」**。升级会保留已保存的开关状态，原来存为关闭的群仍会关闭。电脑端在「群聊」页选择对应的群即可调整。Android 端请先停止监听，进入「群聊设置」，调整「向角色分享图片」后保存。可以直接发一张图，也可以配上说明。在图片说明里写 `@Benny 你觉得怎么样？`，就只把图片发给 Benny。没有点名时，按原有顺序让参与本轮的角色看图回复。回复可能消耗额度。
 
 Chatterbox 只从 Telegram 下载一次图片，再为每个实际发言的角色分别上传至 Animates。程序不在本地保存图片文件。历史里可以包含图片说明、[Photo] 标记和回复，其他角色之后可能看到这些文字。用文字回复旧图片不会重新上传原图。
 
@@ -92,28 +116,28 @@ Chatterbox 只从 Telegram 下载一次图片，再为每个实际发言的角�
 <details>
 <summary>怎样控制谁回复？</summary>
 
-默认随机，每个角色一轮一次。关闭随机后点击角色名可前移。发 `@Asami`、真实 Bot 用户名或引用回复，可指定角色。每条新的本人消息都会中断上一轮。发送 `/stop` 停止本轮。Bot 不能触发新一轮。已发起的请求可能仍会扣除额度。
+默认随机，每个角色一轮一次。关闭随机后，电脑端点击角色名可前移，Android 端点「↑」即可。发 `@Asami`、真实 Bot 用户名或引用回复，可指定角色。每条新的本人消息都会中断上一轮。发送 `/stop` 停止本轮。Bot 不能触发新一轮。已发起的请求可能仍会扣除额度。
 
 </details>
 
 <details>
 <summary>已有群怎么加新角色？</summary>
 
-在「角色」完成授权和 Bot 配置，直接把这个 Bot 拉入原来的 Telegram 群。无需重新 `/bind`。监听时收到成员变化会自动核验，暂停时可点「刷新」。新加入的角色在智能和手动模式下都不会收到加入前的本地历史，老成员保留原有上下文。其他真人或未知 Bot 仍会触发暂停。
+Android 端先停止监听，点「添加群聊或角色」。电脑端打开「角色」页。完成授权和 Bot 配置后，直接把这个 Bot 拉入原来的 Telegram 群。无需重新 `/bind`。Android 端点「已绑定的群？返回群聊」，再开始监听即可。监听时收到成员变化会自动核验，暂停时可点「刷新」。新加入的角色在智能和手动模式下都不会收到加入前的本地历史。如果一直保持监听，老成员会保留原有上下文。其他真人或未知 Bot 仍会触发暂停。
 
 </details>
 
 <details>
 <summary>多个群怎么用？</summary>
 
-在「群聊」顶部切群，成员名单、称呼、发言顺序和提示词随群切换。点「编辑成员」可邀请新角色或关闭某个角色的发言开关。关闭后它在本群不再回复，包括被点名时。若要真正移出 Bot，请在 Telegram 中操作。暂停后可绑定另一个群。启动时监听所有通过核验的群。同一批 Bot 不要在两台电脑同时运行。
+Android 端在「其他群聊」切群，停止监听后可编辑「群聊设置」或添加群聊。电脑端在「群聊」顶部切群，成员名单、称呼、发言顺序和提示词随群切换。点「编辑成员」可邀请新角色或关闭某个角色的发言开关。关闭后它在本群不再回复，包括被点名时。若要真正移出 Bot，请在 Telegram 中操作。暂停后可绑定另一个群。启动时监听所有通过核验的群。同一批 Bot 不要在两台设备同时运行。
 
 </details>
 
 <details>
 <summary>怎么让角色分段说话？</summary>
 
-展开本群的「回复设置」，调整每位角色每轮的气泡上限（1～20 条，默认 10 条）。每位回复的角色只调用一次 `ask`。空行或 `<next>` 分隔气泡，单次换行保留。超出的段落合并到最后一条，每条最多 4,000 个 UTF-16 单位。自定义提示词支持 `{role}`、`{user}`、`{others}` 和 `{max}`（当前上限）。默认提示词鼓励简短回复，不会把上限数字告诉角色。需要传入上限时，可以在自定义提示词中加入 `{max}`。
+电脑端展开「回复设置」，Android 端打开「群聊设置」，即可调整每位角色每轮的气泡上限（1～20 条，默认 10 条）。每位回复的角色只调用一次 `ask`。空行或 `<next>` 分隔气泡，单次换行保留。超出的段落合并到最后一条，每条最多 4,000 个 UTF-16 单位。自定义提示词支持 `{role}`、`{user}`、`{others}` 和 `{max}`（当前上限）。默认提示词鼓励简短回复，不会把上限数字告诉角色。需要传入上限时，可以在自定义提示词中加入 `{max}`。
 
 </details>
 
@@ -127,9 +151,9 @@ Chatterbox 只从 Telegram 下载一次图片，再为每个实际发言的角�
 <details>
 <summary>能看到多少历史？</summary>
 
-每次都带上群名、固定群标识、你的称呼、角色名单和当前发言者。Smart 补发该角色没收到的最近消息，包括上一轮最后的回复。手动模式可设 0–200，0 不带历史段落。历史仅在内存保留最近 200 条，还受提示词长度限制。暂停再启动仍保留上下文。退出程序、解绑或点「清空上下文」后清除，不补发离线消息。Animates 的服务端记忆可能跨群、私聊或通话。
+每次都带上群名、固定群标识、你的称呼、角色名单和当前发言者。Smart 补发该角色没收到的最近消息，包括上一轮最后的回复。手动模式可设 0–200，0 不带历史段落。历史仅在内存保留最近 200 条，还受提示词长度限制。电脑端暂停后仍保留上下文。Android 端点「停止监听」会清空所有群的临时历史，若只想打断回复并保留上下文，请点「停止当前群的本轮回复」。退出程序、解绑或点「清空上下文」后清除，不补发离线消息。Animates 的服务端记忆可能跨群、私聊或通话。
 
-**切换历史模式前请注意。** 手动设为 0 条时，当次请求不附带历史。你的发言仍可能保存在内存里，重新开启历史后可能发给其他角色。若不想保留，请先点「编辑成员 → 清空上下文」。此操作不清除 Telegram 记录或 Animates 的服务端记忆。
+**切换历史模式前请注意。** 手动设为 0 条时，当次请求不附带历史。你的发言仍可能保存在内存里，重新开启历史后可能发给其他角色。若不想保留，电脑端请先点「编辑成员 → 清空上下文」，Android 端点「清空临时上下文」。此操作不清除 Telegram 记录或 Animates 的服务端记忆。
 
 </details>
 
@@ -143,14 +167,14 @@ Chatterbox 只从 Telegram 下载一次图片，再为每个实际发言的角�
 <details>
 <summary>子 Bot 重名怎么办？</summary>
 
-系统会推荐类似 `@Asami_k7m2q9_bot` 的用户名，中间为六位随机小写字母与数字。只改大小写仍算重名。Telegram 若提示已占用，关闭创建页面，点「重名？换一个」再确认最新候选。若已经创建过，先点「继续创建」或「检查 Bot」，避免重复创建。
+系统会推荐类似 `@Asami_k7m2q9_bot` 的用户名，中间为六位随机小写字母与数字。只改大小写仍算重名。Telegram 若提示已占用，Android 端可点「用户名已被占用？换一个」。电脑端关闭创建页面，点「重名？换一个」再确认最新候选。若已经创建过，先点「继续创建」或「检查 Bot」，避免重复创建。
 
 </details>
 
 <details>
 <summary>出现 Too many tries？</summary>
 
-点「先跳过」（Mac 版点「取消」），用已经创建的角色继续。授权和待创建的用户名会保留。等 Telegram 提示的时间过后，再点「继续创建」。不要反复换名。创建页面由 Telegram 控制，程序可能收不到倒计时。若 [Bot API](https://core.telegram.org/bots/api#responseparameters) 返回了等待秒数，程序会显示。另有一种[账号持有 Bot 数量达到上限](https://core.telegram.org/method/bots.createBot)的情况，单靠等待可能不会解决。
+Android 端可先取消，等 Telegram 解除限制后用原用户名重试。电脑端点「先跳过」（Mac 版点「取消」），用已经创建的角色继续。授权和待创建的用户名会保留。等 Telegram 提示的时间过后，再点「继续创建」。不要反复换名。创建页面由 Telegram 控制，程序可能收不到倒计时。若 [Bot API](https://core.telegram.org/bots/api#responseparameters) 返回了等待秒数，程序会显示。另有一种[账号持有 Bot 数量达到上限](https://core.telegram.org/method/bots.createBot)的情况，单靠等待可能不会解决。
 
 </details>
 
@@ -164,14 +188,14 @@ Chatterbox 只从 Telegram 下载一次图片，再为每个实际发言的角�
 <details>
 <summary>数据在哪里？</summary>
 
-Windows 按当前用户加密保存配置与授权，目录为 `%USERPROFILE%\.chatterbox\v1`。Mac 测试版通过登录钥匙串管理密钥，将配置和授权加密保存在 `~/Library/Application Support/Chatterbox for Animates/preview`。程序不把聊天记录写入磁盘，Windows 版会记录阶段和部分错误类别。本机重置不会删除 Telegram 的 Bot、聊天记录或撤销服务器端授权。不要分享 Token、授权链接或配置文件。
+Windows 按当前用户加密保存配置与授权，目录为 `%USERPROFILE%\.chatterbox\v1`。Mac 测试版通过登录钥匙串管理密钥，将配置和授权加密保存在 `~/Library/Application Support/Chatterbox for Animates/preview`。Android 版使用 Android Keystore 中的密钥加密保存设置和 Token。程序不把聊天记录写入磁盘，Windows 版会记录阶段和部分错误类别。本机重置不会删除 Telegram 的 Bot、聊天记录或撤销服务器端授权。不要分享 Token、授权链接或配置文件。
 
 </details>
 
 <details>
 <summary>没有回复？</summary>
 
-检查窗口状态、群主和成员。调整群权限后可移除再添加角色 Bot。点「检查 Bot」刷新子 Bot 凭证，授权过期则重新授权。检查额度和网络，关闭其他实例。程序不会自动重试失败的角色请求或发言。
+检查窗口状态、群主和成员。调整群权限后可移除再添加角色 Bot。Android 端先停止监听，在「Bot 和授权」中重新连接 Bot 或重新授权。电脑端点「检查 Bot」刷新子 Bot 凭证，授权过期则重新授权。检查额度和网络，关闭其他实例。程序不会自动重试失败的角色请求或发言。
 
 </details>
 
