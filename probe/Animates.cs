@@ -88,8 +88,8 @@ static class Animates
             {
                 ProtocolVersion = "2025-06-18",
                 InitializationTimeout = TimeSpan.FromMinutes(5),
-    #if ANDROID
-            ClientInfo = new() { Name = "chatterbox-android", Version = "1.0-android-preview.1" }
+#if ANDROID
+            ClientInfo = new() { Name = "chatterbox-android", Version = "1.2.0-android-alpha.1" }
 #else
             ClientInfo = new() { Name = "chatterbox", Version = "1.1.0-macos-beta.4" }
 #endif

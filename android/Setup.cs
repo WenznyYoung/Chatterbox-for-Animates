@@ -15,7 +15,10 @@ sealed record Setup(long Manager, long Owner, Dictionary<string,long> Bots, List
         var api = new Telegram(Program.Http, "");
         var me = await api.Call(token, "getMe", new {}, ct);
         if ((long?)me["id"] != Manager) throw new ProbeError("Wrong manager");
-        var account = new Account { Owner=Owner };
+        if (Groups.Select(g=>g.Id).Distinct().Count()!=Groups.Count ||
+            Groups.Any(g=>g.Muted==null || !g.Muted.IsSubsetOf(g.Roles)) ||
+            (string?)me["username"] is not string managerName) throw new ProbeError("Invalid profile");
+        var account = new Account { Owner=Owner, Manager=new Bot(Manager,managerName,token) };
         foreach (var (role,id) in Bots)
         {
             var child = (string)(await api.Call(token,"getManagedBotToken", new { user_id=id }, ct))!;

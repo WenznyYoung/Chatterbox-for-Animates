@@ -15,8 +15,8 @@ cleanup() {
 }
 trap cleanup EXIT
 package=io.github.wenznyyoung.chatterbox.check
-component=$package/io.github.wenznyyoung.chatterbox.preview.MainActivity
-apk=$(find android/bin/Release -iname '*-signed.apk' -print -quit)
+component=$package/io.github.wenznyyoung.chatterbox.MainActivity
+apk=$(find android/bin/Release -iname '*check-Signed.apk' -print -quit)
 test -f "$apk"
 adb install --no-incremental -g "$apk"
 # Let the new emulator finish configuring its network before opening the first socket.
@@ -41,6 +41,13 @@ exchange() {
   grep -Fx "reply-$1" "$state/outbox"
   echo "PASS phase $1 · $4"
 }
+mkdir -p "$RUNNER_TEMP/shots"
+for screen in manager selection invite settings listening; do
+  wait_log "SCREEN $screen"
+  adb exec-out screencap -p > "$RUNNER_TEMP/shots/$screen.png"
+done
+wait_log "PASS wizard and encrypted profile"
+echo "PASS wizard and encrypted profile"
 wait_log "live visible="
 exchange 1 True True foreground
 adb shell input keyevent HOME

@@ -7,86 +7,203 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using Android.Text;
+using Android.Window;
 using Color = Android.Graphics.Color;
 using Layout = Android.Widget.LinearLayout.LayoutParams;
+using static Chatterbox.Program;
 
 namespace Chatterbox;
 
-[Activity(Name="io.github.wenznyyoung.chatterbox.preview.MainActivity", MainLauncher=true, Exported=true,
-    LaunchMode=LaunchMode.SingleTop, ConfigurationChanges=ConfigChanges.Orientation|ConfigChanges.ScreenSize)]
-public sealed class MainActivity : Activity
+[Activity(Name="io.github.wenznyyoung.chatterbox.MainActivity", MainLauncher=true, Exported=true,
+    LaunchMode=LaunchMode.SingleTask, WindowSoftInputMode=SoftInput.AdjustResize,
+    ConfigurationChanges=ConfigChanges.Orientation|ConfigChanges.ScreenSize)]
+public sealed partial class MainActivity : Activity
 {
-    const string Mint="#8CE2CB", Quiet="#AAC2CB", Ink="#10222C", Orange="#FFBE82";
-    LinearLayout body=null!;
+    enum Page { Manager, Pick, Connect, Invite, Home, Room, Account }
+    Page page;
+    LinearLayout root=null!, body=null!;
     ScrollView scroll=null!;
-    TextView state=null!, events=null!;
+    TextView? status;
     CancellationTokenSource? operation;
-    Account? account;
     Setup? setup;
+    readonly List<string> selection=[];
     int index;
     string note="";
-    string? pending;
-
+    bool blocked, displayedRunning, waitingPermission;
+    Action? back;
+    string Bg => Profile.LightMode ? "#F6F9F8" : "#101D25";
+    string Surface => Profile.LightMode ? "#E3EEEC" : "#20343E";
+    string Ink => Profile.LightMode ? "#102633" : "#F3FAFC";
+    string Quiet => Profile.LightMode ? "#466172" : "#ADC3CB";
+    string Mint => Profile.LightMode ? "#006D5A" : "#8CE2CB";
+    string Alert => Profile.LightMode ? "#904307" : "#FFBE82";
+    const string Orange="#FFBE82";
     int Dp(int value) => (int)(Resources!.DisplayMetrics!.Density*value+.5f);
-    GradientDrawable Shape(string color)
+    GradientDrawable Shape(string color,int radius=16)
     {
         var shape=new GradientDrawable();
         shape.SetColor(Color.ParseColor(color));
-        shape.SetCornerRadius(Dp(14));
+        shape.SetCornerRadius(Dp(radius));
         return shape;
     }
-    T Add<T>(T v,int space=10) where T:View
+
+    TView Add<TView>(TView view,int gap=8,LinearLayout? parent=null,int width=-1,float weight=0) where TView:View
     {
-        body.AddView(v,new Layout(-1,-2){TopMargin=Dp(space)});
-        return v;
+        (parent??body).AddView(view,new Layout(width,-2,weight){TopMargin=Dp(gap)});
+        return view;
     }
-    TextView Label(string text,int size=15,string color=Quiet,int gap=10)
+
+    LinearLayout Horizontal()
     {
-        var v=Add(new TextView(this){Text=text,TextSize=size},gap);
-        v.SetTextColor(Color.ParseColor(color));
-        v.SetLineSpacing(Dp(2),1);
+        var row=new LinearLayout(this);
+        row.SetGravity(GravityFlags.CenterVertical);
+        return row;
+    }
+    LinearLayout Row(int gap=8) => Add(Horizontal(),gap);
+
+    TextView Label(string text,int size=16,string? color=null,int gap=8,LinearLayout? row=null)
+    {
+        var v=Add(new TextView(this){Text=text,TextSize=size},gap,row,row==null?-1:0,row==null?0:1);
+        v.SetTextColor(Color.ParseColor(color??Quiet));
+        v.SetLineSpacing(Dp(3),1);
         if(size>=18) v.SetTypeface(Typeface.Default,TypefaceStyle.Bold);
         return v;
     }
-    void Button(string label,Action click,string? accent=null)
+    Button Btn(string text,Action action,LinearLayout? row=null,bool primary=false,bool flat=false)
     {
-        var b=Add(new Button(this){Text=label,TextSize=16,Background=Shape(accent??"#223842")});
+        var color=primary?"#142630":Mint;
+        var fill=primary?Orange:flat?Bg:Surface;
+        var ripple=Android.Content.Res.ColorStateList.ValueOf(Color.ParseColor("#3375BEAD"));
+        var b=Add(new Button(this){Text=text,TextSize=primary?16:14,
+            Background=new RippleDrawable(ripple,Shape(fill,primary?26:16),null)},row==null?10:0,row,row==null?-1:-2);
         b.SetAllCaps(false);
-        b.SetMinHeight(Dp(50));
-        b.SetTextColor(Color.ParseColor(accent==null?Mint:Ink));
-        b.Click+=(_,_)=>click();
+        b.SetMinHeight(Dp(primary?54:48));
+        b.SetMinimumWidth(Dp(48));
+        b.SetMinWidth(Dp(48));
+        b.SetPadding(Dp(12),Dp(8),Dp(12),Dp(8));
+        b.SetTextColor(Color.ParseColor(color));
+        b.StateListAnimator=null;
+        b.Click+=(_,_)=>Guard(action);
+        return b;
+    }
+
+    Button Primary(string text,Action action)
+    {
+        var b=Btn(text,action,root,true);
+        b.LayoutParameters=new Layout(-1,-2){TopMargin=Dp(12),BottomMargin=Dp(12)};
+        return b;
+    }
+
+    EditText Field(string value,string hint,int limit,bool secret=false,bool multi=false)
+    {
+        var input=InputTypes.ClassText | (secret?InputTypes.TextVariationPassword:multi?InputTypes.TextFlagMultiLine:0);
+        var v=Add(new EditText(this){InputType=input,Hint=hint,Text=value,TextSize=16,
+            SaveEnabled=false,Background=Shape(Surface),ImportantForAutofill=ImportantForAutofill.No});
+        v.SetTextColor(Color.ParseColor(Ink));
+        v.SetHintTextColor(Color.ParseColor(Quiet));
+        v.SetPadding(Dp(16),Dp(14),Dp(16),Dp(14));
+        v.SetFilters([new InputFilterLengthFilter(limit)]);
+        v.SetMinHeight(Dp(54));
+        return v;
+    }
+
+    CheckBox Toggle(string title,bool value,Action<bool> change)
+    {
+        var box=Add(new CheckBox(this){Text=title,TextSize=16,Checked=value},6);
+        box.SetTextColor(Color.ParseColor(Ink));
+        box.ButtonTintList=Android.Content.Res.ColorStateList.ValueOf(Color.ParseColor(Mint));
+        box.SetMinHeight(Dp(48));
+        box.CheckedChange+=(_,e)=>Guard(()=>change(e.IsChecked));
+        return box;
+    }
+    void Guard(Action action)
+    {
+        try { action(); }
+        catch(ActivityNotFoundException) { Toast.MakeText(this,T("Install a browser or Telegram","请安装浏览器或 Telegram","ブラウザか Telegram をインストールしてください"),ToastLength.Long)!.Show(); }
+        catch(Exception) { Toast.MakeText(this,T("Could not complete action. Check device storage.","操作失败，请检查本机存储。","操作できません。空き容量を確認してください。"),ToastLength.Long)!.Show(); }
+    }
+
+    void Confirm(string text,Action action) =>
+        new AlertDialog.Builder(this)!.SetMessage(text)!.SetNegativeButton(T("Cancel","取消","キャンセル"),(_,_)=>{})!
+            .SetPositiveButton(T("Confirm","确认","確認"),(_,_)=>Guard(action))!.Show();
+
+    [System.Runtime.Versioning.SupportedOSPlatform("android33.0")]
+    sealed class BackHandler(MainActivity host):Java.Lang.Object,IOnBackInvokedCallback
+    {
+        public void OnBackInvoked() => host.GoBack();
+    }
+    public override void OnBackPressed() => GoBack();
+    void GoBack()
+    {
+        if(back!=null) Guard(back);
+        else MoveTaskToBack(true);
     }
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+#if !EMULATOR_CHECK
         Window!.AddFlags(WindowManagerFlags.Secure);
+#endif
+        if(OperatingSystem.IsAndroidVersionAtLeast(33))
+            OnBackInvokedDispatcher.RegisterOnBackInvokedCallback(0,new BackHandler(this));
+        root=new LinearLayout(this){Orientation=Orientation.Vertical};
+        var frame=new FrameLayout(this);
+        frame.SetFitsSystemWindows(true);
+        frame.AddView(root,new FrameLayout.LayoutParams(-1,-1,GravityFlags.CenterHorizontal));
+        frame.LayoutChange+=(_,e)=>{
+            int margin=Math.Max(Dp(22),(e.Right-e.Left-Dp(540))/2);
+            root.SetPadding(margin,Dp(6),margin,0);
+        };
         scroll=new ScrollView(this);
-        scroll.SetFitsSystemWindows(true);
         body=new LinearLayout(this){Orientation=Orientation.Vertical};
-        body.SetPadding(Dp(22),Dp(16),Dp(22),Dp(40));
+        body.SetPadding(0,0,0,Dp(20));
         scroll.AddView(body);
-        SetContentView(scroll);
+        SetContentView(frame);
+        try
+        {
+            if(!RelayService.Running) Profile=Store.Load<Account>("account")??new Account();
+            page=Profile.Manager==null?Page.Manager:Profile.Groups.Count>0?Page.Home:Page.Pick;
+            if(page==Page.Pick)
+            {
+                selection.AddRange(Profile.Bots.Keys.Concat(Profile.Pending.Keys).Distinct());
+                if(savedInstanceState?.GetStringArray("choices") is { Length:>0 } saved)
+                {
+                    selection.Clear();
+                    selection.AddRange(saved.Where(Animates.Roles.ContainsKey));
+                    if(savedInstanceState.GetBoolean("continue")) page=Page.Connect;
+                }
+            }
+        }
+        catch { blocked=true; }
 #if EMULATOR_CHECK
+        Profile.Language=0;
+#endif
         Draw();
-        Start("chat");
-#else
-        try { account=Program.Store.Load<Account>("account"); }
-        catch { note="无法读取本机授权。请在系统设置清除应用数据，再导入。"; }
-        Draw();
+#if EMULATOR_CHECK
+        _=ExerciseWizard();
 #endif
     }
-
+    protected override void OnSaveInstanceState(Bundle state)
+    {
+        state.PutStringArray("choices",selection.ToArray());
+        state.PutBoolean("continue",page is Page.Connect or Page.Invite);
+        base.OnSaveInstanceState(state);
+    }
     protected override void OnStart()
     {
         base.OnStart();
+#if EMULATOR_CHECK
         RelayService.Visible=true;
+#endif
         RelayService.Changed+=Refresh;
-        if (operation==null && setup==null) Draw();
+        Refresh();
     }
     protected override void OnStop()
     {
+#if EMULATOR_CHECK
         RelayService.Visible=false;
+#endif
         RelayService.Changed-=Refresh;
         base.OnStop();
     }
@@ -96,146 +213,73 @@ public sealed class MainActivity : Activity
         base.OnDestroy();
     }
 
-    bool displayedRunning;
     void Refresh()
     {
-        if (displayedRunning!=RelayService.Running) { Draw(); return; }
-        state.Text="●  "+RelayService.Status;
-        events.Text=string.Join("\n",RelayService.Events);
+        if(page!=Page.Home || operation!=null || blocked) return;
+        if(displayedRunning!=RelayService.Running) { Draw(); return; }
+        if(status!=null) status.Text=StatusText();
+    }
+
+    void Go(Page target)
+    {
+        page=target;
+        note="";
+        Draw();
     }
 
     void Draw()
     {
+        if(IsDestroyed) return;
+        root.RemoveAllViews();
         body.RemoveAllViews();
+        ((View)root.Parent!).SetBackgroundColor(Color.ParseColor(Bg));
+        root.SetBackgroundColor(Color.ParseColor(Bg));
         displayedRunning=RelayService.Running;
-        Label("CHATTERBOX   /   ANDROID  01",12,Mint);
-        Label("锁屏群聊测试",27,"#F3FAFC",6);
-        state=Label("●  "+RelayService.Status,16,Mint,16);
-        state.Background=Shape("#1A3039");
-        state.SetPadding(Dp(16),Dp(14),Dp(16),Dp(14));
-        if (note!="") Label(note,15,Orange);
-        if (displayedRunning)
+        status=null;
+        back=null;
+        var top=Add(Horizontal(),0,root);
+        var mark=new ImageView(this);
+        mark.SetImageResource(Resource.Drawable.mark);
+        top.AddView(mark,new Layout(Dp(36),Dp(36)){RightMargin=Dp(9)});
+        Label("Chatterbox",20,Ink,0,top);
+        if(!blocked && operation==null && page!=Page.Room)
         {
-            Label("可以切换到 Telegram 或锁屏。为避免重复监听，请保持电脑端暂停。");
-            Button("停止监听",()=>StartService(new Intent(this,typeof(RelayService)).SetAction("stop")),Orange);
+            Btn(Profile.LightMode?"☾":"☀",()=>{ Profile.LightMode=!Profile.LightMode; Save(); Draw(); },top,flat:true)
+                .ContentDescription=T("Toggle theme","切换主题","テーマを切り替え");
+            Btn(new[]{"EN","中文","日本語"}[Profile.Language],()=>{
+                new AlertDialog.Builder(this)!.SetItems(new[]{"English","简体中文","日本語"},(_,e)=>Guard(()=>{
+                    Profile.Language=e.Which; Save(); Draw();
+                }))!.Show();
+            },top,flat:true);
         }
-        else if (operation!=null)
+        root.AddView(scroll,new Layout(-1,0,1));
+        if(blocked)
         {
-            Button("取消",()=>operation?.Cancel());
+            Label(T("Local data unreadable. Clear app data in Android settings to start over.","本地数据不可读，请在系统设置中清除应用数据后重试。","端末のデータを読み込めません。設定からアプリデータを消去してください。"),16,Alert,24);
+            return;
         }
-        else if (setup!=null)
+        if(operation!=null)
         {
-            Label($"已读取 {setup.Groups.Count} 个群 · {setup.Bots.Count} 个 Bot",18,"#FFFFFF");
-            Label("输入原管理 Bot 的 Token 以获取角色 Bot。管理 Token 不保存。");
-            var token=Add(new EditText(this){Hint="Manager Bot Token",InputType=InputTypes.ClassText|InputTypes.TextVariationPassword,SaveEnabled=false});
-            Button("连接原有 Bot",()=>{
-                var draft=setup;
-                if(draft==null) return;
-                string secret=token.Text!.Trim();
-                token.Text="";
-                Run("正在核对 Bot…",async ct=>{
-                    var imported=await draft.Connect(secret,ct);
-                    ct.ThrowIfCancellationRequested();
-                    Program.Store.Save("account",imported);
-                    account=imported; index=0; setup=null;
-                });
-            },Mint);
-            Button("返回",()=>{setup=null;note="";Draw();});
+            Label(note,22,Ink,32);
+            Add(new ProgressBar(this),24);
+            back=()=>operation?.Cancel();
+            Primary(T("Cancel","取消","キャンセル"),back);
         }
         else
         {
-            if(account is { Groups.Count:>0 })
+            if(note!="") Label(note,16,Alert,16);
+            switch(page)
             {
-                var g=account.Groups[index];
-                Label($"群 {index+1} / {account.Groups.Count}    ·    {g.Id}",14,Quiet,20);
-                Label(string.Join("  ·  ",g.Roles),19,"#FFFFFF",4);
-                if(account.Groups.Count>1)
-                    Button("切换到下一个群",()=>{index=(index+1)%account.Groups.Count;note="";Draw();});
-                Label("先暂停桌面端。测试模式下，只有你发的 /ping 会触发回复，不使用 Animates 额度。");
-                Button("开始 /ping 测试",()=>Start("ping"),Mint);
-                Label("真实群聊",18,"#FFFFFF",22);
-                var active=g.Roles.Except(g.Muted).ToArray();
-                bool ready=active.Length>0;
-                foreach(var name in active)
-                {
-                    var ok=Login.CanRefresh(Program.Store,name);
-                    ready &= ok;
-                    Button((ok?"✓  重新授权   ":"授权   ")+name,()=>Run("请在浏览器批准 "+name+"，然后返回这里。",async ct=>{
-                        await new Companion(Program.Store).Call(name,null,ct,replaceLogin:true);
-                        if(!Login.CanRefresh(Program.Store,name)) throw new ProbeError("Reauthorize");
-                    }));
-                }
-                Label($"使用 Animates 额度。图片分享{(g.SharePhotos?"开启":"关闭")}。使用默认提示词与 Smart 历史。");
-                if(ready) Button("开始群聊",()=>Start("chat"),Orange);
+                case Page.Manager: Manager(); break;
+                case Page.Pick: Pick(); break;
+                case Page.Connect: Connect(); break;
+                case Page.Invite: Invite(); break;
+                case Page.Home: Home(); break;
+                case Page.Room: Room(Profile.Groups[index]); break;
+                case Page.Account: AccountPage(); break;
             }
-            else
-            {
-                Label("复用电脑上的私人群",19,"#FFFFFF",24);
-                Label("选择从 Windows 导出的 Chatterbox-rooms.json，再填写管理 Bot 的 Token。角色授权在本机完成。");
-                Label("不需要重新建群或创建 Bot。请勿分享配置文件。");
-            }
-            Button(account==null?"选择群配置文件":"重新导入群配置",()=>{
-                var picker=new Intent(Intent.ActionOpenDocument);
-                picker.AddCategory(Intent.CategoryOpenable);
-                picker.SetType("*/*");
-                StartActivityForResult(picker,71);
-            },account==null?Mint:null);
+            if(back!=null) Btn("←  "+T("Back","返回","戻る"),back,flat:true);
         }
-        Label("本次记录   ·   最新在上",14,Mint,24);
-        events=Label(RelayService.Events.Count==0?"收发时间和屏幕状态会显示在这里。":string.Join("\n",RelayService.Events),14);
         scroll.ScrollTo(0,0);
-    }
-
-    protected override void OnActivityResult(int requestCode,Result resultCode,Intent? data)
-    {
-        base.OnActivityResult(requestCode,resultCode,data);
-        if(requestCode!=71 || resultCode!=Result.Ok || data?.Data==null) return;
-        try
-        {
-            using var stream=ContentResolver!.OpenInputStream(data.Data)!;
-            var buf=new byte[65537];
-            int n=stream.ReadAtLeast(buf,buf.Length,false);
-            if(n==buf.Length) throw new InvalidDataException();
-            setup=JsonSerializer.Deserialize<Setup>(buf.AsSpan(0,n));
-            if(setup?.Groups==null || setup.Bots==null) throw new InvalidDataException();
-            note="";
-        }
-        catch { setup=null; note="请选择桌面端导出的群配置文件。"; }
-        Draw();
-    }
-
-    async void Run(string message,Func<CancellationToken,Task> action)
-    {
-        if(operation!=null) return;
-        using var cancel=new CancellationTokenSource(TimeSpan.FromMinutes(5));
-        operation=cancel;
-        note=message;
-        Draw();
-        try { await action(cancel.Token); note=""; }
-        catch(System.OperationCanceledException) { note="已取消或超时"; }
-        catch(Exception e) { note=e is ProbeError { Message:"Wrong manager" } ? "请使用原管理 Bot 的 Token。" : "连接失败，请检查网络、管理 Token 和授权。"; }
-        finally { operation=null; if(!IsDestroyed) Draw(); }
-    }
-
-    void Start(string action)
-    {
-        if(Build.VERSION.SdkInt>=BuildVersionCodes.Tiramisu &&
-           CheckSelfPermission("android.permission.POST_NOTIFICATIONS")!=Permission.Granted)
-        {
-            pending=action;
-            RequestPermissions(["android.permission.POST_NOTIFICATIONS"],72);
-            return;
-        }
-        note="";
-        StartForegroundService(new Intent(this,typeof(RelayService)).SetAction(action).PutExtra("index",index));
-    }
-
-    public override void OnRequestPermissionsResult(int requestCode,string[] permissions,Permission[] grantResults)
-    {
-        base.OnRequestPermissionsResult(requestCode,permissions,grantResults);
-        if(requestCode!=72 || pending==null) return;
-        var action=pending;pending=null;
-        if(grantResults.FirstOrDefault(Permission.Denied)==Permission.Granted) Start(action);
-        else { note="请允许通知，以便随时停止监听。"; Draw(); }
     }
 }

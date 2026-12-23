@@ -1,21 +1,23 @@
+using static Chatterbox.Program;
 using Android.App;
 using Android.Content;
 using Android.OS;
 
 namespace Chatterbox;
 
-[Service(Name = "io.github.wenznyyoung.chatterbox.preview.RelayService", Exported = false)]
+[Service(Name = "io.github.wenznyyoung.chatterbox.RelayService", Exported = false)]
 public sealed class RelayService : Service
 {
     const int NotificationId = 41;
     const string Channel = "group_relay";
     internal static bool Running { get; private set; }
+    internal static Host? Active { get; private set; }
+#if EMULATOR_CHECK
     internal static bool Visible;
-    internal static readonly List<string> Events = new();
+#endif
     internal static event Action? Changed;
-    internal static string Status { get; private set; } = "已停止";
+    internal static string Status { get; private set; } = "";
     readonly CancellationTokenSource stop = new();
-    bool ping;
 
     public override IBinder? OnBind(Intent? intent) => null;
 
@@ -25,11 +27,11 @@ public sealed class RelayService : Service
         var quit = PendingIntent.GetService(this,1,new Intent(this,typeof(RelayService)).SetAction("stop"), PendingIntentFlags.Immutable);
         return new Notification.Builder(this,Channel)
             .SetSmallIcon(Resource.Drawable.notify)
-            .SetContentTitle(ping ? "Chatterbox · /ping" : "Chatterbox · 群聊")
-            .SetContentText("正在监听 Telegram 私人群")
+            .SetContentTitle("Chatterbox")
+            .SetContentText(T("Listening to private Telegram groups","正在监听 Telegram 私人群","Telegram の非公開グループを受信中"))
             .SetContentIntent(open)
             .SetOngoing(true)
-            .AddAction(new Notification.Action.Builder(null,"停止",quit).Build())
+            .AddAction(new Notification.Action.Builder(null,T("Stop","停止","停止"),quit).Build())
             .Build();
     }
 
@@ -37,66 +39,58 @@ public sealed class RelayService : Service
     {
         if (intent?.Action == "stop") { stop.Cancel(); return StartCommandResult.NotSticky; }
         if (Running) return StartCommandResult.NotSticky;
-        ping = intent?.Action == "ping";
+        if (stop.IsCancellationRequested || Profile.Groups.Count==0) { StopSelf(); return StartCommandResult.NotSticky; }
         var manager = (NotificationManager)GetSystemService(NotificationService)!;
-        manager.CreateNotificationChannel(new NotificationChannel(Channel,"群聊监听",NotificationImportance.Low));
+        manager.CreateNotificationChannel(new NotificationChannel(Channel,T("Group chat","群聊监听","グループチャット"),NotificationImportance.Low));
         StartForeground(NotificationId,Banner());
         Running = true;
-        _ = Listen(intent?.GetIntExtra("index",0) ?? 0);
+        _ = Listen();
         return StartCommandResult.NotSticky;
     }
 
     void Report(string value)
     {
-        var power = (PowerManager)GetSystemService(PowerService)!;
-        var locked = ((KeyguardManager)GetSystemService(KeyguardService)!).IsKeyguardLocked;
-        var screen = power.IsDeviceIdleMode ? "深睡" : !power.IsInteractive ? "熄屏" : Visible ? "前台" : "后台";
         var parts = value.Split('|',2);
         Status = parts[0] switch
         {
-            "live" => ping ? "等待 /ping" : "群聊监听中", "checking" => "核验群成员",
-            "ask" => parts[1] + " 正在输入", "sent" => "本轮已发出", "bubble" => "首条已发出",
-            "ping" => "收到 /ping", "pong" => "Pong 已发出", "retry" => "网络重连中",
-            "unsafe" => "群成员变化，已暂停", "synced" => "已核验群成员", "photo" => "读取图片",
-            "photosOff" => "图片分享已关闭", "album" => "请单张发图", "stopped" => "本轮已停止",
-            "end" => "监听已停止", "auth" => "请重新授权角色", "conflict" => "其他设备正在监听，请暂停电脑端",
-            _ => "请检查网络、群成员或授权"
+            "live" or "sent" or "synced" => T("Listening","监听中","受信中"),
+            "checking" => T("Checking members…","正在核验成员…","メンバーを確認中…"),
+            "ask" => parts[1]+T(" is typing…"," 正在输入…"," が入力中…"),
+            "retry" => T("Reconnecting…","正在重新连接…","再接続中…"),
+            "unsafe" => T("Check group members and access","请核对群成员和授权","メンバーと認証を確認してください"),
+            "photo" => T("Reading photo…","正在读取图片…","写真を読み込み中…"),
+            "photosOff" => T("Photo sharing is off","图片分享已关闭","写真の共有はオフです"),
+            "album" => T("Send one photo at a time","请单张发图","写真は1枚ずつ送ってください"),
+            "stopped" => T("Round stopped","本轮已停止","今回の返信を停止しました"),
+            "end" => "",
+            "conflict" => T("Stop the other device first","请先停止另一台设备的监听","他の端末で受信を停止してください"),
+            _ when value.Contains("Reauthorize") => T("Renew Companion access","请重新授权角色","コンパニオンを再認証してください"),
+            _ when value.Contains("out of credits") => T("Out of Animates credits","Animates 额度不足","Animates のクレジット不足"),
+            _ => T("Check connection, members and access","请检查网络、成员和授权","接続、メンバー、認証を確認してください")
         };
-        Events.Insert(0,$"{DateTime.Now:HH:mm:ss}  {screen}{(locked ? "·锁定" : "")}  {Status}");
-        if (Events.Count > 20) Events.RemoveAt(20);
 #if EMULATOR_CHECK
+        var power = (PowerManager)GetSystemService(PowerService)!;
+        var locked = ((KeyguardManager)GetSystemService(KeyguardService)!).IsKeyguardLocked;
         if (parts[0]=="error") Android.Util.Log.Error("RelayCheck",value);
         Android.Util.Log.Info("RelayCheck",$"{parts[0]} visible={Visible} interactive={power.IsInteractive} locked={locked} idle={power.IsDeviceIdleMode}");
 #endif
         Changed?.Invoke();
     }
 
-    async Task Listen(int index)
+    async Task Listen()
     {
         try
         {
             Report("checking");
             var vault = Program.Store;
 #if EMULATOR_CHECK
-            var account = Emulator.Create(vault);
-            using var testHttp = new HttpClient(new Emulator());
             var companion = new Companion(vault,()=>new Emulator());
-            var gateway = new Gateway(account,testHttp,()=>{});
-            bool Ready(string role) => true;
 #else
-            var saved = vault.Load<Account>("account")!;
-            var group = saved.Groups[index];
-            var account = new Account { Owner=saved.Owner, Groups=[group],
-                Bots=group.Roles.ToDictionary(name=>name,name=>saved.Bots[name]) };
             var companion = new Companion(vault);
-            var gateway = new Gateway(account,Program.Http,()=>{});
-            bool Ready(string role) => ping || group.Muted.Contains(role) || Login.CanRefresh(vault,role);
 #endif
-            var host = new Host(account,gateway,companion,Report)
-            {
-                Authorized=Ready, PingOnly=ping, FirstBubble=(_,_,_)=>Report("bubble")
-            };
-            await host.Listen(stop.Token);
+            Active = new Host(Profile,Program.Gateway,companion,Report) { Authorized=Ready };
+            Active.Changed += _ => Changed?.Invoke();
+            await Active.Listen(stop.Token);
         }
         catch (Exception) when (stop.IsCancellationRequested) { }
         catch (Exception e)
@@ -108,7 +102,9 @@ public sealed class RelayService : Service
         }
         finally
         {
+            Active=null;
             Running=false;
+            Changed?.Invoke();
             if (stop.IsCancellationRequested) Report("end");
             StopForeground(StopForegroundFlags.Remove);
             StopSelf();
