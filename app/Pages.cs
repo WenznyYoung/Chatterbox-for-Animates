@@ -329,6 +329,17 @@ public partial class MainWindow
             Add(Item(history,n,smart),16);
         }
         Divider(16);
+        var photos = new CheckBox { IsChecked=g.SharePhotos };
+        photos.Click += (_,_) =>
+        {
+            g.SharePhotos=photos.IsChecked==true;
+            if (!g.SharePhotos) host.Stop(g);
+            Save();
+            Idle();
+        };
+        Add(Item(Setting("M3 4H21V20H3Z M3 17L9 11L13 15L16 12L21 17 M15 8A1 1 0 1 0 17 8A1 1 0 1 0 15 8",
+            T("Share photos","分享图片","写真の共有"),T("Send photos to Animates for each responding Companion.","将图片发给 Animates，供本轮回复的角色查看。","返信するコンパニオンごとに写真を Animates に送信します。"),photos),photos),16);
+        Divider(16);
         var title = T("Reply settings","回复设置","返信設定");
         var summary = Label("",13);
         var header = Setting("M3 6H8 M14 6H19 M3 16H11 M17 16H19 M14 6A3 3 0 1 1 8 6A3 3 0 1 1 14 6 M17 16A3 3 0 1 1 11 16A3 3 0 1 1 17 16",

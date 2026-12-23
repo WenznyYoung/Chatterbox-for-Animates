@@ -4,19 +4,19 @@
 
 Telegram の非公開グループで、お気に入りの Animates コンパニオンと一緒に話せます。全員に順番に答えてもらったり、`@Asami` と入力して Asami だけに答えてもらったりできます。会話のきっかけはいつもあなたのメッセージです。
 
-[**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
+[**v1.0.1 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.1/Chatterbox-v1.0.1-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
 
-[**macOS ベータ 1**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.1) · [**Apple Silicon · M シリーズ**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.1/Chatterbox-v1.1.0-macos-beta.1-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.1/Chatterbox-v1.1.0-macos-beta.1-osx-x64.zip)
+[**macOS ベータ 2**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.2) · [**Apple Silicon · M シリーズ**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.2/Chatterbox-v1.1.0-macos-beta.2-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.2/Chatterbox-v1.1.0-macos-beta.2-osx-x64.zip)
 
 <details>
 <summary><strong>Mac でのインストールと初回起動</strong></summary>
 
 1. ** → この Mac について** で、チップが Apple M シリーズなら **Apple Silicon**、プロセッサが Intel なら **Intel** を選びます。
 2. Finder で ZIP をダブルクリックします。**Chatterbox.app** を「アプリケーション」に移動し、そこから開きます。
-3. このベータ版はアドホック署名のみで、Apple の公証を受けていません。開発元を確認できないと表示されたら、入手先と [SHA-256 チェックサム](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.1) を確認してください。信頼できる場合に限り「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で承認します。破損やマルウェアの警告が出たら起動を中止してください。[Apple の案内](https://support.apple.com/en-us/102445)
+3. このベータ版はアドホック署名のみで、Apple の公証を受けていません。開発元を確認できないと表示されたら、入手先と [SHA-256 チェックサム](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.2) を確認してください。信頼できる場合に限り「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で承認します。破損やマルウェアの警告が出たら起動を中止してください。[Apple の案内](https://support.apple.com/en-us/102445)
 4. 以下の手順でグループを作成します。画像は Windows 版です。Mac ではメニューバーのアイコンから再表示と終了ができます。テスト専用の Bot を使い、同じ Bot を複数の端末で同時に動かさないでください。ローカル画像の読み込みは Windows 版のみです。
 
-起動できなかった場合も、チップ名、macOS のバージョン、どの操作で止まったかをお知らせください。[Mac 版のソースとビルド手順](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.1/desktop/README.md)
+起動できなかった場合も、チップ名、macOS のバージョン、どの操作で止まったかをお知らせください。[Mac 版のソースとビルド手順](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.2/desktop/README.md)
 
 </details>
 
@@ -28,7 +28,7 @@ Telegram アカウントと、ご自身の Animates の利用権限とクレジ�
 
 ## はじめてのグループチャット
 
-**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0) から `Chatterbox-v1.0.0-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
+**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.1) から `Chatterbox-v1.0.1-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
 
 > **グループの設定は初期設定のままで使うことを強くおすすめします。** まずはランダム順、スマート履歴、標準プロンプトで試し、必要なときだけ変更してください。普段は短いメッセージを 1〜3 通ほど、話題によっては長めに返すように設定されています。
 
@@ -66,6 +66,14 @@ Telegram で自分が所有者の非公開グループを作ります。「グ�
 <img src="docs/guide/group-ja.png" width="700" alt="Asami と Benny のグループでランダム順とスマート履歴を有効にした例">
 
 </details>
+
+## 写真を共有する
+
+「グループチャット」で対象のグループを選び、「写真の共有」をオンにします。初期設定はグループごとにオフです。写真は説明なしでも送れます。キャプションに `@Benny どう思う？` と書くと、写真を見て返信するのは Benny だけです。指名しない場合は通常の発言順で参加中のコンパニオンが返信します。返信にはクレジットがかかる場合があります。
+
+Telegram から写真を一度だけ取得し、返信するコンパニオンごとに Animates にアップロードします。画像ファイルは端末に保存しません。キャプション、[Photo] の印、返信内容は履歴を通じてほかのコンパニオンに伝わる場合があります。過去の写真にテキストで返信しても、写真は再送されません。
+
+1 回に 1 枚、4 MiB までの JPEG、PNG、WebP に対応しています。Telegram の写真は上限内で最大のサイズを選びます。アルバムや転送されたメッセージは対象外です。共有がオフの場合はキャプションも無視します。
 
 ## 次にほしい機能は？
 
