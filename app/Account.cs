@@ -28,6 +28,7 @@ sealed class Group
     public HashSet<string> Muted { get; set; } = new();
     public string Listener { get; set; } = "";
     public bool RandomOrder { get; set; } = true;
+    public bool SharePhotos { get; set; }
     public bool Smart { get; set; } = true;
     public int Count { get; set; } = 10;
     public const int DefaultLimit = 10, MaxLimit = 20, DelayCeiling = 2000;
@@ -96,16 +97,16 @@ sealed class Login(Vault vault, string name, bool replacing = false) : ITokenCac
     }
 }
 
-sealed class Companion(Vault vault, Func<HttpMessageHandler>? mock = null)
+sealed class Companion(Vault vault, Func<HttpMessageHandler>? mock = null, HttpClient? testUploads = null)
 {
     readonly SemaphoreSlim serial = new(1);
-    public async Task<string> Call(string role, string? prompt, CancellationToken ct, bool replaceLogin = false)
+    public async Task<string> Call(string role, string? prompt, CancellationToken ct, bool replaceLogin = false, ChatPhoto? photo = null)
     {
         await serial.WaitAsync(ct);
         try
         {
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeout.CancelAfter(TimeSpan.FromSeconds(prompt == null ? 300 : 100));
+            timeout.CancelAfter(TimeSpan.FromSeconds(prompt == null ? 300 : photo == null ? 100 : 155));
             var login = new Login(vault,role,replaceLogin);
             var reply = await Animates.Use(role, login, prompt == null, _ => {},
                 async (client, token) =>
@@ -116,14 +117,18 @@ sealed class Companion(Vault vault, Func<HttpMessageHandler>? mock = null)
                         if (!tools.Any(x=>x.Name == "ask")) throw new ProbeError("ask unavailable");
                         return role;
                     }
-                    var result = await client.CallToolAsync("ask", new Dictionary<string,object?> { ["text"] = prompt }, cancellationToken:token);
-                    if (result.IsError == true) throw new ProbeError("ask failed");
+                    var args = new Dictionary<string,object?> { ["text"] = prompt };
+                    if (photo != null) args["image_id"] = await photo.Upload(client,testUploads,token);
+                    token.ThrowIfCancellationRequested();
+                    var result = await client.CallToolAsync("ask",args,cancellationToken:token);
+                    if (result.IsError == true) throw new ProbeError(photo == null ? "ask failed" : "Animates · image request failed");
                     var raw = result.StructuredContent?.GetRawText() ?? result.Content.OfType<TextContentBlock>().FirstOrDefault()?.Text;
                     var data = JsonNode.Parse(raw ?? "{}");
                     if ((string?)data?["status"] == "completed" && (string?)data?["text"] is string text && !string.IsNullOrWhiteSpace(text))
                         return text.Trim();
                     throw new ProbeError((string?)data?["reason"] switch
                     {
+                        "image_unavailable" or "image_invalid" or "image_not_uploaded" or "image_too_large" or "vision_unavailable" => "Animates · image unavailable",
                         "out_of_credits" => "Animates · out of credits",
                         _ => (string?)data?["status"] switch
                         {

@@ -187,6 +187,13 @@ sealed class Gateway(Account account, HttpClient http, Action save)
         return check;
     }
 
+    public async Task<ChatPhoto> Download(string role, string fileId, CancellationToken ct)
+    {
+        var bot = account.Bots[role];
+        var file = await Call(bot,"getFile",new { file_id=fileId },ct);
+        return await ChatPhoto.Read(http,bot,file,ct);
+    }
+
     public async Task Send(string name, long chat, string text, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();

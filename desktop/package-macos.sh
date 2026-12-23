@@ -12,7 +12,7 @@ esac
 mkdir -p "$work"
 bash "$(dirname "$0")/build-macos.sh" "$rid" "$work/Chatterbox.app"
 cd "$work"
-zip="Chatterbox-v1.1.0-macos-beta.1-$rid.zip"
+zip="Chatterbox-v1.1.0-macos-beta.2-$rid.zip"
 ditto -c -k --norsrc --keepParent Chatterbox.app "$zip"
 shasum -a 256 "$zip" | tee "$zip.sha256"
 ditto -x -k "$zip" "Test Install"

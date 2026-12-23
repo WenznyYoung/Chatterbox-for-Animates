@@ -12,7 +12,7 @@ sealed partial class ChatWindow : Window
 {
     readonly Vault vault;
     readonly Account account;
-    readonly HttpClient http = new();
+    readonly HttpClient http = new(new HttpClientHandler { AllowAutoRedirect=false, UseCookies=false });
     readonly Host host;
     readonly Gateway gateway;
     readonly Companion companion;
@@ -205,7 +205,10 @@ sealed partial class ChatWindow : Window
             "bind"=>T("Send the copied command in your group","请在群里发送复制的指令","グループにコマンドを送信"),
             "copy"=>T("Copy this command","请手动复制","コピーしてください"),
             "unsafe"=>T("Group paused. Check members.","群组已暂停，请核对成员","停止中。メンバーを確認"),
-            "ask"=>T("Waiting for","等待回复","返信待ち"),
+            "photosOff" => T("Enable photo sharing in Group chat","请先在群聊页开启「分享图片」","グループチャットで写真の共有をオンにしてください"),
+            "photo" => T("Loading photo…","正在读取图片…","写真を読み込んでいます…"),
+            "album" => T("Send one photo at a time","请单独发送一张图片","写真は1枚ずつ送信してください"),
+            "ask" => T("Waiting for","等待回复","返信待ち"),
             "retry"=>T("Reconnecting…","正在重连…","再接続中…"),
             "checking"=>T("Checking…","正在检查…","確認中…"),
             "authorize"=>T("Allow offline access to renew your login.","请授权离线访问以自动续期","自動更新にはオフラインアクセスが必要です"),

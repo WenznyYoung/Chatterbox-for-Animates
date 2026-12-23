@@ -19,7 +19,7 @@ static partial class Smoke
         using var client = new HttpClient(fake);
         var g = new Gateway(a, client, ()=>vault.Save("account",a));
         var companion = new Companion(vault, () => new Mcp(fake));
-        using var timer = new CancellationTokenSource(TimeSpan.FromSeconds(25));
+        using var timer = new CancellationTokenSource(TimeSpan.FromSeconds(45));
         var ct = timer.Token;
         await g.Setup(Fixture.Manager, _=>true,ct);
         Check(a.Manager?.Username=="mock_manager_bot" && fake.Enabled,"dedicated manager");
@@ -105,6 +105,88 @@ static partial class Smoke
         bubbles.Accept(Message(23,"@Benny test"),ct);
         await bubbles.Current;
         Check(fake.Sent.Count==sent+11 && fake.Prompts.Last().StartsWith("Test limit 1"),"configured cap follows next ask");
+        await TestPhotos(a,draft,g,fake,client,vault,ct);
+    }
+
+    static async Task TestPhotos(Account a,Group draft,Gateway g,Fixture fake,HttpClient client,Vault vault,CancellationToken ct)
+    {
+        fake.Missing.Add(a.Bots["Mika"].Id);
+        var companion = new Companion(vault,()=>new Mcp(fake),client);
+        var statuses=new List<string>();
+        var room=new Conversation(a,draft,g,companion,statuses.Add);
+        draft.RandomOrder=false;
+        draft.Smart=true;
+        fake.Reply="photo reaction";
+        int asks=fake.Prompts.Count;
+        JsonNode Photo(int id,string caption="")
+        {
+            var update=Message(id,"");
+            var msg=update["message"]!.AsObject();
+            msg.Remove("text");
+            msg["photo"]=JsonNode.Parse("""[{"file_id":"preview","width":100,"height":80},{"file_id":"large","width":1280,"height":960},{"file_id":"huge","width":4000,"height":3000,"file_size":6000000}]""");
+            if (caption.Length>0) msg["caption"]=caption;
+            return update;
+        }
+        room.Accept(Photo(24),ct);
+        Check(!draft.SharePhotos && statuses.Last()=="photosOff" && fake.Downloads==0,"photo sharing off by default");
+        draft.SharePhotos=true;
+        var album=Photo(25);
+        album["message"]!["media_group_id"]="album";
+        room.Accept(album,ct);
+        Check(statuses.Last()=="album" && fake.Downloads==0,"albums do not start multiple paid turns");
+        var forwarded=Photo(26);
+        forwarded["message"]!["forward_origin"]=new JsonObject();
+        room.Accept(forwarded,ct);
+        var bot=Photo(27);
+        bot["message"]!["from"]!["is_bot"]=true;
+        room.Accept(bot,ct);
+        room.Accept(Photo(28,"/stop"),ct);
+        Check(fake.Downloads==0 && fake.Prompts.Count==asks && statuses.Last()=="stopped","ignore forwarded and bot images, respect stop");
+        room.Accept(Photo(29),ct);
+        await room.Current;
+        Check(fake.Downloads==1 && fake.Uploads==2 && fake.ImageIds.TakeLast(2).SequenceEqual(new[]{"photo-asami","photo-raccoon"}) &&
+            fake.Prompts.Count==asks+2 && fake.Prompts[^1].Contains("photo reaction") && fake.Prompts[^1].Contains("[Photo]"),
+            "one Telegram download, two Companion-specific uploads, same-round context");
+        room.Accept(Photo(30,"@Benny 这是什么？"),ct);
+        await room.Current;
+        Check(fake.Downloads==2 && fake.Uploads==3 && fake.Prompts.Count==asks+3 && fake.ImageIds.Last()=="photo-raccoon" &&
+            fake.Prompts.Last().Contains("@Benny 这是什么？"),"photo caption targets one bot and preserves Unicode");
+        room.Accept(Message(31,"@Asami follow up"),ct);
+        await room.Current;
+        Check(fake.ImageIds.Last()==null && fake.Uploads==3 && fake.Prompts.Last().Contains("这是什么？") &&
+            !fake.Prompts.Last().Contains("photo-raccoon"),"Smart history carries caption, never bytes or image IDs");
+        var spoof=Photo(32);
+        spoof["message"]!["sender_chat"]=new JsonObject();
+        room.Accept(spoof,ct);
+        Check(room.Paused && fake.Downloads==2,"anonymous sender cannot upload");
+        room.Apply(await g.Discover(draft,ct));
+        fake.BadUrl=true;
+        room.Accept(Photo(33,"@Benny"),ct);
+        await room.Current;
+        Check(fake.Uploads==3 && statuses.Last().Contains("unsupported photo upload") && fake.Prompts.Count==asks+4,
+            "reject unexpected upload host without sending the caption as a text-only ask");
+        fake.BadUrl=false;
+        room.Accept(Photo(34),ct);
+        room.Stop();
+        await room.Current;
+        Check(fake.Downloads==3,"stop cancels pending photo");
+        var doc=Photo(35,"@Asami");
+        var body=doc["message"]!.AsObject();
+        body.Remove("photo");
+        body["document"]=JsonNode.Parse("""{"file_id":"large","mime_type":"image/png","file_size":4200000}""");
+        room.Accept(doc,ct);
+        Check(statuses.Last().Contains("4 MiB") && fake.Downloads==3,"oversized file is rejected before transfer");
+        body["message_id"]=36L;
+        body["document"]!["file_size"]=1200L;
+        room.Accept(doc,ct);
+        await room.Current;
+        Check(fake.Downloads==4 && fake.Uploads==4 && fake.ImageIds.Last()=="photo-asami","single image document");
+        fake.Count=4;
+        room.Accept(Photo(37),ct);
+        await room.Current;
+        Check(room.Paused && fake.Downloads==4 && fake.Uploads==4,"unverified roster blocks photo download and upload");
+        fake.Count=3;
+        draft.SharePhotos=false;
     }
 
     static async Task MembershipTest(Account a, Gateway gateway, Group draft, Conversation existing,
@@ -196,8 +278,17 @@ static partial class Smoke
             object result;
             if(method=="initialize") result = new {protocolVersion="2025-06-18",capabilities=new {tools=new {}},serverInfo=new {name="fake",version="1"}};
             else if(method=="tools/list") result = new {tools=new[]{new {name="ask",inputSchema=new {type="object"}}}};
+            else if(method=="tools/call" && (string?)data["params"]?["name"]=="prepare_image")
+            {
+                if ((string?)data["params"]?["arguments"]?["source"]!="upload") throw new ProbeError("Unexpected source");
+                result=new {content=Array.Empty<object>(),structuredContent=new {
+                    status="upload_required",image_id="photo-"+request.RequestUri!.Segments.Last(),max_bytes=4194304,
+                    accepted_types=new[]{"image/jpeg"},upload_command="curl -F 'file=@<path>;filename=fixture-file'",
+                    upload_url=f.BadUrl?"https://invalid.example/upload":"https://upload.imagedelivery.net/example"}};
+            }
             else if(method=="tools/call" && (string?)data["params"]?["name"]=="ask")
             {
+                f.ImageIds.Add((string?)data["params"]?["arguments"]?["image_id"]);
                 f.Prompts.Add((string)data["params"]!["arguments"]!["text"]!);
                 if(f.JoinDuringAsk){ f.Count++; f.JoinDuringAsk=false; }
                 string answer = f.Reply ?? f.Prompts.Count switch
@@ -216,7 +307,9 @@ static partial class Smoke
     sealed class Fixture : HttpMessageHandler
     {
         public const string Manager="11111:offline_manager_credential";
-        public bool Enabled,JoinDuringAsk;
+        public bool Enabled,JoinDuringAsk,BadUrl;
+        public int Downloads,Uploads;
+        public List<string?> ImageIds=new();
         public string? Pending, Reply;
         public int Count=3, PhotoChecks, AvatarUploads;
         public long Polled;
@@ -229,6 +322,19 @@ static partial class Smoke
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct)
         {
             var uri=request.RequestUri!;
+            if(uri.Host=="upload.imagedelivery.net" && request.Content is MultipartFormDataContent form)
+            {
+                var part=form.Single();
+                if(part.Headers.ContentDisposition?.FileName?.Trim('"')!="fixture-file" || part.Headers.ContentType?.MediaType!="image/jpeg"
+                    || request.Headers.Authorization!=null || (await part.ReadAsByteArrayAsync(ct)).Length!=12) throw new ProbeError("Unexpected multipart body");
+                Uploads++;
+                return new(HttpStatusCode.OK){Content=JsonContent.Create(new {success=true})};
+            }
+            if(request.Method==HttpMethod.Get && uri.AbsolutePath.StartsWith("/file/bot22222:") && uri.AbsolutePath.EndsWith("/photos/file_1.jpg"))
+            {
+                Downloads++;
+                return new(HttpStatusCode.OK){Content=new ByteArrayContent(new byte[]{255,216,255,1,2,3,4,5,6,7,255,217})};
+            }
             long id=long.Parse(uri.Segments[1][3..].Split(':')[0]);
             if (uri.Segments.Last()=="setMyProfilePhoto" && request.Content is MultipartFormDataContent && ready.Contains(id))
             {
@@ -239,6 +345,9 @@ static partial class Smoke
             object result;
             switch(uri.Segments.Last())
             {
+                case "getFile":
+                    if ((string?)data["file_id"]!="large") throw new InvalidDataException();
+                    result=new {file_path="photos/file_1.jpg"};break;
                 case "getUserProfilePhotos": PhotoChecks++; result=new {total_count=0,photos=Array.Empty<object>()};break;
                 case "getMe": result=new {id,username=bots[id],can_manage_bots=Enabled,can_join_groups=true,can_read_all_group_messages=ready.Contains(id)};break;
                 case "getWebhookInfo": result=new {url=""};break;

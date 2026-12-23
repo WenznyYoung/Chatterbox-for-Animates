@@ -6,13 +6,13 @@
     <RuntimeIdentifiers>osx-arm64;osx-x64;win-x64</RuntimeIdentifiers>
     <Nullable>enable</Nullable>
     <AssemblyName>Chatterbox</AssemblyName>
-    <Version>1.1.0-macos-beta.1</Version>
+    <Version>1.1.0-macos-beta.2</Version>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <DebugType>none</DebugType>
     <AvaloniaVersion>12.2.2</AvaloniaVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../app/Globals.cs;../app/Account.cs;../app/Gateway.cs;../app/Conversation.cs" />
+    <Compile Include="../app/Globals.cs;../app/ChatPhoto.cs;../app/Account.cs;../app/Gateway.cs;../app/Conversation.cs" />
     <Compile Include="../app/ConversationChecks.cs;../app/RenewalChecks.cs" />
     <Compile Include="../core/PrivateRoom.cs;../probe/Animates.cs;../probe/Telegram.cs;../probe/ProbeError.cs" />
     <PackageReference Include="ModelContextProtocol.Core" Version="2.5.0" />

@@ -141,6 +141,14 @@ sealed partial class ChatWindow
                 "0 条仅省略本次历史。重新开启前可清空上下文，避免补发旧消息。","0 件は今回の履歴を省略します。再開前に履歴をクリアすると以前の発言を共有せずに済みます。"),13,Sub));
         }
         Rule();
+        Toggle(T("Share photos","分享图片","写真の共有"), group.SharePhotos, enabled=>{
+            group.SharePhotos=enabled;
+            if (!enabled) host.Stop(group);
+            Changed();
+            Report("ready");
+        });
+        Add(Label(T("Send photos to Animates for each responding Companion.","将图片发给 Animates，供本轮回复的角色查看。","返信するコンパニオンごとに写真を Animates に送信します。"),13,Sub));
+        Rule();
         Add(Pair(Label(T("Reply settings","回复设置","返信設定"),16,Ink,true),
             Btn(T(expanded?"Close":"Customize",expanded?"收起":"自定义",expanded?"閉じる":"カスタマイズ"),()=>{expanded=!expanded;Draw();})));
         if(expanded) Settings(group);
