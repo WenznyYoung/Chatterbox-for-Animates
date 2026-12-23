@@ -70,7 +70,7 @@ static class Animates
         {
             ProtocolVersion = "2025-06-18",
             InitializationTimeout = TimeSpan.FromMinutes(5),
-            ClientInfo = new() { Name = "chatterbox", Version = "1.0.1" }
+            ClientInfo = new() { Name = "chatterbox", Version = "1.0.2" }
         }, cancellationToken: ct);
         return await run(client, ct);
     }

@@ -303,8 +303,14 @@ static partial class Smoke
             if (caption.Length>0) msg["caption"]=caption;
             return update;
         }
+        Check(draft.SharePhotos && JsonSerializer.Deserialize<Group>("{}")!.SharePhotos,
+            "new groups and profiles without a photo setting default to sharing");
+        draft.SharePhotos=false;
+        var restored=JsonSerializer.Deserialize<Group[]>(JsonSerializer.Serialize(new[]{draft,new Group()}))!;
+        Check(!restored[0].SharePhotos && restored[1].SharePhotos,
+            "photo opt-out survives restart independently of other groups");
         room.Accept(Photo(24),ct);
-        Check(!draft.SharePhotos && statuses.Last()=="photosOff" && fake.Downloads==0,"photo sharing off by default");
+        Check(!draft.SharePhotos && statuses.Last()=="photosOff" && fake.Downloads==0,"disabled photo sharing skips download");
         draft.SharePhotos=true;
         var album=Photo(25);
         album["message"]!["media_group_id"]="album";

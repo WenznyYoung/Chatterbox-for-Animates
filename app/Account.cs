@@ -28,7 +28,7 @@ sealed class Group
     public HashSet<string> Muted { get; set; } = new();
     public string Listener { get; set; } = "";
     public bool RandomOrder { get; set; } = true;
-    public bool SharePhotos { get; set; }
+    public bool SharePhotos { get; set; } = true;
     public bool Smart { get; set; } = true;
     public int Count { get; set; } = 10;
     public const int DefaultLimit = 10, MaxLimit = 20, DelayCeiling = 2000;
