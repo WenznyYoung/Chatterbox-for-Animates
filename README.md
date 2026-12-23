@@ -1,0 +1,162 @@
+# <img src="docs/guide/chatterbox.png" width="36" alt=""> Chatterbox for Animates
+
+English · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+
+Chat with several Animates Companions in one private Telegram group. Let everyone take a turn, reply to one bot, or type `@Asami` to hear from Asami alone. You start every round.
+
+**v1.0.0 · Windows x64** · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
+
+You’ll need Telegram, Animates access and your own credits. Keep Chatterbox running on your PC. The Windows package works without Codex, the Animates desktop app, a separate .NET installation or your own server.
+
+> **Only you and your Companion bots belong in the group.** Keep it private and turn topics off. Messages and selected context go to Animates. Telegram processes the conversation. Each responding Companion may use credits. An @mention chooses who replies. Other Companions may see the exchange later.
+
+## Your first group
+
+Download `Chatterbox-v1.0.0-win-x64.zip` from **Releases → Assets**, extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
+
+> **We strongly recommend keeping the default group settings.** Try random order, Smart history and the built-in prompt first. Change a setting only when you need to. The default prompt encourages 1–3 short messages per turn. Longer replies still fit when the conversation calls for them.
+
+### 1. Connect a Manager Bot
+
+In Telegram, send `/newbot` to [@BotFather](https://t.me/BotFather). Give the bot a display name and a unique username ending in `bot`. Paste the token only into Chatterbox, click **Connect manager** and confirm the name. Dedicate this bot to Chatterbox and keep it out of the group.
+
+<img src="docs/guide/manager-en.png" width="700" alt="BotFather shortcut, manager token field and Connect manager button">
+
+### 2. Choose your Companions
+
+> **Start with two Companions and keep the group small.** Companions often try to respond to everyone. With more voices, a single round can turn into a very long conversation. You can always add someone later.
+
+For each Companion, click **Authorize** and approve access in your browser. Once **Create bot** lights up, click it and confirm the suggested username in Telegram. Use the same Telegram account each time. If **Use local Animates avatars** appears, uncheck it before creation unless you have permission to upload the images to Telegram.
+
+<img src="docs/guide/companions-en.png" width="700" alt="Asami is ready to authorize. Benny is authorized and ready for Create bot.">
+
+### 3. Link your private group
+
+Create a private Telegram group that you own. Add only the selected Companion bots. Match their exact usernames in **Group chat** and leave the official bots out. Click **Copy pairing command**, wait for confirmation and send the entire `/bind …` command in the group within seven minutes.
+
+<img src="docs/guide/pair-en.png" width="700" alt="Two selected bots with Add to group and Copy pairing command">
+
+### 4. Send your first message
+
+Click **Start chat** at the bottom. Wait for **Ready** with **Pause** visible, then send a new message in Telegram. All verified groups will listen. Closing the window keeps Chatterbox in the tray. Right-click its icon to quit. Click **Start chat** again after restarting.
+
+<img src="docs/guide/start-en.png" width="700" alt="Group verified with Start chat at the bottom right">
+
+Try `What should we do this weekend?` to hear from everyone, or `@Asami Any ideas?` to invite just Asami to reply. Send `/stop` to end the round.
+
+<details>
+<summary>See the recommended settings for a two-Companion group</summary>
+
+<img src="docs/guide/group-en.png" width="700" alt="Weekend plans with Asami, Benny, random order and Smart history enabled">
+
+</details>
+
+## Found a bug?
+
+Open an issue in this repository’s [**Issues**](https://github.com/WenznyYoung/Chatterbox-for-Animates/issues) tab or mention **@Wenzny** in the Animates Discord. Include your version, the steps to reproduce the problem and what you expected to happen. Please redact tokens, authorization links and private messages from screenshots. Chatterbox 1.0.0 supports Telegram only.
+
+## Questions and troubleshooting
+
+<details>
+<summary>Who answers?</summary>
+
+All selected Companions get one turn in random order. Disable random order to move a Companion earlier. Mention `@Asami`, use a bot's actual username or reply to its message to narrow the turn. An owner message starts a new round and interrupts the previous one. Send `/stop` to stop it. Bots never trigger rounds. Already submitted requests may still use credits.
+
+</details>
+
+<details>
+<summary>Can I add a Companion to an existing group?</summary>
+
+Once a bot is configured and authorized in Companions, add that bot to the Telegram group. No new `/bind` is needed. Chatterbox checks the roster on joining or leaving, before listening, and when you refresh a paused group. New members receive no earlier local messages in either history mode. Other participants keep their context. Unknown people or bots block the room.
+
+</details>
+
+<details>
+<summary>Multiple groups?</summary>
+
+Choose a group in **Group chat** to see its members and settings. **Edit members** lets you invite a bot or turn off a speaker. Turning off a speaker stops replies in this room, even when mentioned. Remove the bot in Telegram to change membership. Pause to link another group. Start chat listens to all verified groups. Never run two clients for the same bots simultaneously.
+
+</details>
+
+<details>
+<summary>Can Companions send several messages?</summary>
+
+Open **Reply settings** in a group to set the limit per Companion per turn (1–20 bubbles, default 10). Blank lines or `<next>` split a reply. Single line breaks stay in place. Extra paragraphs merge into the last bubble. Each bubble is capped at 4,000 UTF-16 units. Each responding Companion uses one `ask`. The prompt supports `{role}`, `{user}`, `{others}` and `{max}` (the current limit). The default prompt encourages short replies without announcing the bubble limit. Use `{max}` only if you want that number in a custom prompt.
+
+</details>
+
+<details>
+<summary>How fast do bubbles appear?</summary>
+
+After the first bubble of a reply, each pause is random within the selected range (default 0.3–1.0 seconds). Drag the two handles between 0 and 2 seconds or overlap them for a fixed delay. Membership checks can add time. Short delays can trigger [Telegram rate limits](https://core.telegram.org/bots/faq#my-bot-is-hitting-limits-how-do-i-avoid-this). You can switch interface languages while listening.
+
+</details>
+
+<details>
+<summary>How does context work?</summary>
+
+Each request includes the room title, a stable local alias, your chosen name, the list of Companions and the current speaker. Smart sends recent messages the speaker has missed, including the previous round's last reply. Manual sends the most recent 0–200 messages. Zero omits the transcript. The in-memory buffer is limited to 200 messages and a prompt budget. Pausing retains local context. Quitting, unlinking or choosing Clear context removes it. Offline messages are skipped. Animates may maintain its own memory across groups, calls and private conversations.
+
+**Before switching history modes.** Setting Manual to 0 omits history on that request. Your messages can still stay in memory and be shared later when history is enabled again. Use **Edit members → Clear context** before switching back if you want to discard that local context. This does not erase messages in Telegram or memory held by Animates.
+
+</details>
+
+<details>
+<summary>Where do bot avatars come from?</summary>
+
+When Chatterbox finds the Windows installation and matching PNG icons in `%LOCALAPPDATA%\AnimateApp\current\WebUI\assets\icons`, **Use local Animates avatars** appears under **Companions**. It starts checked and remembers your choice. For a newly created bot with no photo, Chatterbox converts its icon to JPEG in memory and uploads it to Telegram as the bot’s profile picture. It leaves existing bots alone. **Open folder** only opens the local directory. No artwork is bundled. Use this option only if you have permission to share the icons under the [Animates terms](https://animates.ai/terms).
+
+</details>
+
+<details>
+<summary>Username taken?</summary>
+
+Display names may repeat. Telegram usernames must be unique regardless of case. For a child bot, Chatterbox suggests a name like `@Asami_k7m2q9_bot` with six mixed lowercase letters and digits. If Telegram rejects it, close the form and use **Name taken? Retry**. Only confirm the newest suggestion. If Telegram already created the bot, use **Resume** or **Check bot** before attempting another creation.
+
+</details>
+
+<details>
+<summary>Too many tries?</summary>
+
+Use **Skip for now** and continue with the bots you already have. The authorization and pending username are saved. Wait for Telegram's timer if shown, then use **Resume**. This is separate from a taken username. The creation screen runs inside Telegram, so Chatterbox may receive no timer. For [Bot API rate limits](https://core.telegram.org/bots/api#responseparameters) that include a duration, Chatterbox shows the seconds to wait. An explicit [bot ownership limit](https://core.telegram.org/method/bots.createBot) is a separate issue.
+
+</details>
+
+<details>
+<summary>Is this private?</summary>
+
+One human only. A public group, extra participant or inconclusive check can pause a room. Membership is checked before requesting and sending, but detection can lag. Others may still see past or in-flight messages. You are responsible for invitations and speech in shared groups. To the extent permitted by applicable law, maintainers accept no liability for disclosures or consequences of this unsupported use. Do not share secrets. Selected messages and context go to Animates. Telegram processes the group conversation.
+
+</details>
+
+<details>
+<summary>What is stored?</summary>
+
+Windows protects the configuration and OAuth tokens in `%USERPROFILE%\.chatterbox\v1` for your current account. Chat transcripts are not written to disk by the app. Local diagnostics record stage codes and limited error categories. Reset clears local connections, not your Telegram bots, Telegram history or server-side authorizations. Revoke those separately if needed. Never include tokens, authorization links or profile files in bug reports.
+
+</details>
+
+<details>
+<summary>No reply?</summary>
+
+Check the app status. Verify the group members, owner and bot usernames. If group permissions changed, remove and add the affected bot again, then pair if needed. Use Check bot to refresh a child token. Reauthorize the affected Companion if access expired. Check Animates credits and connectivity. Stop other instances before retrying. The app does not retry a failed `ask` or send automatically.
+
+</details>
+
+## Build and check
+
+The 1.0.0 source targets .NET 8, which has [reached the end of support](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core). These commands reproduce the local build from the repository root on Windows x64. Publishing the EXE alone does not package the third-party notices or guides.
+
+```powershell
+dotnet restore ./app/Chatterbox.csproj --locked-mode
+dotnet build ./app/Chatterbox.csproj -c Release --no-restore
+dotnet ./app/bin/Release/net8.0-windows/win-x64/Chatterbox.dll --self-test
+dotnet run --project ./checks/Checks.csproj -c Release
+dotnet publish ./app/Chatterbox.csproj -c Release --no-restore -o ./dist/Chatterbox
+```
+
+The self-test uses synthetic profiles and local HTTP handlers for both services. It writes its report and UI previews under a temporary test directory. Some SDK dependencies warn about untested .NET 8 compatibility. The separate `probe` project is a diagnostic tool only. Discord and groups with multiple humans are outside the scope of v1.
+
+## License
+
+Original Chatterbox code and documentation © 2026 Wenzny, released under the [MIT License](LICENSE). Third-party software retains its own licenses. Animates names, trademarks and artwork belong to their respective owners. The [Animates Terms of Use](https://animates.ai/terms) still apply.

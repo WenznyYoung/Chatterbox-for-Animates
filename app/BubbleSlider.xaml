@@ -1,0 +1,48 @@
+<UserControl x:Class="Chatterbox.BubbleSlider"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Focusable="False" Height="32" Cursor="Hand">
+ <UserControl.Resources>
+  <Style TargetType="Slider">
+   <Setter Property="IsSnapToTickEnabled" Value="True"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="Slider">
+     <Track x:Name="PART_Track">
+      <Track.Thumb>
+       <Thumb Width="22" Height="22" Focusable="False">
+        <Thumb.Template>
+         <ControlTemplate TargetType="Thumb">
+          <Grid>
+           <Ellipse x:Name="Ring" StrokeThickness="1" Stroke="Transparent"/>
+           <Ellipse Margin="3" Fill="{DynamicResource Panel}" Stroke="{DynamicResource Accent}" StrokeThickness="3"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+           <DataTrigger Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=Slider}}" Value="True">
+            <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource Text}"/>
+           </DataTrigger>
+           <Trigger Property="IsMouseOver" Value="True">
+            <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource Accent}"/>
+           </Trigger>
+          </ControlTemplate.Triggers>
+         </ControlTemplate>
+        </Thumb.Template>
+       </Thumb>
+      </Track.Thumb>
+     </Track>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+ </UserControl.Resources>
+ <Grid x:Name="Surface" Background="Transparent" PreviewMouseLeftButtonDown="StartDrag"
+       PreviewMouseMove="Drag" PreviewMouseLeftButtonUp="EndDrag" LostMouseCapture="LostDrag">
+  <Grid Height="4" Margin="11,0" VerticalAlignment="Center">
+   <Grid.ColumnDefinitions>
+    <ColumnDefinition x:Name="Before"/><ColumnDefinition x:Name="Active"/><ColumnDefinition x:Name="After"/>
+   </Grid.ColumnDefinitions>
+   <Border Grid.ColumnSpan="3" Background="{DynamicResource Outline}" Opacity=".55" CornerRadius="2"/>
+   <Border Grid.Column="1" Background="{DynamicResource Accent}" CornerRadius="2"/>
+  </Grid>
+  <Slider x:Name="Low"/>
+  <Slider x:Name="High"/>
+ </Grid>
+</UserControl>
