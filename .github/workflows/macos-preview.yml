@@ -40,20 +40,40 @@ jobs:
           dotnet run --project checks -c Release
       - name: Build and verify local app bundle
         run: bash desktop/build-macos.sh "$RID" "$RUNNER_TEMP/Chatterbox.app"
+      - name: Archive, extract and verify the exact download
+        run: |
+          cd "$RUNNER_TEMP"
+          zip="Chatterbox-v1.1.0-macos-beta.1-$RID.zip"
+          ditto -c -k --norsrc --keepParent Chatterbox.app "$zip"
+          shasum -a 256 "$zip" | tee "$zip.sha256"
+          ditto -x -k "$zip" "Test Install"
+          app="Test Install/Chatterbox.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          test -x "$app/Contents/MacOS/Chatterbox"
+          lipo "$app/Contents/MacOS/Chatterbox" -verify_arch "${{ matrix.arch }}"
+          test -s "$app/Contents/Resources/Chatterbox.icns"
+          test -s "$app/Contents/Resources/licenses/Apache-2.0.txt"
       - name: Test published app and login keychain
         timeout-minutes: 2
         run: |
-          app="$RUNNER_TEMP/Chatterbox.app/Contents/MacOS/Chatterbox"
+          app="$RUNNER_TEMP/Test Install/Chatterbox.app/Contents/MacOS/Chatterbox"
           "$app" --self-test
           "$app" --keychain-test
       - name: Render setup and chat with a synthetic profile
         timeout-minutes: 2
         run: |
-          "$RUNNER_TEMP/Chatterbox.app/Contents/MacOS/Chatterbox" --ui-test "$RUNNER_TEMP/shots"
+          open -n -W "$RUNNER_TEMP/Test Install/Chatterbox.app" --args --ui-test "$RUNNER_TEMP/shots"
           test "$(find "$RUNNER_TEMP/shots" -name '*.png' | wc -l)" -eq 6
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: preview-${{ matrix.rid }}
           path: ${{ runner.temp }}/shots/*.png
+          if-no-files-found: error
+          retention-days: 5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beta-${{ matrix.rid }}
+          path: ${{ runner.temp }}/Chatterbox-v1.1.0-macos-beta.1-${{ matrix.rid }}.zip*
+          compression-level: 0
           if-no-files-found: error
           retention-days: 5
