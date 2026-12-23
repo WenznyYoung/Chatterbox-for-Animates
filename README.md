@@ -6,15 +6,29 @@ Chat with several Animates Companions in one private Telegram group. Let everyon
 
 [**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
 
+[**macOS Beta 1**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.1) · [**Apple Silicon · M series**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.1/Chatterbox-v1.1.0-macos-beta.1-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.1/Chatterbox-v1.1.0-macos-beta.1-osx-x64.zip)
+
+<details>
+<summary><strong>Installing on a Mac? Start here</strong></summary>
+
+1. Open ** → About This Mac**. For an Apple M chip, download **Apple Silicon**. For an Intel processor, download **Intel**.
+2. Double-click the ZIP in Finder. Drag **Chatterbox.app** to **Applications** and open it there.
+3. This community beta has an ad hoc signature and has not been notarized by Apple. If macOS cannot verify the developer, first check the source and [SHA-256 checksum](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.1). Only if you trust this copy, go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports damage or malware, stop. [Apple’s guide](https://support.apple.com/en-us/102445)
+4. Follow **Your first group** below. The screenshots show Windows. On Mac, use the menu bar icon to show or quit the app. Test with dedicated bots and run only one client per bot. Local avatar import is Windows-only.
+
+**Testing helps!** Please tell us your chip, macOS version and where you got stuck, even if the app never opened. [Mac source and build instructions](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.1/desktop/README.md)
+
+</details>
+
 [**↑ Vote for Discord**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) · [**🌐 Nominate a language**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) · [**💡 Browse ideas**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) · [**＋ Suggest a feature**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas)
 
-You’ll need Telegram, Animates access and your own credits. Keep Chatterbox running on your PC. The Windows package works without Codex, the Animates desktop app, a separate .NET installation or your own server.
+You’ll need Telegram, Animates access and your own credits. Keep Chatterbox running on your computer. Both packages work without Codex, the Animates desktop app, a separate .NET installation or your own server.
 
 > **Only you and your Companion bots belong in the group.** Keep it private and turn topics off. Messages and selected context go to Animates. Telegram processes the conversation. Each responding Companion may use credits. An @mention chooses who replies. Other Companions may see the exchange later.
 
 ## Your first group
 
-Download `Chatterbox-v1.0.0-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
+**Windows** · Download `Chatterbox-v1.0.0-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
 
 > **We strongly recommend keeping the default group settings.** Try random order, Smart history and the built-in prompt first. Change a setting only when you need to. The default prompt encourages 1–3 short messages per turn. Longer replies still fit when the conversation calls for them.
 
@@ -40,7 +54,7 @@ Create a private Telegram group that you own. Add only the selected Companion bo
 
 ### 4. Send your first message
 
-Click **Start chat** at the bottom. Wait for **Ready** with **Pause** visible, then send a new message in Telegram. All verified groups will listen. Closing the window keeps Chatterbox in the tray. Right-click its icon to quit. Click **Start chat** again after restarting.
+Click **Start chat** at the bottom. Wait for **Ready** with **Pause** visible, then send a new message in Telegram. All verified groups will listen. Closing the window keeps Chatterbox running. Quit from the Windows tray or Mac menu bar. Click **Start chat** again after restarting.
 
 <img src="docs/guide/start-en.png" width="700" alt="Group verified with Start chat at the bottom right">
 
@@ -61,7 +75,7 @@ For other requests, [look through Ideas](https://github.com/WenznyYoung/Chatterb
 
 ## Found a bug?
 
-Open an issue in this repository’s [**Issues**](https://github.com/WenznyYoung/Chatterbox-for-Animates/issues) tab or mention **@Wenzny** in the Animates Discord. Include your version, the steps to reproduce the problem and what you expected to happen. Please redact tokens, authorization links and private messages from screenshots. Chatterbox 1.0.0 supports Telegram only.
+Open an issue in this repository’s [**Issues**](https://github.com/WenznyYoung/Chatterbox-for-Animates/issues) tab or mention **@Wenzny** in the Animates Discord. Include your version, the steps to reproduce the problem and what you expected to happen. Please redact tokens, authorization links and private messages from screenshots. Chatterbox supports Telegram only.
 
 ## Questions and troubleshooting
 
@@ -119,14 +133,14 @@ When Chatterbox finds the Windows installation and matching PNG icons in `%LOCAL
 <details>
 <summary>Username taken?</summary>
 
-Display names may repeat. Telegram usernames must be unique regardless of case. For a child bot, Chatterbox suggests a name like `@Asami_k7m2q9_bot` with six mixed lowercase letters and digits. If Telegram rejects it, close the form and use **Name taken? Retry**. Only confirm the newest suggestion. If Telegram already created the bot, use **Resume** or **Check bot** before attempting another creation.
+Display names may repeat. Telegram usernames must be unique regardless of case. For a child bot, Chatterbox suggests a name like `@Asami_k7m2q9_bot` with six mixed lowercase letters and digits. If Telegram rejects it, close the form and use **Name taken? Retry** (**Name taken?** on Mac). Only confirm the newest suggestion. If Telegram already created the bot, use **Resume** or **Check bot** before attempting another creation.
 
 </details>
 
 <details>
 <summary>Too many tries?</summary>
 
-Use **Skip for now** and continue with the bots you already have. The authorization and pending username are saved. Wait for Telegram's timer if shown, then use **Resume**. This is separate from a taken username. The creation screen runs inside Telegram, so Chatterbox may receive no timer. For [Bot API rate limits](https://core.telegram.org/bots/api#responseparameters) that include a duration, Chatterbox shows the seconds to wait. An explicit [bot ownership limit](https://core.telegram.org/method/bots.createBot) is a separate issue.
+Use **Skip for now** (**Cancel** on Mac) and continue with the bots you already have. The authorization and pending username are saved. Wait for Telegram's timer if shown, then use **Resume**. This is separate from a taken username. The creation screen runs inside Telegram, so Chatterbox may receive no timer. For [Bot API rate limits](https://core.telegram.org/bots/api#responseparameters) that include a duration, Chatterbox shows the seconds to wait. An explicit [bot ownership limit](https://core.telegram.org/method/bots.createBot) is a separate issue.
 
 </details>
 
@@ -140,7 +154,7 @@ One human only. A public group, extra participant or inconclusive check can paus
 <details>
 <summary>What is stored?</summary>
 
-Windows protects the configuration and OAuth tokens in `%USERPROFILE%\.chatterbox\v1` for your current account. Chat transcripts are not written to disk by the app. Local diagnostics record stage codes and limited error categories. Reset clears local connections, not your Telegram bots, Telegram history or server-side authorizations. Revoke those separately if needed. Never include tokens, authorization links or profile files in bug reports.
+Windows protects the configuration and OAuth tokens in `%USERPROFILE%\.chatterbox\v1` for your current account. The Mac beta encrypts its profile in `~/Library/Application Support/Chatterbox for Animates/preview` with a key in the login keychain. Chat transcripts are not written to disk by the app. Windows diagnostics record stage codes and limited error categories. Reset clears local connections, not your Telegram bots, Telegram history or server-side authorizations. Revoke those separately if needed. Never include tokens, authorization links or profile files in bug reports.
 
 </details>
 

@@ -6,6 +6,20 @@
 
 [**v1.0.0 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.0/Chatterbox-v1.0.0-win-x64.zip) · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
 
+[**macOS 测试版 1**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.1) · [**Apple Silicon · M 系列**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.1/Chatterbox-v1.1.0-macos-beta.1-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.1/Chatterbox-v1.1.0-macos-beta.1-osx-x64.zip)
+
+<details>
+<summary><strong>Mac 安装和首次打开指南</strong></summary>
+
+1. 打开「 → 关于本机」。芯片为 Apple M 系列就选 **Apple Silicon**，处理器为 Intel 就选 **Intel**。
+2. 在「访达」中双击 ZIP 解压，把 **Chatterbox.app** 拖到「应用程序」，从那里打开。
+3. 这个社区测试版使用临时签名，尚未经过 Apple 公证。若系统提示无法验证开发者，请先核对来源和 [SHA-256 校验值](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.1)。仅在确认可信后，进入「系统设置 → 隐私与安全性 → 仍要打开」并确认。若系统提示文件损坏或发现恶意软件，请停止安装。[Apple 指南](https://support.apple.com/en-us/102445)
+4. 按下方「第一次群聊」继续。截图来自 Windows 版。Mac 版通过菜单栏图标重新显示或退出。建议使用专门的测试 Bot，同一个 Bot 只运行一个客户端。本地头像导入仅限 Windows。
+
+即使没能启动，也欢迎反馈芯片型号、macOS 版本和卡在哪一步。[Mac 源码与构建说明](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.1/desktop/README.md)
+
+</details>
+
 [**↑ 为 Discord 投票**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/1) · [**🌐 提名界面语言**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/2) · [**💡 浏览已有建议**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/categories/ideas) · [**＋ 提出新功能**](https://github.com/WenznyYoung/Chatterbox-for-Animates/discussions/new?category=ideas)
 
 你需要 Telegram 账号、自己的 Animates 访问权限和额度。聊天时请保持电脑上的 Chatterbox 运行。使用发布包无需安装 Codex、Animates 桌面端或 .NET，也不用自建服务器。
@@ -14,7 +28,7 @@
 
 ## 第一次群聊
 
-在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0) 下载 `Chatterbox-v1.0.0-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
+**Windows** · 在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.0) 下载 `Chatterbox-v1.0.0-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
 
 > **强烈推荐群聊保留默认配置，只在需要时调整。** 先试试随机回复顺序、智能历史和默认提示词。默认提示词鼓励角色用 1～3 条短消息接话，遇到值得展开的话题也可以多说几句。
 
@@ -40,7 +54,7 @@
 
 ### 4. 发出第一条群消息
 
-点击底栏的「开始聊天」。看到「就绪」且右下角显示「暂停」后，再去 Telegram 群里发新消息。所有通过核验的群都会开始监听。关闭窗口后程序留在托盘，右键托盘图标可以退出。重启后要再次点「开始聊天」。
+点击底栏的「开始聊天」。看到「就绪」且右下角显示「暂停」后，再去 Telegram 群里发新消息。所有通过核验的群都会开始监听。关闭窗口后程序继续运行，从 Windows 托盘或 Mac 菜单栏图标可以退出。重启后要再次点「开始聊天」。
 
 <img src="docs/guide/start-zh.png" width="700" alt="群组核验通过后，点击右下角的开始聊天按钮">
 
@@ -61,7 +75,7 @@
 
 ## 遇到 Bug？
 
-欢迎在本仓库的 [**Issues**](https://github.com/WenznyYoung/Chatterbox-for-Animates/issues) 提交问题，或在 Animates 的 Discord 群里 **@Wenzny**。请附上版本号、复现步骤和你期待的结果。分享截图前请遮住 Token、授权链接和私人聊天内容。1.0.0 的群聊功能仅支持 Telegram。
+欢迎在本仓库的 [**Issues**](https://github.com/WenznyYoung/Chatterbox-for-Animates/issues) 提交问题，或在 Animates 的 Discord 群里 **@Wenzny**。请附上版本号、复现步骤和你期待的结果。分享截图前请遮住 Token、授权链接和私人聊天内容。目前群聊功能仅支持 Telegram。
 
 ## 常见问题与排查
 
@@ -126,7 +140,7 @@
 <details>
 <summary>出现 Too many tries？</summary>
 
-点「先跳过」，用已经创建的角色继续。授权和待创建的用户名会保留。等 Telegram 提示的时间过后，再点「继续创建」。不要反复换名。创建页面由 Telegram 控制，程序可能收不到倒计时。若 [Bot API](https://core.telegram.org/bots/api#responseparameters) 返回了等待秒数，程序会显示。另有一种[账号持有 Bot 数量达到上限](https://core.telegram.org/method/bots.createBot)的情况，单靠等待可能不会解决。
+点「先跳过」（Mac 版点「取消」），用已经创建的角色继续。授权和待创建的用户名会保留。等 Telegram 提示的时间过后，再点「继续创建」。不要反复换名。创建页面由 Telegram 控制，程序可能收不到倒计时。若 [Bot API](https://core.telegram.org/bots/api#responseparameters) 返回了等待秒数，程序会显示。另有一种[账号持有 Bot 数量达到上限](https://core.telegram.org/method/bots.createBot)的情况，单靠等待可能不会解决。
 
 </details>
 
@@ -140,7 +154,7 @@
 <details>
 <summary>数据在哪里？</summary>
 
-Windows 按当前用户加密保存配置与授权，目录为 `%USERPROFILE%\.chatterbox\v1`。程序不把聊天记录写入磁盘，只记录阶段和部分错误类别。本机重置不会删除 Telegram 的 Bot、聊天记录或撤销服务器端授权。不要分享 Token、授权链接或配置文件。
+Windows 按当前用户加密保存配置与授权，目录为 `%USERPROFILE%\.chatterbox\v1`。Mac 测试版通过登录钥匙串管理密钥，将配置和授权加密保存在 `~/Library/Application Support/Chatterbox for Animates/preview`。程序不把聊天记录写入磁盘，Windows 版会记录阶段和部分错误类别。本机重置不会删除 Telegram 的 Bot、聊天记录或撤销服务器端授权。不要分享 Token、授权链接或配置文件。
 
 </details>
 
