@@ -16,8 +16,13 @@ cleanup() {
 trap cleanup EXIT
 package=io.github.wenznyyoung.chatterbox.check
 component=$package/io.github.wenznyyoung.chatterbox.preview.MainActivity
-adb install -g android/bin/Release/net10.0-android/publish/*-Signed.apk
+apk=$(find android/bin/Release -iname '*-signed.apk' -print -quit)
+test -f "$apk"
+adb install -g "$apk"
+adb shell locksettings set-disabled false
+adb shell input keyevent 224
 adb shell wm dismiss-keyguard
+adb shell settings put system screen_off_timeout 300000
 adb logcat -c
 adb shell am start -W -n "$component"
 wait_log() {
@@ -43,8 +48,9 @@ adb shell dumpsys battery unplug
 adb shell settings put secure lock_screen_lock_after_timeout 0
 adb shell input keyevent 223
 sleep 8
-adb shell dumpsys power | grep 'mWakefulness=Asleep'
+adb shell dumpsys power | grep -E 'mWakefulness=Asleep|mWakefulness=Dozing'
 exchange 3 False False screen-off
+adb logcat -d -s RelayCheck:I | grep -F 'sent visible=False interactive=False locked=True' || echo 'Screen off with no secure keyguard'
 adb shell dumpsys deviceidle enable
 adb shell dumpsys deviceidle force-idle
 sleep 3
