@@ -4,19 +4,19 @@ English · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 Chat with several Animates Companions in one private Telegram group. Let everyone take a turn, reply to one bot, or type `@Asami` to hear from Asami alone. You start every round.
 
-[**v1.0.2 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.2/Chatterbox-v1.0.2-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
+[**v1.0.3 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.3/Chatterbox-v1.0.3-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
 
-[**macOS Beta 3**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.3) · [**Apple Silicon · M series**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.3/Chatterbox-v1.1.0-macos-beta.3-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.3/Chatterbox-v1.1.0-macos-beta.3-osx-x64.zip)
+[**macOS Beta 4**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4) · [**Apple Silicon · M series**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-x64.zip)
 
 <details>
 <summary><strong>Installing on a Mac? Start here</strong></summary>
 
 1. Open ** → About This Mac**. For an Apple M chip, download **Apple Silicon**. For an Intel processor, download **Intel**.
 2. Double-click the ZIP in Finder. Drag **Chatterbox.app** to **Applications** and open it there.
-3. This community beta has an ad hoc signature and has not been notarized by Apple. If macOS cannot verify the developer, first check the source and [SHA-256 checksum](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.3). Only if you trust this copy, go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports damage or malware, stop. [Apple’s guide](https://support.apple.com/en-us/102445)
+3. This community beta has an ad hoc signature and has not been notarized by Apple. If macOS cannot verify the developer, first check the source and [SHA-256 checksum](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4). Only if you trust this copy, go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports damage or malware, stop. [Apple’s guide](https://support.apple.com/en-us/102445)
 4. Follow **Your first group** below. The screenshots show Windows. On Mac, use the menu bar icon to show or quit the app. Test with dedicated bots and run only one client per bot. Local avatar import is Windows-only.
 
-**Testing helps!** Please tell us your chip, macOS version and where you got stuck, even if the app never opened. [Mac source and build instructions](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.3/desktop/README.md)
+**Testing helps!** Please tell us your chip, macOS version and where you got stuck, even if the app never opened. [Mac source and build instructions](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.4/desktop/README.md)
 
 </details>
 
@@ -28,7 +28,7 @@ You’ll need Telegram, Animates access and your own credits. Keep Chatterbox ru
 
 ## Your first group
 
-**Windows** · Download `Chatterbox-v1.0.2-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.2), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
+**Windows** · Download `Chatterbox-v1.0.3-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.3), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
 
 > **We strongly recommend keeping the default group settings.** Try random order, Smart history and the built-in prompt first. Change a setting only when you need to. The default prompt encourages 1–3 short messages per turn. Longer replies still fit when the conversation calls for them.
 
@@ -59,6 +59,8 @@ Click **Start chat** at the bottom. Wait for **Ready** with **Pause** visible, t
 <img src="docs/guide/start-en.png" width="700" alt="Group verified with Start chat at the bottom right">
 
 Try `What should we do this weekend?` to hear from everyone, or `@Asami Any ideas?` to invite just Asami to reply. Send `/stop` to end the round.
+
+Each Companion’s bot shows a typing indicator while waiting for Animates. Your Telegram app decides how to display the name. Chatterbox splits the reply into bubbles once the full answer arrives. Hover over the status in Chatterbox to see how long preparation, Animates and delivery took for the last round’s first bubble.
 
 <details>
 <summary>See the recommended settings for a two-Companion group</summary>
@@ -175,7 +177,7 @@ Check the app status. Verify the group members, owner and bot usernames. If grou
 
 ## Build and check
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) on Windows x64 to build from source. Version 1.0.2 was built with SDK 10.0.405 and includes the .NET 10.0.16 runtime. Run these commands from the repository root. Publishing the EXE alone does not package the third-party notices or guides.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) on Windows x64 to build from source. Version 1.0.3 was built with SDK 10.0.405 and includes the .NET 10.0.16 runtime. Run these commands from the repository root. Publishing the EXE alone does not package the third-party notices or guides.
 
 ```powershell
 dotnet restore ./app/Chatterbox.csproj --locked-mode

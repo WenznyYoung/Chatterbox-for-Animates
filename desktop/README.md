@@ -1,6 +1,6 @@
 # Chatterbox for Animates · macOS development preview
 
-This branch builds an experimental Mac client. The Windows release remains on main. [Get the macOS beta and installation guide](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.3).
+This branch builds an experimental Mac client. The Windows release remains on main. [Get the macOS beta and installation guide](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4).
 
 ## Build on a Mac
 

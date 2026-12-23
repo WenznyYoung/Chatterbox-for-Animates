@@ -51,7 +51,10 @@ static partial class Smoke
         await h.Bind(draft,"/bind test",()=>fake.Queue.Enqueue(Message(1,"/bind test")),ct);
         vault.Save("account",a);
         Check(a.Groups.Single().Id==-7878,"pair private group");
-        var room = new Conversation(a,draft,g,companion,trace.Add);
+        int starts = fake.Starts, timings = 0;
+        await companion.Warm("Benny",ct);
+        Check(fake.Starts == starts + 1 && fake.Prompts.Count == 0, "warm without ask");
+        var room = new Conversation(a,draft,g,companion,trace.Add) { FirstBubble = (_,_,_) => timings++ };
         room.Accept(Message(2,"早上好，こんにちは"),ct);
         await room.Current;
         Check(fake.Prompts.Count == 2 && fake.Sent.SequenceEqual(new[]{"first","second","third","fourth","fifth","last"}) &&
@@ -63,9 +66,15 @@ static partial class Smoke
             !Group.Default.Contains("{max}"), "short default prompt with one separator instruction and no numeric cap");
         Check(fake.Prompts[0].Contains("早上好，こんにちは"),"readable Chinese and Japanese prompts");
         Check(new[]{"first","second","third"}.All(text => fake.Prompts[1].Contains(text)), "all three bubbles in same-round context");
+        Check(fake.Typing.SequenceEqual(new[]{a.Bots["Asami"].Id,a.Bots["Benny"].Id}) && timings == 1,
+            "each speaker types as its own bot and only the first bubble is timed");
+        fake.FailTyping = true;
         room.Accept(Message(3,"again"),ct);
         await room.Current;
         Check(new[]{"fourth","fifth","last"}.All(text => fake.Prompts[2].Contains(text)) && !fake.Prompts[2].Contains("second"),"unseen bubbles only across rounds");
+        fake.FailTyping = false;
+        Check(fake.Starts == starts + 2 && timings == 2 && fake.Prompts.Count == 4,
+            "warm connections reused across turns even if typing fails");
         draft.Smart=false; draft.Count=0;
         room.Accept(Message(4,"@Benny hi"),ct);
         await room.Current;
@@ -105,6 +114,15 @@ static partial class Smoke
         bubbles.Accept(Message(23,"@Benny test"),ct);
         await bubbles.Current;
         Check(fake.Sent.Count==sent+11 && fake.Prompts.Last().StartsWith("Test limit 1"),"configured cap follows next ask");
+        fake.FailAsk = true;
+        bubbles.Accept(Message(24,"@Benny test"),ct);
+        await bubbles.Current;
+        Check(fake.Prompts.Count == calls+3 && fake.Sent.Count == sent+11, "failed ask is never replayed");
+        starts = fake.Starts;
+        bubbles.Accept(Message(25,"@Benny test"),ct);
+        await bubbles.Current;
+        Check(fake.Starts == starts+1 && fake.Sent.Count == sent+12,"next turn reconnects after failed ask");
+        await companion.Close();
         await TestPhotos(a,draft,g,fake,client,vault,ct);
     }
 
@@ -193,6 +211,7 @@ static partial class Smoke
         Check(room.Paused && fake.Downloads==4 && fake.Uploads==4,"unverified roster blocks photo download and upload");
         fake.Count=3;
         draft.SharePhotos=false;
+        await companion.Close();
     }
 
     static async Task MembershipTest(Account a, Gateway gateway, Group draft, Conversation existing,
@@ -282,6 +301,7 @@ static partial class Smoke
             string method=(string)data["method"]!;
             if (data["id"]==null) return new(HttpStatusCode.Accepted);
             object result;
+            if(method=="initialize") Interlocked.Increment(ref f.Starts);
             if(method=="initialize") result = new {protocolVersion="2025-06-18",capabilities=new {tools=new {}},serverInfo=new {name="fake",version="1"}};
             else if(method=="tools/list") result = new {tools=new[]{new {name="ask",inputSchema=new {type="object"}}}};
             else if(method=="tools/call" && (string?)data["params"]?["name"]=="prepare_image")
@@ -296,6 +316,7 @@ static partial class Smoke
             {
                 f.ImageIds.Add((string?)data["params"]?["arguments"]?["image_id"]);
                 f.Prompts.Add((string)data["params"]!["arguments"]!["text"]!);
+                if(f.FailAsk){ f.FailAsk=false; return new(HttpStatusCode.InternalServerError); }
                 if(f.JoinDuringAsk){ f.Count++; f.JoinDuringAsk=false; }
                 string answer = f.Reply ?? f.Prompts.Count switch
                 {
@@ -321,7 +342,9 @@ static partial class Smoke
         public long Polled;
         public HashSet<long> Missing = new();
         public List<string> Prompts=new(),Sent=new();
-        public List<long> Senders=new();
+        public List<long> Senders=new(), Typing=new();
+        public bool FailTyping, FailAsk;
+        public int Starts;
         public Queue<JsonNode> Queue=new();
         readonly Dictionary<long,string> bots=new(){{11111,"mock_manager_bot"}};
         readonly HashSet<long> ready=new();
@@ -382,6 +405,10 @@ static partial class Smoke
                 case "getChatMember":result=new {status=Missing.Contains(id)?"left":"member",user=new {id}};break;
                 case "getChatAdministrators":result=new[]{new {status="creator",user=new {id=55555,is_bot=false}}};break;
                 case "getChatMemberCount":result=Count;break;
+                case "sendChatAction":
+                    if ((string?)data["action"]=="typing" && (long?)data["chat_id"]==-7878) Typing.Add(id);
+                    if (FailTyping) return new(HttpStatusCode.TooManyRequests);
+                    result=true;break;
                 case "sendMessage":Senders.Add(id);Sent.Add((string)data["text"]!);result=new {message_id=42};break;
                 default:throw new Exception("Unexpected Telegram method");
             }

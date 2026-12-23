@@ -43,7 +43,12 @@ sealed partial class ChatWindow : Window
         account = vault.Load<Account>("account") ?? new Account();
         gateway = new Gateway(account,http,Save);
         companion = new Companion(vault);
-        host = new Host(account,gateway,companion,Report) { Authorized = Ready };
+        host = new Host(account,gateway,companion,Report) {
+            Authorized = Ready,
+            FirstBubble = (a,b,c) => ToolTip.SetTip(status, T($"First bubble · checks {a} ms · Animates {b} ms · delivery {c} ms",
+                $"首条气泡 · 准备 {a} 毫秒 · Animates {b} 毫秒 · 发送 {c} 毫秒",
+                $"最初の吹き出し · 準備 {a} ms · Animates {b} ms · 送信 {c} ms"))
+        };
         host.Changed += g => { if (g==current && page==2) Draw(); };
         foreach (var name in account.Bots.Keys.Where(Ready)) selected.Add(name);
         current = account.Groups.FirstOrDefault();
@@ -208,7 +213,7 @@ sealed partial class ChatWindow : Window
             "photosOff" => T("Enable photo sharing in Group chat","请先在群聊页开启「分享图片」","グループチャットで写真の共有をオンにしてください"),
             "photo" => T("Loading photo…","正在读取图片…","写真を読み込んでいます…"),
             "album" => T("Send one photo at a time","请单独发送一张图片","写真は1枚ずつ送信してください"),
-            "ask" => T("Waiting for","等待回复","返信待ち"),
+            "ask" => T("Typing…","正在输入…","入力中…"),
             "retry"=>T("Reconnecting…","正在重连…","再接続中…"),
             "checking"=>T("Checking…","正在检查…","確認中…"),
             "authorize"=>T("Allow offline access to renew your login.","请授权离线访问以自动续期","自動更新にはオフラインアクセスが必要です"),
