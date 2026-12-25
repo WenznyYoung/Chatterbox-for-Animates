@@ -4,7 +4,7 @@ English · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 Chat with several Animates Companions in one private Telegram group. Let everyone take a turn, reply to one bot, or type `@Asami` to hear from Asami alone. You start every round.
 
-[**v1.0.3 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.3/Chatterbox-v1.0.3-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
+[**v1.0.4 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.4/Chatterbox-v1.0.4-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
 
 [**macOS Beta 4**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4) · [**Apple Silicon · M series**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-x64.zip)
 
@@ -52,9 +52,11 @@ You’ll need Telegram, Animates access and your own credits. Keep Chatterbox li
 
 ## Your first group on Windows or macOS
 
-**Windows** · Download `Chatterbox-v1.0.3-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.3), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
+**Windows** · Download `Chatterbox-v1.0.4-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.4), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
 
-> **We strongly recommend keeping the default group settings.** Try random order, Smart history and the built-in prompt first. Change a setting only when you need to. The default prompt encourages 1–3 short messages per turn. Longer replies still fit when the conversation calls for them.
+**New in Windows 1.0.4** · Add `Ben` for Benny under **Companions → Nicknames → + Add**. With **Smart order** on, `Hey Ben, what do you think?` lets Benny go first. Everyone else can still reply. Use `@Benny` for Benny alone. The app version appears next to the title.
+
+> **We strongly recommend keeping the default group settings.** Start with Smart history and the built-in prompt. Change a setting only when you need to. The default prompt encourages 1–3 short messages per turn. Longer replies still fit when the conversation calls for them.
 
 ### 1. Connect a Manager Bot
 
@@ -68,7 +70,7 @@ In Telegram, send `/newbot` to [@BotFather](https://t.me/BotFather). Give the bo
 
 For each Companion, click **Authorize** and approve access in your browser. Once **Create bot** lights up, click it and confirm the suggested username in Telegram. Use the same Telegram account each time. If **Use local Animates avatars** appears, uncheck it before creation unless you have permission to upload the images to Telegram.
 
-<img src="docs/guide/companions-en.png" width="700" alt="Asami is ready to authorize. Benny is authorized and ready for Create bot.">
+<img src="docs/guide/companions-en.png" width="700" alt="Benny’s Nicknames panel with the default name, Ben and the Add button">
 
 ### 3. Link your private group
 
@@ -89,7 +91,7 @@ Each Companion’s bot shows a typing indicator while waiting for Animates. Your
 <details>
 <summary>See the recommended settings for a two-Companion group</summary>
 
-<img src="docs/guide/group-en.png" width="700" alt="Weekend plans with Asami, Benny, random order and Smart history enabled">
+<img src="docs/guide/group-en.png" width="700" alt="Weekend plans with Asami, Benny, Smart order and Smart history enabled">
 
 </details>
 
@@ -116,7 +118,7 @@ Open an issue in this repository’s [**Issues**](https://github.com/WenznyYoung
 <details>
 <summary>Who answers?</summary>
 
-All selected Companions get one turn in random order. Disable random order to move a Companion earlier. Mention `@Asami`, use a bot's actual username or reply to its message to narrow the turn. An owner message starts a new round and interrupts the previous one. Send `/stop` to stop it. Bots never trigger rounds. Already submitted requests may still use credits.
+Each unmuted Companion gets one turn. On Windows, **Smart order** replaces Random order. Companions reply first in the order you mention their names or nicknames. Matching uses whole words and ignores case. The rest reply in random order. Nicknames apply across groups on this PC. Turn Smart order off to use your own order. Upgrading preserves manual order. Mac Beta 4 and Android Alpha 1 still use random or manual order. Mention `@Asami`, use a bot's actual username or reply to its message to narrow the turn. An owner message starts a new round and interrupts the previous one. Send `/stop` to stop it. Bots never trigger rounds. Already submitted requests may still use credits.
 
 </details>
 
@@ -201,7 +203,7 @@ Check the app status. Verify the group members, owner and bot usernames. If grou
 
 ## Build and check
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) on Windows x64 to build the Windows app from source. Version 1.0.3 was built with SDK 10.0.405 and includes the .NET 10.0.16 runtime. Run these commands from the repository root. Publishing the EXE alone does not package the third-party notices or guides.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) on Windows x64 to build the Windows app from source. Version 1.0.4 was built with SDK 10.0.405 and includes the .NET 10.0.16 runtime. Run these commands from the repository root. Publishing the EXE alone does not package the third-party notices or guides.
 
 ```powershell
 dotnet restore ./app/Chatterbox.csproj --locked-mode

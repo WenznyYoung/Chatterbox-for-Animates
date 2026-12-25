@@ -1,6 +1,7 @@
 using ModelContextProtocol.Authentication;
 using ModelContextProtocol.Client;
 using System.Net;
+using System.Reflection;
 using System.Net.Sockets;
 using System.Text;
 using System.Web;
@@ -8,6 +9,9 @@ using System.Web;
 namespace Chatterbox;
 static class Animates
 {
+    public static readonly string AppVersion = typeof(Animates).Assembly
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
+
     public static readonly Dictionary<string, string> Roles = new()
     {
         ["Asami"] = "asami",
@@ -88,7 +92,7 @@ static class Animates
             {
                 ProtocolVersion = "2025-06-18",
                 InitializationTimeout = TimeSpan.FromMinutes(5),
-                ClientInfo = new() { Name = "chatterbox", Version = "1.0.3" }
+                ClientInfo = new() { Name = "chatterbox", Version = AppVersion }
             }, cancellationToken: ct);
             return new(client, transport);
         }

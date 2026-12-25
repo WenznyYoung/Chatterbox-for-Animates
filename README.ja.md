@@ -4,7 +4,7 @@
 
 Telegram の非公開グループで、お気に入りの Animates コンパニオンと一緒に話せます。全員に順番に答えてもらったり、`@Asami` と入力して Asami だけに答えてもらったりできます。会話のきっかけはいつもあなたのメッセージです。
 
-[**v1.0.3 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.3/Chatterbox-v1.0.3-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
+[**v1.0.4 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.4/Chatterbox-v1.0.4-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
 
 [**macOS ベータ 4**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4) · [**Apple Silicon · M シリーズ**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-x64.zip)
 
@@ -52,9 +52,11 @@ Telegram アカウントと Animates の利用権限、クレジットが必要�
 
 ## はじめてのグループチャット（Windows・macOS）
 
-**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.3) から `Chatterbox-v1.0.3-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
+**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.4) から `Chatterbox-v1.0.4-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
 
-> **グループの設定は初期設定のままで使うことを強くおすすめします。** まずはランダム順、スマート履歴、標準プロンプトで試し、必要なときだけ変更してください。普段は短いメッセージを 1〜3 通ほど、話題によっては長めに返すように設定されています。
+**Windows 1.0.4 の新機能** · 「コンパニオン → ニックネーム → ＋ 追加」で Benny に `Ben` を登録してみましょう。「スマート発言順」がオンなら、`Hey Ben, what do you think?` と送ると Benny が最初に返信し、ほかのメンバーも続きます。Benny だけに答えてほしいときは `@Benny` を使います。バージョンは画面上部のアプリ名の横に表示されます。
+
+> **グループの設定は初期設定のままで使うことを強くおすすめします。** まずはスマート履歴と標準プロンプトで試し、必要なときだけ変更してください。普段は短いメッセージを 1〜3 通ほど、話題によっては長めに返すように設定されています。
 
 ### 1. 管理 Bot を接続する
 
@@ -68,7 +70,7 @@ Telegram で [@BotFather](https://t.me/BotFather) に `/newbot` を送ります�
 
 一人ずつ「認証」を押し、ブラウザーで許可します。「Bot 作成」が有効になったら押して、毎回同じ Telegram アカウントで候補のユーザー名を確定します。「ローカルの Animates 画像を使う」が表示されたら、画像を Telegram に送信する許可がない場合は作成前にチェックを外してください。
 
-<img src="docs/guide/companions-ja.png" width="700" alt="Asami は認証前、Benny は認証済みで Bot を作成できる状態">
+<img src="docs/guide/companions-ja.png" width="700" alt="Benny のニックネーム欄に元の名前、Ben、追加ボタンが表示された例">
 
 ### 3. 非公開グループを登録する
 
@@ -89,7 +91,7 @@ Telegram で自分が所有者の非公開グループを作ります。「グ�
 <details>
 <summary>コンパニオン 2 人のグループでおすすめの設定を見る</summary>
 
-<img src="docs/guide/group-ja.png" width="700" alt="Asami と Benny のグループでランダム順とスマート履歴を有効にした例">
+<img src="docs/guide/group-ja.png" width="700" alt="Asami と Benny のグループでスマート発言順とスマート履歴を有効にした例">
 
 </details>
 
@@ -116,7 +118,7 @@ GitHub にログインして、[Discord 対応の投稿](https://github.com/Wenz
 <details>
 <summary>誰が返信しますか？</summary>
 
-標準ではランダム順で全員が 1 回ずつ返信します。ランダムをオフにして名前をクリックするか、Android では「↑」をタップすると前に移せます。`@Asami`、実際の Bot のユーザー名、または返信機能で相手を指定できます。新しい発言は前のラウンドを中断します。`/stop` で停止できます。Bot の発言から新しいラウンドは始まりません。送信済みのリクエストにはクレジットがかかる場合があります。
+ミュートしていないコンパニオンが1回ずつ返信します。Windows 版では「ランダム順」が「スマート発言順」に変わりました。名前やニックネームを呼んだ順に返信し、残りはランダムに続きます。英語は大文字と小文字を区別せず単語単位で判定します。ニックネームはこの PC の全グループで共通です。オフにすると手動の順番になり、更新前の手動設定も引き継がれます。Mac ベータ 4 と Android アルファ 1 では引き続きランダム順か手動を選べます。`@Asami`、実際の Bot のユーザー名、または返信機能で相手を指定できます。新しい発言は前のラウンドを中断します。`/stop` で停止できます。Bot の発言から新しいラウンドは始まりません。送信済みのリクエストにはクレジットがかかる場合があります。
 
 </details>
 

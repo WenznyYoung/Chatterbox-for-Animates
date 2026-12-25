@@ -34,6 +34,7 @@ public partial class MainWindow : Window
         avatars = preview ? sampleAvatars : new LocalAvatars(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
         account = vault.Load<Account>("account") ?? new Account();
         InitializeComponent();
+        VersionText.Text = "   v" + Animates.AppVersion;
         ApplyTheme();
         SourceInitialized += (_,_) => ThemeTitleBar();
         MaxHeight = SystemParameters.WorkArea.Height;
@@ -409,6 +410,7 @@ public partial class MainWindow : Window
         host.Clear();
         foreach (var name in Animates.Roles.Keys) vault.Forget(name);
         account.Owner = 0; account.Manager = null;
+        account.Nicknames.Clear();
         account.Groups.Clear(); account.Pending.Clear(); account.Bots.Clear(); selected.Clear(); room = -1;
         Save(); Go(0); Idle();
     }

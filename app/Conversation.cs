@@ -82,17 +82,36 @@ sealed class Conversation(Account account, Group group, Gateway gateway, Compani
         Stop();
         string message = image ? ("[Photo] " + text).TrimEnd() : text;
         Add(group.Nick, message);
+        var order = Speakers(text,(long?)msg["reply_to_message"]?["from"]?["id"]);
+        if (order.Length == 0) return;
+        round = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        Current = Run(order, message, seq, round, file, elapsed ?? Stopwatch.StartNew());
+    }
+
+    internal string[] Speakers(string text, long? reply)
+    {
         string[] order = group.Roles.Where(name => Regex.IsMatch(text,
             @"(?<![a-zA-Z0-9_])@(?:" + Regex.Escape(name) + "|" + Regex.Escape(account.Bots[name].Username) + @")(?![a-zA-Z0-9_])",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)).ToArray();
-        if (order.Length == 0 && (long?)msg["reply_to_message"]?["from"]?["id"] is long reply)
+        if (order.Length == 0 && reply != null)
             order = group.Roles.Where(n => account.Bots[n].Id == reply).ToArray();
-        if (order.Length == 0) order = group.Roles.ToArray();
-        order = order.Where(name => !group.Muted.Contains(name)).ToArray();
-        if (order.Length == 0) return;
-        if (group.RandomOrder) Random.Shared.Shuffle(order);
-        round = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        Current = Run(order, message, seq, round, file, elapsed ?? Stopwatch.StartNew());
+        // Resolve direct targets before filtering muted bots. A muted target must never turn into a broadcast.
+        bool directed = order.Length > 0;
+        IEnumerable<string> candidates = directed ? order : group.Roles;
+        var speakers = candidates.Where(n => !group.Muted.Contains(n)).ToArray();
+        if (!group.RandomOrder || speakers.Length < 2) return speakers;
+        Random.Shared.Shuffle(speakers);
+        if (directed) return speakers;
+
+        // The saved RandomOrder flag now selects Smart order. A stable sort preserves the shuffled tail.
+        int FirstMention(string role)
+        {
+            var names = string.Join("|",account.NamesFor(role).Select(Regex.Escape));
+            var match = Regex.Match(text,@"(?<![\w@])(?:" + names + @")(?!\w)",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            return match.Success ? match.Index : int.MaxValue;
+        }
+        return speakers.OrderBy(FirstMention).ToArray();
     }
 
     public void Pause()

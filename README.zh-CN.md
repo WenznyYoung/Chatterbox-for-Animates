@@ -4,7 +4,7 @@
 
 把喜欢的 Animates 角色放进同一个 Telegram 私人群。发一句话让大家轮流接话，也可以回复某个 Bot 或输入 `@Asami`，只让 Asami 回答。每轮对话都由你发起。
 
-[**v1.0.3 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.3/Chatterbox-v1.0.3-win-x64.zip) · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
+[**v1.0.4 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.4/Chatterbox-v1.0.4-win-x64.zip) · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
 
 [**macOS 测试版 4**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4) · [**Apple Silicon · M 系列**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-x64.zip)
 
@@ -52,9 +52,11 @@
 
 ## 第一次群聊（Windows 和 macOS）
 
-**Windows** · 在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.3) 下载 `Chatterbox-v1.0.3-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
+**Windows** · 在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.4) 下载 `Chatterbox-v1.0.4-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
 
-> **强烈推荐群聊保留默认配置，只在需要时调整。** 先试试随机回复顺序、智能历史和默认提示词。默认提示词鼓励角色用 1～3 条短消息接话，遇到值得展开的话题也可以多说几句。
+**Windows 1.0.4 新增** · 在「角色 → 昵称 → + 添加」给 Benny 加上 `Ben`。开启「智能发言顺序」后，发 `Hey Ben, what do you think?` 会让 Benny 先说，其他角色仍可接话。只想让他回复就用 `@Benny`。版本号显示在窗口顶部的应用名旁。
+
+> **强烈推荐群聊保留默认配置，只在需要时调整。** 先试试智能历史和默认提示词。默认提示词鼓励角色用 1～3 条短消息接话，遇到值得展开的话题也可以多说几句。
 
 ### 1. 连接管理 Bot
 
@@ -68,7 +70,7 @@
 
 逐个点「授权」，在浏览器批准后，「创建 Bot」就会亮起。点击后，始终使用同一个 Telegram 账号确认预填的用户名。如果出现「使用本地 Animates 头像」，请先确认有权把图片上传到 Telegram，否则在创建前取消勾选。
 
-<img src="docs/guide/companions-zh.png" width="700" alt="Asami 等待授权，Benny 已授权并可创建 Bot">
+<img src="docs/guide/companions-zh.png" width="700" alt="Benny 的昵称栏，显示原名、昵称 Ben 和添加按钮">
 
 ### 3. 绑定私人群
 
@@ -89,7 +91,7 @@
 <details>
 <summary>查看两位角色一起聊天时的推荐设置</summary>
 
-<img src="docs/guide/group-zh.png" width="700" alt="周末计划群中有 Asami 和 Benny，随机回复顺序和智能历史都已开启">
+<img src="docs/guide/group-zh.png" width="700" alt="周末计划群中有 Asami 和 Benny，智能发言顺序和智能历史都已开启">
 
 </details>
 
@@ -116,7 +118,7 @@ Chatterbox 只从 Telegram 下载一次图片，再为每个实际发言的角�
 <details>
 <summary>怎样控制谁回复？</summary>
 
-默认随机，每个角色一轮一次。关闭随机后，电脑端点击角色名可前移，Android 端点「↑」即可。发 `@Asami`、真实 Bot 用户名或引用回复，可指定角色。每条新的本人消息都会中断上一轮。发送 `/stop` 停止本轮。Bot 不能触发新一轮。已发起的请求可能仍会扣除额度。
+未静音的角色每轮各回复一次。Windows 版的「随机回复顺序」已升级为「智能发言顺序」。你先点到谁的名字或昵称，谁就先回，其余角色随机排序。英文按完整单词匹配，不区分大小写。昵称在本机所有群聊中通用。关闭智能排序后按手动顺序回复，升级会保留原有手动顺序。Mac Beta 4 和 Android Alpha 1 仍可选随机或手动排序。发 `@Asami`、真实 Bot 用户名或引用回复，可指定角色。每条新的本人消息都会中断上一轮。发送 `/stop` 停止本轮。Bot 不能触发新一轮。已发起的请求可能仍会扣除额度。
 
 </details>
 

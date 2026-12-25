@@ -80,7 +80,7 @@ public partial class MainWindow
             if (signed && !Ready(name)) Tint(create);
             create.IsEnabled = signed;
             auth.MinWidth = create.MinWidth = 114;
-            Add(Item(WithAvatar(name,info),auth,create),11);
+            CompanionRow(name,info,auth,create);
         }
         var next = Btn(T("Group chat →","前往群聊 →","グループチャットへ →"),()=>Go(2),true);
         next.IsEnabled = account.Bots.Keys.Any(Ready);
@@ -273,8 +273,8 @@ public partial class MainWindow
         var g = account.Groups[room];
         Members(g);
         if (editing) return;
-        var random = new CheckBox { IsChecked=g.RandomOrder };
-        random.Click += (_,_) => {g.RandomOrder=random.IsChecked==true; Save(); Draw();};
+        var smartOrder = new CheckBox { IsChecked=g.RandomOrder };
+        smartOrder.Click += (_,_) => {g.RandomOrder=smartOrder.IsChecked==true; Save(); Draw();};
         var smart = new CheckBox { IsChecked=g.Smart };
         smart.Click += (_,_) => {g.Smart=smart.IsChecked==true; Save(); Draw();};
         FrameworkElement Setting(string icon, string title, string detail, CheckBox? toggle = null, TextBlock? summary = null)
@@ -291,9 +291,11 @@ public partial class MainWindow
             return left;
         }
         Add(Item(Setting("M2 5H5C10 5 12 17 17 17H20 M17 14L20 17 17 20 M2 17H5Q7 17 9 14 M13 8Q15 5 17 5H20 M17 2L20 5 17 8",
-            T("Random order","随机回复顺序","ランダム順"),
-            g.RandomOrder ? T("Shuffle the speakers each round.","每轮重新打乱发言顺序。","毎回、返信する順番を変えます。")
-             : T("Click a name to move it one place earlier.","点击下方角色名可将它向前移动一位。","名前をクリックすると一つ前に移動します。"),random), random),16);
+            T("Smart order","智能发言顺序","スマート発言順"),
+            g.RandomOrder ? T("Mention a name or nickname to have that Companion reply first. Others reply in random order.",
+                "提到名字或昵称时，先点到的角色先回复，其余角色随机排序。","名前やニックネームを呼ばれた順に返信し、残りはランダムに続きます。")
+             : T("Companions reply in your chosen order. Click a name to move it up.",
+                "按下方顺序回复。点击角色名可向前移动一位。","設定した順番で返信します。名前をクリックすると一つ前に移動します。"),smartOrder), smartOrder),16);
         if (!g.RandomOrder)
         {
             var order = new WrapPanel();

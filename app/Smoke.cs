@@ -27,6 +27,7 @@ static partial class Smoke
             Task.Run(() => CheckRenewal(new Vault(Path.Combine(folder,"renewal")))).GetAwaiter().GetResult();
             Task.Run(() => Test(vault)).GetAwaiter().GetResult();
             TestMigration(folder);
+            CheckSmartOrder(vault);
             var samples=Task.Run(()=>CheckAvatars(folder)).GetAwaiter().GetResult();
             Check(Conversation.Split("Hello!\nStill here.").SequenceEqual(new[]{"Hello!\nStill here."}),
                 "single line break stays inside the message");
@@ -141,6 +142,7 @@ static partial class Smoke
                     option.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
                     Check(!vault.Load<Account>("account")!.UseLocalAvatars,"local avatar checkbox opt-out persists");
                     Capture(18,595,800);
+                    CheckNicknames(window,vault,()=>Capture(20,595,1040));
                     window.Lang.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Capture(19,595,800);
                     window.Preview(0);
@@ -298,6 +300,17 @@ static partial class Smoke
         bubbles.Accept(Message(25,"@Benny test"),ct);
         await bubbles.Current;
         Check(fake.Starts == starts+1 && fake.Sent.Count == sent+12,"next turn reconnects after failed ask");
+        draft.RandomOrder=true;
+        a.Nicknames["Benny"]=["Ben","PrivateAlias"];
+        fake.Reply="Asami, over to you!";
+        int previousAsks=fake.Prompts.Count;
+        bubbles.Accept(Message(26,"So Ben, what about Asami?"),ct);
+        await bubbles.Current;
+        Check(fake.Prompts.Count==previousAsks+2 &&
+            fake.Senders.TakeLast(2).SequenceEqual([a.Bots["Benny"].Id,a.Bots["Asami"].Id]) &&
+            fake.Prompts.TakeLast(2).All(p=>!p.Contains("PrivateAlias")) &&
+            draft.Roles.SequenceEqual(["Asami","Benny"]), "nickname reorders one round without exposing aliases or changing the saved order");
+        a.Nicknames.Clear();
         await companion.Close();
         await TestPhotos(a,draft,g,fake,client,vault,ct);
     }

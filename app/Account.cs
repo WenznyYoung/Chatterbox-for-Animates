@@ -16,6 +16,13 @@ sealed class Account
     public Dictionary<string, Bot> Bots { get; set; } = new();
     public Dictionary<string, string> Pending { get; set; } = new();
     public List<Group> Groups { get; set; } = new();
+    public Dictionary<string,List<string>> Nicknames { get; set; } = new();
+
+    public IEnumerable<string> NamesFor(string role) =>
+        Nicknames.TryGetValue(role,out var names) ? names.Prepend(role) : [role];
+
+    public string? NameOwner(string name) => Animates.Roles.Keys.FirstOrDefault(role =>
+        NamesFor(role).Contains(name,StringComparer.OrdinalIgnoreCase));
 }
 
 sealed class Group
