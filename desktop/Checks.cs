@@ -76,7 +76,12 @@ sealed partial class ChatWindow
         vault.Save("Benny",new TokenContainer{AccessToken="example",RefreshToken="mock",TokenType="Bearer",ObtainedAt=DateTimeOffset.UtcNow});
         page = 1;
         Draw();
+        editingRole="Benny";
+        account.SaveNicknames("Benny",["Ben"],Save);
+        Draw();
         Shot("02-companions");
+        if(vault.Load<Account>("account")?.NameOwner("ben")!="Benny") throw new InvalidOperationException("Nickname persistence");
+        editingRole=null;
         vault.Save("Asami",new TokenContainer{AccessToken="example",RefreshToken="mock",TokenType="Bearer",ObtainedAt=DateTimeOffset.UtcNow});
         account.Bots.Add("Asami",new Bot(2,"Asami_k7m2q9_bot","mock"));
         account.Bots.Add("Benny",new Bot(3,"Benny_b3n8y1_bot","mock"));

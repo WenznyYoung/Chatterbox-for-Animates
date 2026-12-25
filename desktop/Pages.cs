@@ -17,7 +17,7 @@ sealed partial class ChatWindow
             Add(Row(Btn(T("Cancel","取消","キャンセル"),()=>Go(0)),Btn(T("Reset locally","重置本机","リセット"),()=>{
                 host.Clear();
                 foreach(string name in Animates.Roles.Keys) vault.Forget(name);
-                account.Bots.Clear(); account.Pending.Clear(); selected.Clear(); account.Groups.Clear();
+                editingRole=null; account.Nicknames.Clear(); account.Bots.Clear(); account.Pending.Clear(); selected.Clear(); account.Groups.Clear();
                 current=null; account.Owner=0; account.Manager=null; Save(); Go(0);
             },true)));
             return;
@@ -64,6 +64,60 @@ sealed partial class ChatWindow
         token=""; updating=false; page=1;
     });
 
+    string? editingRole;
+    void NicknameEditor(string role)
+    {
+        Add(Label(T("The original name always works. Nicknames apply to Smart order in every group on this Mac.",
+            "原名始终有效，昵称用于这台 Mac 上所有群聊的智能顺序。",
+            "元の名前も使えます。ニックネームはこの Mac の全グループでスマート順に反映されます。"),13,Sub));
+        var names=account.Nicknames.GetValueOrDefault(role)??[];
+        var chips=new WrapPanel();
+        chips.Children.Add(Label(role,14,Accent,true));
+        foreach(var name in names)
+        {
+            var chip=Btn(name+"  ×",()=>{
+                account.SaveNicknames(role,names.Where(n=>n!=name).ToList(),Save);
+                Draw();
+            });
+            chip.Margin=new Thickness(8,2,0,2);
+            ToolTip.SetTip(chip,T("Remove nickname","移除昵称","ニックネームを削除"));
+            chips.Children.Add(chip);
+        }
+        Add(chips);
+        var input=new TextBox {MaxLength=32,PlaceholderText=T("One nickname, up to 32 characters","一个昵称，最多 32 个字符","ニックネームを1つ入力（32文字まで）")};
+        var error=Label("",13,Sub);
+        error.IsVisible=false;
+        void Submit()
+        {
+            var name=(input.Text??"").Trim().Normalize();
+            if(!Account.ValidNickname(name))
+                error.Text=T("Include a letter or number. Omit @ and separators.","请包含文字或数字，不要加 @ 或分隔符。","文字か数字を含め、@ や区切り記号は省いてください。");
+            else if(account.NameOwner(name) is string owner)
+                error.Text=T($"Already used by {owner}.",$"{owner} 已使用这个名字。",$"{owner} がすでに使用しています。");
+            else
+            {
+                account.SaveNicknames(role,[..names,name],Save);
+                Draw();
+                return;
+            }
+            error.IsVisible=true;
+            input.Focus();
+        }
+        void CloseEditor() { editingRole=null; Draw(); }
+        var add=Btn(T("+ Add","＋ 添加","＋ 追加"),Submit,true);
+        input.KeyDown+=(_,e)=>{
+            if(e.Key==Avalonia.Input.Key.Escape) { e.Handled=true; CloseEditor(); }
+            if(e.Key==Avalonia.Input.Key.Enter)
+            {
+                e.Handled=true;
+                add.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            }
+        };
+        Add(Pair(input,add,Btn(T("Done","完成","完了"),CloseEditor)));
+        Add(error);
+        Rule();
+    }
+
     void People()
     {
         Heading(T("Choose your Companions","选择群聊角色","コンパニオンを選ぶ"),
@@ -89,7 +143,12 @@ sealed partial class ChatWindow
                     selected.Add(name); Report("ready");
                 }),signed && !ready,signed);
             auth.MinWidth=create.MinWidth=118;
-            Add(Pair(identity,auth,create));
+            var edit=Btn(T("Nicknames","昵称","ニックネーム"),()=>{
+                editingRole=editingRole==name?null:name;
+                Draw();
+            });
+            Add(Pair(identity,edit,auth,create));
+            if(editingRole==name) NicknameEditor(name);
         }
         if(creating!=null) Add(Label(T("Too many tries? Cancel and resume later.","次数受限时可取消，稍后继续。","回数制限の場合は後で再開してください。"),13,Sub));
     }
@@ -117,8 +176,11 @@ sealed partial class ChatWindow
         if(editing){ Members(group);return; }
         Add(Label(group.Nick+"    ·    "+string.Join("    ·    ",group.Roles.Select(n=>group.Muted.Contains(n)?n+" (−)":n)),16,Accent,true));
         Rule();
-        Toggle(T("Random order","随机回复顺序","ランダム順"),group.RandomOrder,b=>{group.RandomOrder=b;Changed();Draw();});
-        if(!group.RandomOrder)
+        Toggle(T("Smart order","智能顺序","スマート順"),group.RandomOrder,b=>{group.RandomOrder=b;Changed();Draw();});
+        if(group.RandomOrder) Add(Label(T("Names and nicknames go first in the order mentioned. Everyone else replies in random order.",
+            "按名字或昵称在消息中出现的先后发言，其他人随机回复。",
+            "名前やニックネームが出た順に返信し、残りのメンバーはランダムに続きます。"),13,Sub));
+        else
         {
             Add(Label(T("Click a name to move it one place earlier.","点击名字让它前移一位。","名前をクリックして順番を前に移動します。"),13,Sub));
             var order=new WrapPanel();

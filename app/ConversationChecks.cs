@@ -12,8 +12,47 @@ static partial class Smoke
             chat = new {id=-7878,type="group"}, from=new {id=55555,is_bot=bot}, text }
     })!;
 
+    static void CheckSmartOrder(Vault vault)
+    {
+        var account = JsonSerializer.Deserialize<Account>("""{"Groups":[{"RandomOrder":true},{"RandomOrder":false}]}""")!;
+        var group = account.Groups[0];
+        group.Roles=["Asami","Benny","Nixie"];
+        foreach (var name in group.Roles)
+            account.Bots.Add(name,new Bot(account.Bots.Count+1,name+"_mock_bot",""));
+        Check(group.RandomOrder && !account.Groups[1].RandomOrder && account.NamesFor("Nixie").SequenceEqual(["Nixie"]),
+            "old profiles preserve both order choices and default to canonical names");
+        account.Nicknames["Nixie"]=["Nix","Little Nix","小妮","N.x"];
+        account.Nicknames["Benny"]=["Ben"];
+        using var http = new HttpClient(new Fixture());
+        var room=new Conversation(account,group,new Gateway(account,http,()=>{}),new Companion(vault),_=>{});
+        string[] Order(string text,long? reply=null) => room.Speakers(text,reply);
+        Check(Order("So nIX, Benny and Nixie?").SequenceEqual(["Nixie","Benny","Asami"]) &&
+            Order("Ben, ASAMI and Nix").SequenceEqual(["Benny","Asami","Nixie"]) &&
+            Order("Nixie, Asami").SequenceEqual(["Nixie","Asami","Benny"]),
+            "smart order uses first mention, ignores case and deduplicates aliases");
+        Check(Order("annix nixing ben_2 ben2 Nax Asami Benny Nixie").SequenceEqual(group.Roles) &&
+            Order("N.x! Ben").First()=="Nixie" && Order("小妮，Benny").First()=="Nixie",
+            "whole words, literal punctuation and Unicode nicknames");
+        Check(Order("Nix @Benny",1).SequenceEqual(["Benny"]) &&
+            Order("Ben @Nixie_mock_bot").SequenceEqual(["Nixie"]) &&
+            Order("Nix, over here",2).SequenceEqual(["Benny"]),
+            "direct mentions and replies outrank plain names");
+        group.Muted.Add("Nixie");
+        Check(Order("Nix, Ben!").SequenceEqual(["Benny","Asami"]) &&
+            Order("@Nixie Benny").Length==0 && Order("Asami",3).Length==0,
+            "muted names are ignored and muted targets stay silent");
+        group.Muted.Clear();
+        group.RandomOrder=false;
+        Check(Order("Nix! Ben").SequenceEqual(["Asami","Benny","Nixie"]) &&
+            Order("@Benny Nix").SequenceEqual(["Benny"]),"manual order ignores name priority");
+        group.RandomOrder=true;
+        group.Roles.Remove("Nixie");
+        Check(Order("So Nix, Ben?").SequenceEqual(["Benny","Asami"]),"names from another group do not add speakers");
+    }
+
     static async Task Test(Vault vault)
     {
+        CheckSmartOrder(vault);
         var a = new Account();
         var fake = new Fixture();
         using var client = new HttpClient(fake);

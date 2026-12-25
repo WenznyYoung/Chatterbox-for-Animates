@@ -53,7 +53,7 @@ sealed partial class ChatWindow : Window
         foreach (var name in account.Bots.Keys.Where(Ready)) selected.Add(name);
         current = account.Groups.FirstOrDefault();
         page = account.Manager == null ? 0 : selected.Count==0 ? 1 : 2;
-        Title="Chatterbox for Animates · macOS Preview";
+        Title="Chatterbox for Animates · "+Animates.AppVersion;
         Width=724; Height=730; MinWidth=615; MinHeight=530;
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
         using var stream = Program.Logo();
@@ -137,7 +137,8 @@ sealed partial class ChatWindow : Window
             previous.Children.Remove(bottom);
             actions.Children.Clear();
         }
-        var title=Row(new Image {Source=logo,Width=38,Height=38},Label("Chatterbox",23,Ink,true),Label("for Animates",13,Sub));
+        var title=Row(new Image {Source=logo,Width=38,Height=38},
+            new StackPanel { Children={Label("Chatterbox",21,Ink,true),Label("for Animates · "+Animates.AppVersion,12,Sub)} });
         var header = new StackPanel { Spacing=15 };
         header.Children.Add(Pair(title,Btn(T(Light?"Dark":"Light",Light?"夜间":"白天",Light?"ダーク":"ライト"),()=>{
                 account.LightMode=!Light; Changed(); Draw();

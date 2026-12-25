@@ -62,7 +62,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: beta-${{ matrix.rid }}
-          path: ${{ runner.temp }}/Chatterbox-v1.1.0-macos-beta.4-${{ matrix.rid }}.zip*
+          path: ${{ runner.temp }}/Chatterbox-v1.1.0-macos-beta.5-${{ matrix.rid }}.zip*
           compression-level: 0
           if-no-files-found: error
           retention-days: 5
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cross-${{ matrix.other }}
-          path: ${{ runner.temp }}/cross/Chatterbox-v1.1.0-macos-beta.4-${{ matrix.other }}.zip*
+          path: ${{ runner.temp }}/cross/Chatterbox-v1.1.0-macos-beta.5-${{ matrix.other }}.zip*
           compression-level: 0
           if-no-files-found: error
           retention-days: 5
