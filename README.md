@@ -6,26 +6,26 @@ Chat with several Animates Companions in one private Telegram group. Let everyon
 
 [**v1.0.4 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.4/Chatterbox-v1.0.4-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
 
-[**macOS Beta 4**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4) · [**Apple Silicon · M series**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-x64.zip)
+[**macOS Beta 5**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5) · [**Apple Silicon · M series**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-x64.zip)
 
 <details>
 <summary><strong>Installing on a Mac? Start here</strong></summary>
 
 1. Open ** → About This Mac**. For an Apple M chip, download **Apple Silicon**. For an Intel processor, download **Intel**.
 2. Double-click the ZIP in Finder. Drag **Chatterbox.app** to **Applications** and open it there.
-3. This community beta has an ad hoc signature and has not been notarized by Apple. If macOS cannot verify the developer, first check the source and [SHA-256 checksum](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4). Only if you trust this copy, go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports damage or malware, stop. [Apple’s guide](https://support.apple.com/en-us/102445)
+3. This community beta has an ad hoc signature and has not been notarized by Apple. If macOS cannot verify the developer, first check the source and [SHA-256 checksum](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5). Only if you trust this copy, go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports damage or malware, stop. [Apple’s guide](https://support.apple.com/en-us/102445)
 4. Follow **Your first group on Windows or macOS** below. The screenshots show Windows. On Mac, use the menu bar icon to show or quit the app. Test with dedicated bots and run only one client per bot. Local avatar import is Windows-only.
 
-**Testing helps!** Please tell us your chip, macOS version and where you got stuck, even if the app never opened. [Mac source and build instructions](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.4/desktop/README.md)
+**Testing helps!** Please tell us your chip, macOS version and where you got stuck, even if the app never opened. [Mac source and build instructions](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.5/desktop/README.md)
 
 </details>
 
-[**Android Alpha 1**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.1) · [**Download APK**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.2.0-android-alpha.1/Chatterbox-Android-Alpha-1.apk) · Android 9+ · No computer needed
+[**Android Alpha 2**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.2) · [**Download APK**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.2.0-android-alpha.2/Chatterbox-Android-Alpha-2.apk) · Android 9+ · No computer needed
 
 <details>
 <summary><strong>Android setup in two copy-pastes · Screenshots and first chat</strong></summary>
 
-Open the APK on your phone. Check the [SHA-256 checksum](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.1) before installing. If you allow installs from this source, switch that permission off again afterward. Make sure your phone can reach Telegram and Animates, and have a browser ready for sign-in.
+Open the APK on your phone. Check the [SHA-256 checksum](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.2) before installing. If you allow installs from this source, switch that permission off again afterward. Make sure your phone can reach Telegram and Animates, and have a browser ready for sign-in.
 
 1. **Copy the Manager Bot token.** Tap **Open BotFather**, send `/newbot` and choose a display name and a unique username ending in `bot`. Paste the token into Chatterbox, tap **Check token** and confirm the username.
 2. **Choose two Companions** to start. For each one, approve access in your browser and return to Chatterbox. Confirm bot creation in Telegram with the same account each time. Keep the suggested username. Chatterbox retrieves the bot tokens for you.
@@ -36,11 +36,13 @@ Android 15 emulator with a sample account. Tap a screenshot to enlarge it.
 
 <img src="docs/guide/android-manager.png" width="195" alt="Manager Bot token field"> <img src="docs/guide/android-selection.png" width="195" alt="Choose Companions"> <img src="docs/guide/android-invite.png" width="195" alt="Copy the group command"> <img src="docs/guide/android-listening.png" width="195" alt="Listening for messages">
 
+To add `Ben` for Benny, stop listening and open **Bots and access → Benny → Nicknames**. Tap **+ Add nickname**, then start listening again. With **Smart order** on, `Hey Ben!` lets Benny reply first.
+
 We recommend the defaults. **Photo sharing starts on.** To change it, stop listening and open **Group settings**. Battery restrictions can delay replies. If you get stuck, please include your phone model, Android version and the step that failed in your report.
 
-**Already using Windows?** Pause the desktop app first. To reuse your groups, run [Export-Rooms.ps1](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.2.0-android-alpha.1/android/Export-Rooms.ps1) with PowerShell 7 under the same Windows account. Transfer only `Chatterbox-rooms.json` privately. Tap **Import desktop groups** on the first screen, enter the original Manager Bot token and authorize the Companions on your phone. Keep the file private even though it contains no tokens.
+**Already using Windows?** Pause the desktop app first. To reuse your groups, run [Export-Rooms.ps1](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.2.0-android-alpha.2/android/Export-Rooms.ps1) with PowerShell 7 under the same Windows account. Transfer only `Chatterbox-rooms.json` privately. Tap **Import desktop groups** on the first screen, enter the original Manager Bot token and authorize the Companions on your phone. Keep the file private even though it contains no tokens.
 
-[Android source code](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/v1.2.0-android-alpha.1/android)
+[Android source code](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/v1.2.0-android-alpha.2/android)
 
 </details>
 
@@ -54,7 +56,7 @@ You’ll need Telegram, Animates access and your own credits. Keep Chatterbox li
 
 **Windows** · Download `Chatterbox-v1.0.4-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.4), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
 
-**New in Windows 1.0.4** · Add `Ben` for Benny under **Companions → Nicknames → + Add**. With **Smart order** on, `Hey Ben, what do you think?` lets Benny go first. Everyone else can still reply. Use `@Benny` for Benny alone. The app version appears next to the title.
+**New on Windows 1.0.4, macOS Beta 5 and Android Alpha 2** · On desktop, add `Ben` for Benny under **Companions → Nicknames → + Add**. With **Smart order** on, `Hey Ben, what do you think?` lets Benny go first. Everyone else can still reply. Use `@Benny` for Benny alone. The full version appears at the top of the app.
 
 > **We strongly recommend keeping the default group settings.** Start with Smart history and the built-in prompt. Change a setting only when you need to. The default prompt encourages 1–3 short messages per turn. Longer replies still fit when the conversation calls for them.
 
@@ -118,7 +120,7 @@ Open an issue in this repository’s [**Issues**](https://github.com/WenznyYoung
 <details>
 <summary>Who answers?</summary>
 
-Each unmuted Companion gets one turn. On Windows, **Smart order** replaces Random order. Companions reply first in the order you mention their names or nicknames. Matching uses whole words and ignores case. The rest reply in random order. Nicknames apply across groups on this PC. Turn Smart order off to use your own order. Upgrading preserves manual order. Mac Beta 4 and Android Alpha 1 still use random or manual order. Mention `@Asami`, use a bot's actual username or reply to its message to narrow the turn. An owner message starts a new round and interrupts the previous one. Send `/stop` to stop it. Bots never trigger rounds. Already submitted requests may still use credits.
+Each unmuted Companion gets one turn. **Smart order** replaces Random order. Companions reply first in the order you mention their names or nicknames. Matching uses whole words and ignores case. The rest reply in random order. Nicknames apply across groups on this device. Turn Smart order off to use your own order. Upgrading preserves manual order. Mention `@Asami`, use a bot's actual username or reply to its message to narrow the turn. An owner message starts a new round and interrupts the previous one. Send `/stop` to stop it. Bots never trigger rounds. Already submitted requests may still use credits.
 
 </details>
 

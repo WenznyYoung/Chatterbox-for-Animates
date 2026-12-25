@@ -6,26 +6,26 @@
 
 [**v1.0.4 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.4/Chatterbox-v1.0.4-win-x64.zip) · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
 
-[**macOS 测试版 4**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4) · [**Apple Silicon · M 系列**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.4/Chatterbox-v1.1.0-macos-beta.4-osx-x64.zip)
+[**macOS 测试版 5**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5) · [**Apple Silicon · M 系列**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-x64.zip)
 
 <details>
 <summary><strong>Mac 安装和首次打开指南</strong></summary>
 
 1. 打开「 → 关于本机」。芯片为 Apple M 系列就选 **Apple Silicon**，处理器为 Intel 就选 **Intel**。
 2. 在「访达」中双击 ZIP 解压，把 **Chatterbox.app** 拖到「应用程序」，从那里打开。
-3. 这个社区测试版使用临时签名，尚未经过 Apple 公证。若系统提示无法验证开发者，请先核对来源和 [SHA-256 校验值](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.4)。仅在确认可信后，进入「系统设置 → 隐私与安全性 → 仍要打开」并确认。若系统提示文件损坏或发现恶意软件，请停止安装。[Apple 指南](https://support.apple.com/en-us/102445)
+3. 这个社区测试版使用临时签名，尚未经过 Apple 公证。若系统提示无法验证开发者，请先核对来源和 [SHA-256 校验值](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5)。仅在确认可信后，进入「系统设置 → 隐私与安全性 → 仍要打开」并确认。若系统提示文件损坏或发现恶意软件，请停止安装。[Apple 指南](https://support.apple.com/en-us/102445)
 4. 按下方「第一次群聊」继续。截图来自 Windows 版。Mac 版通过菜单栏图标重新显示或退出。建议使用专门的测试 Bot，同一个 Bot 只运行一个客户端。本地头像导入仅限 Windows。
 
-即使没能启动，也欢迎反馈芯片型号、macOS 版本和卡在哪一步。[Mac 源码与构建说明](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.4/desktop/README.md)
+即使没能启动，也欢迎反馈芯片型号、macOS 版本和卡在哪一步。[Mac 源码与构建说明](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.5/desktop/README.md)
 
 </details>
 
-[**Android Alpha 1**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.1) · [**下载 APK**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.2.0-android-alpha.1/Chatterbox-Android-Alpha-1.apk) · Android 9 及以上 · 无需电脑
+[**Android Alpha 2**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.2) · [**下载 APK**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.2.0-android-alpha.2/Chatterbox-Android-Alpha-2.apk) · Android 9 及以上 · 无需电脑
 
 <details>
 <summary><strong>Android 安装和首次群聊图解，全程只需复制两次</strong></summary>
 
-在手机上核对 [SHA-256 校验值](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.1)，打开 APK 安装。如果系统要求允许该来源安装应用，装完后请关闭这项权限。请确保手机可以访问 Telegram 和 Animates，并准备好登录用的浏览器。
+在手机上核对 [SHA-256 校验值](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.2.0-android-alpha.2)，打开 APK 安装。如果系统要求允许该来源安装应用，装完后请关闭这项权限。请确保手机可以访问 Telegram 和 Animates，并准备好登录用的浏览器。
 
 1. **第一次复制，获取管理 Bot 的 Token。** 点「打开 BotFather」，发送 `/newbot`，设置显示名和以 `bot` 结尾的唯一用户名。把 Token 粘贴到 Chatterbox，点「核对 Token」并确认用户名。
 2. **建议先选两位角色。** 逐位在浏览器批准授权，返回 Chatterbox 后，用同一个 Telegram 账号确认创建 Bot。保留预填的用户名，程序会自动获取每个角色 Bot 的 Token。
@@ -36,11 +36,13 @@
 
 <img src="docs/guide/android-manager.png" width="195" alt="填写管理 Bot 的 Token"> <img src="docs/guide/android-selection.png" width="195" alt="选择角色"> <img src="docs/guide/android-invite.png" width="195" alt="复制绑定命令"> <img src="docs/guide/android-listening.png" width="195" alt="开始监听后的状态">
 
+想给 Benny 加上 `Ben` 这个昵称？先停止监听，进入「Bot 和授权 → Benny → 昵称」，输入 `Ben` 并点「＋ 添加昵称」，再重新开始监听。开启「智能顺序」后，发 `Hey Ben!` 就能让他先回。
+
 建议先用默认设置。**图片分享默认开启**，如需修改，请先停止监听，再进入「群聊设置」。系统省电限制可能导致回复延迟。遇到问题时，欢迎反馈机型、Android 版本和卡住的步骤。
 
-**想复用 Windows 上的群？** 先暂停电脑端监听，用同一个 Windows 账号在 PowerShell 7 运行 [Export-Rooms.ps1](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.2.0-android-alpha.1/android/Export-Rooms.ps1)，只把生成的 `Chatterbox-rooms.json` 私下传到手机。首次配置页点「导入桌面端群聊」，填入原管理 Bot 的 Token，再逐位授权即可。文件不含 Token，但包含群和账号标识，请勿公开分享。
+**想复用 Windows 上的群？** 先暂停电脑端监听，用同一个 Windows 账号在 PowerShell 7 运行 [Export-Rooms.ps1](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.2.0-android-alpha.2/android/Export-Rooms.ps1)，只把生成的 `Chatterbox-rooms.json` 私下传到手机。首次配置页点「导入桌面端群聊」，填入原管理 Bot 的 Token，再逐位授权即可。文件不含 Token，但包含群和账号标识，请勿公开分享。
 
-[Android 版源码](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/v1.2.0-android-alpha.1/android)
+[Android 版源码](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/v1.2.0-android-alpha.2/android)
 
 </details>
 
@@ -54,7 +56,7 @@
 
 **Windows** · 在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.4) 下载 `Chatterbox-v1.0.4-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
 
-**Windows 1.0.4 新增** · 在「角色 → 昵称 → + 添加」给 Benny 加上 `Ben`。开启「智能发言顺序」后，发 `Hey Ben, what do you think?` 会让 Benny 先说，其他角色仍可接话。只想让他回复就用 `@Benny`。版本号显示在窗口顶部的应用名旁。
+**Windows 1.0.4、macOS 测试版 5 和 Android Alpha 2 新增** · 在桌面端的「角色 → 昵称 → + 添加」给 Benny 加上 `Ben`。开启「智能发言顺序」（Mac 和 Android 上叫「智能顺序」）后，发 `Hey Ben, what do you think?` 会让 Benny 先说，其他角色仍可接话。只想让他回复就用 `@Benny`。完整版本号显示在应用顶部。
 
 > **强烈推荐群聊保留默认配置，只在需要时调整。** 先试试智能历史和默认提示词。默认提示词鼓励角色用 1～3 条短消息接话，遇到值得展开的话题也可以多说几句。
 
@@ -118,7 +120,7 @@ Chatterbox 只从 Telegram 下载一次图片，再为每个实际发言的角�
 <details>
 <summary>怎样控制谁回复？</summary>
 
-未静音的角色每轮各回复一次。Windows 版的「随机回复顺序」已升级为「智能发言顺序」。你先点到谁的名字或昵称，谁就先回，其余角色随机排序。英文按完整单词匹配，不区分大小写。昵称在本机所有群聊中通用。关闭智能排序后按手动顺序回复，升级会保留原有手动顺序。Mac Beta 4 和 Android Alpha 1 仍可选随机或手动排序。发 `@Asami`、真实 Bot 用户名或引用回复，可指定角色。每条新的本人消息都会中断上一轮。发送 `/stop` 停止本轮。Bot 不能触发新一轮。已发起的请求可能仍会扣除额度。
+未静音的角色每轮各回复一次。「随机回复顺序」已升级为「智能发言顺序」。你先点到谁的名字或昵称，谁就先回，其余角色随机排序。英文按完整单词匹配，不区分大小写。昵称在本机所有群聊中通用。关闭智能排序后按手动顺序回复，升级会保留原有手动顺序。发 `@Asami`、真实 Bot 用户名或引用回复，可指定角色。每条新的本人消息都会中断上一轮。发送 `/stop` 停止本轮。Bot 不能触发新一轮。已发起的请求可能仍会扣除额度。
 
 </details>
 
