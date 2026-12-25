@@ -116,9 +116,30 @@ public sealed partial class MainActivity
             await Click("Copy /bind command");
             await Click("Group settings");
             await Shot("settings");
+            var smart=Children(root).OfType<CheckBox>().Single(c=>c.Text=="Smart order");
+            smart.PerformClick();
+            if(smart.Checked) throw new InvalidOperationException("Manual order failed");
+            smart.PerformClick();
             await Click("Save changes");
+            await Click("Bots and access");
+            await Click("Nicknames");
+            async Task AddAlias(string name)
+            {
+                Children(root).OfType<EditText>().Single().Text=name;
+                await Click("+ Add nickname");
+            }
+            await AddAlias("Nixie");
+            if(Children(root).OfType<EditText>().Single().Error==null) throw new InvalidOperationException("Name conflict");
+            await AddAlias("Ben");
+            await Click("×");
+            if(Program.Profile.Nicknames.ContainsKey("Benny")) throw new InvalidOperationException("Remove nickname");
+            await AddAlias("Ben");
+            await Shot("nicknames");
+            await Click("←  Back");
+            await Click("←  Back");
             var saved=Program.Store.Load<Account>("account")!;
-            if(saved.Groups.Single().Id!=-7878 || saved.Owner!=55555 || !Program.Ready("Benny") ||
+            if(!saved.NamesFor("Benny").SequenceEqual(["Benny","Ben"]) || !saved.Groups.Single().RandomOrder ||
+               saved.Groups.Single().Id!=-7878 || saved.Owner!=55555 || !Program.Ready("Benny") ||
                saved.Bots["Benny"].Id!=22222) throw new InvalidOperationException("Restore failed");
             Android.Util.Log.Info("RelayCheck","PASS wizard and encrypted profile");
             await Click("Start listening");

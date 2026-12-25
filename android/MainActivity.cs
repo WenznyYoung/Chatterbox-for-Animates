@@ -19,7 +19,7 @@ namespace Chatterbox;
     ConfigurationChanges=ConfigChanges.Orientation|ConfigChanges.ScreenSize)]
 public sealed partial class MainActivity : Activity
 {
-    enum Page { Manager, Pick, Connect, Invite, Home, Room, Account }
+    enum Page { Manager, Pick, Connect, Invite, Home, Room, Account, Nicknames }
     Page page;
     LinearLayout root=null!, body=null!;
     ScrollView scroll=null!;
@@ -241,7 +241,9 @@ public sealed partial class MainActivity : Activity
         var mark=new ImageView(this);
         mark.SetImageResource(Resource.Drawable.mark);
         top.AddView(mark,new Layout(Dp(36),Dp(36)){RightMargin=Dp(9)});
-        Label("Chatterbox",20,Ink,0,top);
+        var brand=Add(new LinearLayout(this){Orientation=Orientation.Vertical},0,top,0,1);
+        foreach(var item in new[]{Label("Chatterbox",20,Ink,0,brand),Label(Animates.AppVersion,12,Quiet,0,brand)})
+            item.LayoutParameters=new Layout(-1,-2);
         if(!blocked && operation==null && page!=Page.Room)
         {
             Btn(Profile.LightMode?"☾":"☀",()=>{ Profile.LightMode=!Profile.LightMode; Save(); Draw(); },top,flat:true)
@@ -277,6 +279,7 @@ public sealed partial class MainActivity : Activity
                 case Page.Home: Home(); break;
                 case Page.Room: Room(Profile.Groups[index]); break;
                 case Page.Account: AccountPage(); break;
+                case Page.Nicknames: NicknamePage(); break;
             }
             if(back!=null) Btn("←  "+T("Back","返回","戻る"),back,flat:true);
         }

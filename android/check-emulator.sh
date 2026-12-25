@@ -42,7 +42,7 @@ exchange() {
   echo "PASS phase $1 · $4"
 }
 mkdir -p "$RUNNER_TEMP/shots"
-for screen in manager selection invite settings listening; do
+for screen in manager selection invite settings nicknames listening; do
   wait_log "SCREEN $screen"
   adb exec-out screencap -p > "$RUNNER_TEMP/shots/$screen.png"
 done

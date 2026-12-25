@@ -78,6 +78,46 @@ public sealed partial class MainActivity
         else { note=T("Allow notifications in Android settings to show the Stop control.","请在系统设置允许通知，方便随时停止监听。","停止ボタンを表示するため、設定で通知を許可してください。"); Draw(); }
     }
 
+    string nicknameRole="";
+    void NicknamePage()
+    {
+        var role=nicknameRole;
+        Label(role,24,Ink,20);
+        Label(T("Smart order always recognizes this name. Nicknames apply to all groups on this phone.",
+            "智能顺序始终识别原名。昵称对本机所有群聊生效。",
+            "スマート順では元の名前も認識します。ニックネームはこの端末の全グループで使えます。"),14);
+        var input=Field("",T("One nickname, up to 32 characters","输入一个昵称，最多 32 个字符","ニックネームを1つ入力（32文字まで）"),32);
+        var names=Profile.Nicknames.GetValueOrDefault(role)??[];
+        void AddName()
+        {
+            string name=(input.Text??"").Trim().Normalize();
+            if(!Account.ValidNickname(name))
+                input.Error=T("Include a letter or number. Omit @ and separators.","请包含文字或数字，不要加 @ 或分隔符。","文字か数字を含め、@ や区切り記号は省いてください。");
+            else if(Profile.NameOwner(name) is string owner)
+                input.Error=T($"Already used by {owner}.",$"{owner} 已使用这个名字。",$"{owner} がすでに使用しています。");
+            else
+            {
+                Profile.SaveNicknames(role,[..names,name],Save);
+                Draw();
+            }
+        }
+        Btn(T("+ Add nickname","＋ 添加昵称","＋ ニックネームを追加"),AddName);
+        input.ImeOptions=Android.Views.InputMethods.ImeAction.Done;
+        input.EditorAction+=(_,e)=>{
+            if(e.ActionId==Android.Views.InputMethods.ImeAction.Done) { e.Handled=true; Guard(AddName); }
+        };
+        foreach(var name in names)
+        {
+            var row=Row();
+            Label(name,16,Ink,0,row);
+            Btn("×",()=>{
+                Profile.SaveNicknames(role,names.Where(n=>n!=name).ToList(),Save);
+                Draw();
+            },row).ContentDescription=T("Remove ","移除 ","削除 ")+name;
+        }
+        back=()=>Go(Page.Account);
+    }
+
     void AccountPage()
     {
         Label("@"+Profile.Manager!.Username,20,Ink,20);
@@ -85,6 +125,7 @@ public sealed partial class MainActivity
         foreach(var name in Profile.Bots.Keys)
         {
             Label(name,18,Ink,20);
+            Btn(T("Nicknames","昵称","ニックネーム"),()=>{nicknameRole=name;Go(Page.Nicknames);});
             InviteBot(name);
             Btn(T("Renew access","重新授权","再認証"),()=>Authorize(name));
             Btn(T("Reconnect bot","重新连接 Bot","Bot を再接続"),()=>Run(Checking,ct=>Program.Gateway.Configure(name,ct)),flat:true);
@@ -125,7 +166,12 @@ public sealed partial class MainActivity
             group.Title=verified.Title;
             Save();
         }));
-        Toggle(T("Random reply order","随机回复顺序","返信順をランダムにする"),draft.RandomOrder,on=>draft.RandomOrder=on);
+        string Hint() => draft.RandomOrder ? T("Names and nicknames go first in the order mentioned. Everyone else replies in random order.",
+            "按名字或昵称在消息中出现的先后发言，其他人随机回复。",
+            "名前やニックネームが出た順に返信し、残りのメンバーはランダムに続きます。") :
+            T("Use ↑ to move someone earlier.","点击 ↑ 将角色前移。","↑ で返信順を繰り上げます。");
+        var smart=Toggle(T("Smart order","智能顺序","スマート順"),draft.RandomOrder,on=>draft.RandomOrder=on);
+        var hint=Label(Hint(),14,Quiet,0);
         var list=Add(new LinearLayout(this){Orientation=Orientation.Vertical});
         void Roster()
         {
@@ -140,12 +186,13 @@ public sealed partial class MainActivity
                 item.SetMinHeight(Dp(48));
                 item.CheckedChange+=(_,e)=>{if(e.IsChecked) draft.Muted.Remove(name);else draft.Muted.Add(name);};
                 int i=draft.Roles.IndexOf(name);
-                if(i>0) Btn("↑",()=>{
+                if(!draft.RandomOrder && i>0) Btn("↑",()=>{
                     (draft.Roles[i-1],draft.Roles[i])=(draft.Roles[i],draft.Roles[i-1]);
                     Roster();
                 },row).ContentDescription=T("Move up ","上移 ","上に移動 ")+name;
             }
         }
+        smart.CheckedChange+=(_,_)=>{ hint.Text=Hint(); Roster(); };
         Roster();
         Label(T("Your display name","群内称呼","表示名"),16,Ink,16);
         var nick=Field(draft.Nick,"User",60);

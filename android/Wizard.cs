@@ -64,7 +64,7 @@ public sealed partial class MainActivity
                 picker.SetType("*/*");
                 StartActivityForResult(picker,71);
             },flat:true);
-            Label(T("Unofficial community app · Android Alpha 1","非官方社区应用 · Android Alpha 1","非公式コミュニティアプリ · Android Alpha 1"),12,Quiet);
+            Label(T("Unofficial community app","非官方社区应用","非公式コミュニティアプリ"),12,Quiet);
         }
     }
 

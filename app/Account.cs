@@ -16,6 +16,30 @@ sealed class Account
     public Dictionary<string, Bot> Bots { get; set; } = new();
     public Dictionary<string, string> Pending { get; set; } = new();
     public List<Group> Groups { get; set; } = new();
+    public Dictionary<string,List<string>> Nicknames { get; set; } = new();
+
+    public IEnumerable<string> NamesFor(string role) =>
+        Nicknames.TryGetValue(role,out var names) ? names.Prepend(role) : [role];
+
+    public string? NameOwner(string name) => Animates.Roles.Keys.FirstOrDefault(role =>
+        NamesFor(role).Contains(name,StringComparer.OrdinalIgnoreCase));
+
+    public static bool ValidNickname(string name) => name.Length is >0 and <=32 &&
+        name.Any(char.IsLetterOrDigit) && name.IndexOfAny(['@',',','，','、',';','；','|','\n','\r','\t'])<0;
+
+    public void SaveNicknames(string role,List<string> names,Action save)
+    {
+        var old=Nicknames.GetValueOrDefault(role);
+        if(names.Count==0) Nicknames.Remove(role);
+        else Nicknames[role]=names;
+        try { save(); }
+        catch
+        {
+            if(old==null) Nicknames.Remove(role);
+            else Nicknames[role]=old;
+            throw;
+        }
+    }
 }
 
 sealed class Group
