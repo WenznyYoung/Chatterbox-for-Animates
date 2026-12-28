@@ -27,7 +27,6 @@ static partial class Smoke
             Task.Run(() => CheckRenewal(new Vault(Path.Combine(folder,"renewal")))).GetAwaiter().GetResult();
             Task.Run(() => Test(vault)).GetAwaiter().GetResult();
             TestMigration(folder);
-            var samples=Task.Run(()=>CheckAvatars(folder)).GetAwaiter().GetResult();
             Check(Conversation.Split("Hello!\nStill here.").SequenceEqual(new[]{"Hello!\nStill here."}),
                 "single line break stays inside the message");
             Check(Conversation.Split(" \r\nA\n\n<NEXT>\n \nB<next/>C\r\rD\n\nE<next>",3).SequenceEqual(
@@ -60,7 +59,7 @@ static partial class Smoke
                 sample.Language = page switch { 1 or 4 or 5 => 1, 2 => 2, _ => 0 };
                 if (page == 3) sample.Groups[0].Smart = false;
                 vault.Save("account",sample);
-                var window = new MainWindow(vault,true,sampleAvatars:samples);
+                var window = new MainWindow(vault,true);
                 window.Preview(page);
                 if (page == 0) { using var icon = File.Create(Path.Combine(folder, "Chatterbox.ico")); window.SaveIcon(icon); }
                 var view = (FrameworkElement)window.Content;
@@ -135,11 +134,6 @@ static partial class Smoke
                 }
                 if (page == 1)
                 {
-                    var option = window.Body.Children.OfType<DockPanel>().SelectMany(x=>x.Children.OfType<CheckBox>()).Single();
-                    Check(option.IsChecked==true,"local avatar checkbox defaults on");
-                    option.IsChecked=false;
-                    option.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
-                    Check(!vault.Load<Account>("account")!.UseLocalAvatars,"local avatar checkbox opt-out persists");
                     Capture(18,595,800);
                     window.Lang.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Capture(19,595,800);

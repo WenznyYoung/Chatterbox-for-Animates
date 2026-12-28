@@ -78,32 +78,6 @@
   <Style TargetType="PasswordBox" BasedOn="{StaticResource Field}">
    <Setter Property="CaretBrush" Value="{DynamicResource Accent}"/>
   </Style>
-  <Style x:Key="AvatarOption" TargetType="CheckBox">
-   <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
-   <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="FontWeight" Value="SemiBold"/>
-   <Setter Property="Template"><Setter.Value>
-    <ControlTemplate TargetType="CheckBox">
-     <DockPanel Background="Transparent">
-      <Border x:Name="Focus" BorderThickness="1" CornerRadius="6" Padding="2" BorderBrush="Transparent" VerticalAlignment="Center">
-       <Border x:Name="Box" Width="17" Height="17" CornerRadius="4" BorderBrush="{DynamicResource Outline}" BorderThickness="1">
-        <Path x:Name="Mark" Data="M1 5L4 8 10 1" Width="12" Height="10" StrokeThickness="2" StrokeLineJoin="Round"
-          Stroke="{DynamicResource Knob}" Visibility="Hidden" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-       </Border>
-      </Border>
-      <ContentPresenter Margin="5,0,0,0" VerticalAlignment="Center"/>
-     </DockPanel>
-     <ControlTemplate.Triggers>
-      <Trigger Property="IsChecked" Value="True">
-       <Setter TargetName="Box" Property="Background" Value="{DynamicResource Accent}"/>
-       <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/>
-       <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
-      </Trigger>
-      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Focus" Property="BorderBrush" Value="{DynamicResource Outline}"/></Trigger>
-      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Focus" Property="BorderBrush" Value="{DynamicResource Text}"/></Trigger>
-     </ControlTemplate.Triggers>
-    </ControlTemplate>
-   </Setter.Value></Setter>
-  </Style>
   <Style TargetType="CheckBox">
    <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Foreground" Value="{DynamicResource Text}"/>
    <Setter Property="Cursor" Value="Hand"/>

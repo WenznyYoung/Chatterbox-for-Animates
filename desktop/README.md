@@ -22,4 +22,4 @@ The branch workflow runs both architectures on native macOS hosts. It uses mock 
 
 To test manually, open the locally built app in Finder. Check browser authorization, Telegram bot creation, binding a private group, sending a message and reopening after a full quit. Real messages can use Animates credits. Use dedicated test bots. Running two copies against the same Telegram bots can interrupt polling.
 
-Closing the window keeps the app running. Use the menu bar icon to reopen it or quit. The preview stores its profile in `~/Library/Application Support/Chatterbox for Animates/preview` and its encryption key in the login keychain. Keep the keychain item if you need to reopen the profile. Local Animates avatar import is currently Windows-only.
+Closing the window keeps the app running. Use the menu bar icon to reopen it or quit. The preview stores its profile in `~/Library/Application Support/Chatterbox for Animates/preview` and its encryption key in the login keychain. Keep the keychain item if you need to reopen the profile.

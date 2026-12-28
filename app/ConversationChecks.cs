@@ -377,7 +377,7 @@ static partial class Smoke
         public int Downloads,Uploads;
         public List<string?> ImageIds=new();
         public string? Pending, Reply;
-        public int Count=3, PhotoChecks, AvatarUploads;
+        public int Count=3;
         public long Polled;
         public HashSet<long> Missing = new();
         public List<string> Prompts=new(),Sent=new();
@@ -404,11 +404,6 @@ static partial class Smoke
                 return new(HttpStatusCode.OK){Content=new ByteArrayContent(new byte[]{255,216,255,1,2,3,4,5,6,7,255,217})};
             }
             long id=long.Parse(uri.Segments[1][3..].Split(':')[0]);
-            if (uri.Segments.Last()=="setMyProfilePhoto" && request.Content is MultipartFormDataContent && ready.Contains(id))
-            {
-                AvatarUploads++;
-                return new(HttpStatusCode.OK){Content=JsonContent.Create(new {ok=true,result=true})};
-            }
             var data=(await request.Content!.ReadFromJsonAsync<JsonNode>(ct))!;
             object result;
             switch(uri.Segments.Last())
@@ -416,7 +411,6 @@ static partial class Smoke
                 case "getFile":
                     if ((string?)data["file_id"]!="large") throw new InvalidDataException();
                     result=new {file_path="photos/file_1.jpg"};break;
-                case "getUserProfilePhotos": PhotoChecks++; result=new {total_count=0,photos=Array.Empty<object>()};break;
                 case "getMe": result=new {id,username=bots[id],can_manage_bots=Enabled,can_join_groups=true,can_read_all_group_messages=ready.Contains(id)};break;
                 case "getWebhookInfo": result=new {url=""};break;
                 case "setMySettings":
