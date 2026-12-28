@@ -82,7 +82,7 @@ public partial class MainWindow
         return path;
     }
 
-    static FrameworkElement WithAvatar(string name, FrameworkElement text, bool owner = false)
+    static FrameworkElement WithInitialBadge(string name, FrameworkElement text, bool owner = false)
     {
         string color = owner ? "#A8E6D5" : name switch {
             "Asami" => "#F8BEC2", "Benny" => "#FFCB92", "Mika" => "#C9C3FA",
@@ -93,10 +93,10 @@ public partial class MainWindow
             : Label(name[..1],15,Ink,true);
         mark.Margin = new Thickness(0);
         mark.HorizontalAlignment = HorizontalAlignment.Center;
-        var avatar = new Border { Width=34, Height=34, CornerRadius=new CornerRadius(17),
+        var badge = new Border { Width=34, Height=34, CornerRadius=new CornerRadius(17),
             Background=ColorOf(color), Child=mark, Margin=new Thickness(0,0,10,0) };
         var line = new DockPanel { VerticalAlignment=VerticalAlignment.Center };
-        line.Children.Add(avatar);
+        line.Children.Add(badge);
         line.Children.Add(text);
         return line;
     }

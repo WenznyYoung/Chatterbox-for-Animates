@@ -10,7 +10,6 @@ public partial class MainWindow : Window
     readonly Vault vault;
     readonly Account account;
     readonly Gateway gateway;
-    readonly LocalAvatars? avatars;
     readonly Companion companion;
     readonly Host host;
     readonly HttpClient http = new(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false }) { Timeout = TimeSpan.FromSeconds(40) };
@@ -28,10 +27,9 @@ public partial class MainWindow : Window
     string T(string en, string zh, string ja) => account.Language switch { 1 => zh, 2 => ja, _ => en };
     bool Ready(string role) => vault.Has(role) && account.Bots.TryGetValue(role, out var bot) && bot.Token.Length > 0;
     void Save() => vault.Save("account", account);
-    internal MainWindow(Vault vault, bool preview = false, bool upgradeLogins = false, LocalAvatars? sampleAvatars = null)
+    internal MainWindow(Vault vault, bool preview = false, bool upgradeLogins = false)
     {
         this.vault = vault;
-        avatars = preview ? sampleAvatars : new LocalAvatars(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
         account = vault.Load<Account>("account") ?? new Account();
         InitializeComponent();
         ApplyTheme();
@@ -213,7 +211,7 @@ public partial class MainWindow : Window
         currentStatus = code;
         var s = code.Split('|');
         var key = s[0];
-        State.SetResourceReference(TextBlock.ForegroundProperty,key is "unsafe" or "error" or "shortlogin" or "photoFailed" ? Gold : Mint);
+        State.SetResourceReference(TextBlock.ForegroundProperty,key is "unsafe" or "error" or "shortlogin" ? Gold : Mint);
         bool reauthorize = key == "error" && s.Length > 1 && s[1].StartsWith("Reauthorize ",StringComparison.Ordinal);
         if (reauthorize) s[1] = s[1]["Reauthorize ".Length..];
         State.Text = (key switch
@@ -224,8 +222,6 @@ public partial class MainWindow : Window
             "shortlogin" => T("Temporary login only. Offline access was not granted.","仅临时授权，未获得自动续期权限","一時認証のみ。自動更新は許可されていません"),
             "login" => T("Authorized","授权成功","認証完了"),
             "creating" => T("Confirm the suggested name in Telegram","请在 Telegram 确认预填的用户名","Telegram で候補名を確定してください"),
-            "photoFailed" => T("Bot ready. Could not set avatar","Bot 已就绪，头像未能设置","Bot の設定が完了しました。画像は未設定です"),
-            "photoAdded" => T("Bot and avatar ready","Bot 和头像已设置","Bot と画像を設定しました"),
             "bot" => T("Companion bot ready","角色 Bot 已就绪","コンパニオンの Bot の準備ができました"),
             "copy" => T("Copy the command below","请复制下方配对指令","下のコマンドをコピーしてください"),
             "bind" => T("Paste the copied command into the private group","配对指令已复制，请在私人群里发送","非公開グループにコピーしたコマンドを送信してください"),
@@ -240,7 +236,7 @@ public partial class MainWindow : Window
             "error" when code.Contains("HTTP 429") => T("Telegram rate limit","Telegram 发送频率受限","Telegram の送信制限"),
             "error" => T("Error","出现问题","エラー"),
             _ => T("Checking…","正在检查…","確認中…")
-        }) + (s.Length > 1 && key is "error" or "auth" or "creating" or "shortlogin" or "login" or "bot" or "photoFailed" or "photoAdded" or "ask"
+        }) + (s.Length > 1 && key is "error" or "auth" or "creating" or "shortlogin" or "login" or "bot" or "ask"
             ? "  ·  " + s[1] : "");
     }
 
