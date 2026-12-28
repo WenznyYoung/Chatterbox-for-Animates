@@ -45,7 +45,7 @@ sealed class Gateway(Account account, HttpClient http, Action save)
     }
 
     // Match only a locally initiated creation. Preserve other pending Companion events before acknowledging.
-    public async Task<PhotoResult> Create(string name, Action<Uri> open, CancellationToken ct, LocalAvatars? avatars = null)
+    public async Task Create(string name, Action<Uri> open, CancellationToken ct)
     {
         if (account.Bots.ContainsKey(name)) throw new ProbeError("Already connected");
         var manager = account.Manager!;
@@ -82,8 +82,6 @@ sealed class Gateway(Account account, HttpClient http, Action save)
         }
         if (offset > 0) await Call(manager, "getUpdates", new { offset, timeout = 0, limit = 1, allowed_updates = new[]{"managed_bot"} }, ct);
         await Configure(name, ct);
-        // Optional upload is confined to creation, never startup, token checks or reconnects.
-        return avatars == null ? PhotoResult.Skipped : await avatars.Fill(account,name,http,ct);
     }
 
     public async Task Configure(string name, CancellationToken ct)

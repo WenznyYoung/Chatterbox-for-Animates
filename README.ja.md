@@ -4,7 +4,7 @@
 
 Telegram の非公開グループで、お気に入りの Animates コンパニオンと一緒に話せます。全員に順番に答えてもらったり、`@Asami` と入力して Asami だけに答えてもらったりできます。会話のきっかけはいつもあなたのメッセージです。
 
-[**v1.0.4 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.4/Chatterbox-v1.0.4-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
+[**v1.0.5 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.5/Chatterbox-v1.0.5-win-x64.zip) · 無料のオープンソースツールです。コミュニティが独自に開発したもので、Animates 公式のアドオンではなく、公式の推奨も受けていません。
 
 [**macOS ベータ 5**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5) · [**Apple Silicon · M シリーズ**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-x64.zip)
 
@@ -14,9 +14,9 @@ Telegram の非公開グループで、お気に入りの Animates コンパニ�
 1. ** → この Mac について** で、チップが Apple M シリーズなら **Apple Silicon**、プロセッサが Intel なら **Intel** を選びます。
 2. Finder で ZIP をダブルクリックします。**Chatterbox.app** を「アプリケーション」に移動し、そこから開きます。
 3. このベータ版はアドホック署名のみで、Apple の公証を受けていません。開発元を確認できないと表示されたら、入手先と [SHA-256 チェックサム](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5) を確認してください。信頼できる場合に限り「システム設定」→「プライバシーとセキュリティ」→「このまま開く」で承認します。破損やマルウェアの警告が出たら起動を中止してください。[Apple の案内](https://support.apple.com/en-us/102445)
-4. 以下の手順でグループを作成します。画像は Windows 版です。Mac ではメニューバーのアイコンから再表示と終了ができます。テスト専用の Bot を使い、同じ Bot を複数の端末で同時に動かさないでください。ローカル画像の読み込みは Windows 版のみです。
+4. 以下の手順でグループを作成します。画像は Windows 版です。Mac ではメニューバーのアイコンから再表示と終了ができます。テスト専用の Bot を使い、同じ Bot を複数の端末で同時に動かさないでください。
 
-起動できなかった場合も、チップ名、macOS のバージョン、どの操作で止まったかをお知らせください。[Mac 版のソースとビルド手順](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.5/desktop/README.md)
+起動できなかった場合も、チップ名、macOS のバージョン、どの操作で止まったかをお知らせください。[Mac 版のソースとビルド手順](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/macos-preview/desktop/README.md)
 
 </details>
 
@@ -42,7 +42,7 @@ Benny を `Ben` と呼ぶには、受信を停止して「Bot と認証 → Benn
 
 **Windows 版のグループを引き継ぐ場合**は、先に PC で受信を一時停止します。同じ Windows ユーザーで [Export-Rooms.ps1](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.2.0-android-alpha.2/android/Export-Rooms.ps1) を PowerShell 7 から実行し、`Chatterbox-rooms.json` だけを安全に端末に転送します。初期画面の「PC からグループを読み込む」を選び、元の管理 Bot のトークンを入力してコンパニオンを再認証します。ファイルにトークンは含まれませんが、他人には共有しないでください。
 
-[Android 版のソースコード](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/v1.2.0-android-alpha.2/android)
+[Android 版のソースコード](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/android-preview/android)
 
 </details>
 
@@ -54,9 +54,9 @@ Telegram アカウントと Animates の利用権限、クレジットが必要�
 
 ## はじめてのグループチャット（Windows・macOS）
 
-**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.4) から `Chatterbox-v1.0.4-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
+**Windows** · [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.5) から `Chatterbox-v1.0.5-win-x64.zip` をダウンロードし、すべて展開して **Chatterbox.exe** を起動します。右上で言語とテーマを切り替えられます。画像はサンプルアカウントを使用しています。
 
-**Windows 1.0.4・macOS ベータ 5・Android アルファ 2 の新機能** · デスクトップでは「コンパニオン → ニックネーム → ＋ 追加」で Benny に `Ben` を登録してみましょう。「スマート発言順」（Mac と Android では「スマート順」）がオンなら、`Hey Ben, what do you think?` と送ると Benny が最初に返信し、ほかのメンバーも続きます。Benny だけに答えてほしいときは `@Benny` を使います。バージョンは画面上部に表示されます。
+**スマート発言順とニックネーム** · デスクトップでは「コンパニオン → ニックネーム → ＋ 追加」で Benny に `Ben` を登録してみましょう。「スマート発言順」（Mac と Android では「スマート順」）がオンなら、`Hey Ben, what do you think?` と送ると Benny が最初に返信し、ほかのメンバーも続きます。Benny だけに答えてほしいときは `@Benny` を使います。バージョンは画面上部に表示されます。
 
 > **グループの設定は初期設定のままで使うことを強くおすすめします。** まずはスマート履歴と標準プロンプトで試し、必要なときだけ変更してください。普段は短いメッセージを 1〜3 通ほど、話題によっては長めに返すように設定されています。
 
@@ -70,7 +70,7 @@ Telegram で [@BotFather](https://t.me/BotFather) に `/newbot` を送ります�
 
 > **まずはコンパニオン 2 人から。グループは少人数がおすすめです。** コンパニオンは一人ひとりに返事をしようとすることが多いため、人数が増えるほど、ひとつの話題でもやり取りがとても長くなります。後から追加することもできます。
 
-一人ずつ「認証」を押し、ブラウザーで許可します。「Bot 作成」が有効になったら押して、毎回同じ Telegram アカウントで候補のユーザー名を確定します。「ローカルの Animates 画像を使う」が表示されたら、画像を Telegram に送信する許可がない場合は作成前にチェックを外してください。
+一人ずつ「認証」を押し、ブラウザーで許可します。「Bot 作成」が有効になったら押して、毎回同じ Telegram アカウントで候補のユーザー名を確定します。
 
 <img src="docs/guide/companions-ja.png" width="700" alt="Benny のニックネーム欄に元の名前、Ben、追加ボタンが表示された例">
 
@@ -158,13 +158,6 @@ PC では「返信設定」、Android では「グループ設定」でコンパ
 グループ名、固定の識別名、あなたの表示名、コンパニオン一覧、発言者を毎回伝えます。スマート履歴では前回の最後の返信も含め、まだ受け取っていない最近の発言を補います。手動では 0〜200 件を指定でき、0 なら履歴を省略します。メモリ上の履歴は直近 200 件までで、文字数にも制限があります。PC では一時停止中も履歴は残ります。Android で「受信を停止」を押すと全グループの一時履歴が消えます。履歴を残すには「今回の返信を停止」を使います。終了、登録解除、履歴クリアで消去します。オフライン時の発言は処理しません。Animates 側の記憶は他のグループ、個別チャット、通話にも及ぶ可能性があります。
 
 **履歴を切り替える前に。** 手動で 0 件にするとそのリクエストでは履歴を送りません。あなたの発言はメモリに残り、履歴を再び有効にするとほかのコンパニオンに送られる場合があります。残したくない場合は、PC では「メンバー編集 → 履歴をクリア」、Android では「一時履歴を消去」を選びます。Telegram 上の履歴や Animates 側の記憶は消えません。
-
-</details>
-
-<details>
-<summary>Bot の画像はどこから取得しますか？</summary>
-
-Windows 版 Animates と `%LOCALAPPDATA%\AnimateApp\current\WebUI\assets\icons` の対応画像を検出すると、「コンパニオン」に「ローカルの Animates 画像を使う」が表示されます。初期設定はオンで、選択は保存されます。新規 Bot に画像がないことを確認した場合のみ、対応する PNG をメモリ上で JPEG に変換し、Telegram にアップロードします。既存の Bot は変更しません。「フォルダーを開く」はローカルの保存先を表示するだけです。公式画像は同梱していません。[Animates の利用規約](https://animates.ai/terms) に従って画像を共有する権利がある場合にのみご利用ください。
 
 </details>
 

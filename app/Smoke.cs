@@ -28,7 +28,6 @@ static partial class Smoke
             Task.Run(() => Test(vault)).GetAwaiter().GetResult();
             TestMigration(folder);
             CheckSmartOrder(vault);
-            var samples=Task.Run(()=>CheckAvatars(folder)).GetAwaiter().GetResult();
             Check(Conversation.Split("Hello!\nStill here.").SequenceEqual(new[]{"Hello!\nStill here."}),
                 "single line break stays inside the message");
             Check(Conversation.Split(" \r\nA\n\n<NEXT>\n \nB<next/>C\r\rD\n\nE<next>",3).SequenceEqual(
@@ -61,7 +60,7 @@ static partial class Smoke
                 sample.Language = page switch { 1 or 4 or 5 => 1, 2 => 2, _ => 0 };
                 if (page == 3) sample.Groups[0].Smart = false;
                 vault.Save("account",sample);
-                var window = new MainWindow(vault,true,sampleAvatars:samples);
+                var window = new MainWindow(vault,true);
                 window.Preview(page);
                 if (page == 0) { using var icon = File.Create(Path.Combine(folder, "Chatterbox.ico")); window.SaveIcon(icon); }
                 var view = (FrameworkElement)window.Content;
@@ -136,11 +135,6 @@ static partial class Smoke
                 }
                 if (page == 1)
                 {
-                    var option = window.Body.Children.OfType<DockPanel>().SelectMany(x=>x.Children.OfType<CheckBox>()).Single();
-                    Check(option.IsChecked==true,"local avatar checkbox defaults on");
-                    option.IsChecked=false;
-                    option.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
-                    Check(!vault.Load<Account>("account")!.UseLocalAvatars,"local avatar checkbox opt-out persists");
                     Capture(18,595,800);
                     CheckNicknames(window,vault,()=>Capture(20,595,1040));
                     window.Lang.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -527,7 +521,7 @@ static partial class Smoke
         public int Downloads,Uploads;
         public List<string?> ImageIds=new();
         public string? Pending, Reply;
-        public int Count=3, PhotoChecks, AvatarUploads;
+        public int Count=3;
         public long Polled;
         public HashSet<long> Missing = new();
         public List<string> Prompts=new(),Sent=new();
@@ -554,11 +548,6 @@ static partial class Smoke
                 return new(HttpStatusCode.OK){Content=new ByteArrayContent(new byte[]{255,216,255,1,2,3,4,5,6,7,255,217})};
             }
             long id=long.Parse(uri.Segments[1][3..].Split(':')[0]);
-            if (uri.Segments.Last()=="setMyProfilePhoto" && request.Content is MultipartFormDataContent && ready.Contains(id))
-            {
-                AvatarUploads++;
-                return new(HttpStatusCode.OK){Content=JsonContent.Create(new {ok=true,result=true})};
-            }
             var data=(await request.Content!.ReadFromJsonAsync<JsonNode>(ct))!;
             object result;
             switch(uri.Segments.Last())
@@ -566,7 +555,6 @@ static partial class Smoke
                 case "getFile":
                     if ((string?)data["file_id"]!="large") throw new InvalidDataException();
                     result=new {file_path="photos/file_1.jpg"};break;
-                case "getUserProfilePhotos": PhotoChecks++; result=new {total_count=0,photos=Array.Empty<object>()};break;
                 case "getMe": result=new {id,username=bots[id],can_manage_bots=Enabled,can_join_groups=true,can_read_all_group_messages=ready.Contains(id)};break;
                 case "getWebhookInfo": result=new {url=""};break;
                 case "setMySettings":

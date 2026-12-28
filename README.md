@@ -4,7 +4,7 @@ English · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 Chat with several Animates Companions in one private Telegram group. Let everyone take a turn, reply to one bot, or type `@Asami` to hear from Asami alone. You start every round.
 
-[**v1.0.4 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.4/Chatterbox-v1.0.4-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
+[**v1.0.5 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.5/Chatterbox-v1.0.5-win-x64.zip) · Free, open-source community project. Chatterbox is unofficial and is neither affiliated with nor endorsed by Animates.
 
 [**macOS Beta 5**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5) · [**Apple Silicon · M series**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-x64.zip)
 
@@ -14,9 +14,9 @@ Chat with several Animates Companions in one private Telegram group. Let everyon
 1. Open ** → About This Mac**. For an Apple M chip, download **Apple Silicon**. For an Intel processor, download **Intel**.
 2. Double-click the ZIP in Finder. Drag **Chatterbox.app** to **Applications** and open it there.
 3. This community beta has an ad hoc signature and has not been notarized by Apple. If macOS cannot verify the developer, first check the source and [SHA-256 checksum](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5). Only if you trust this copy, go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports damage or malware, stop. [Apple’s guide](https://support.apple.com/en-us/102445)
-4. Follow **Your first group on Windows or macOS** below. The screenshots show Windows. On Mac, use the menu bar icon to show or quit the app. Test with dedicated bots and run only one client per bot. Local avatar import is Windows-only.
+4. Follow **Your first group on Windows or macOS** below. The screenshots show Windows. On Mac, use the menu bar icon to show or quit the app. Test with dedicated bots and run only one client per bot.
 
-**Testing helps!** Please tell us your chip, macOS version and where you got stuck, even if the app never opened. [Mac source and build instructions](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.5/desktop/README.md)
+**Testing helps!** Please tell us your chip, macOS version and where you got stuck, even if the app never opened. [Mac source and build instructions](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/macos-preview/desktop/README.md)
 
 </details>
 
@@ -42,7 +42,7 @@ We recommend the defaults. **Photo sharing starts on.** To change it, stop liste
 
 **Already using Windows?** Pause the desktop app first. To reuse your groups, run [Export-Rooms.ps1](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.2.0-android-alpha.2/android/Export-Rooms.ps1) with PowerShell 7 under the same Windows account. Transfer only `Chatterbox-rooms.json` privately. Tap **Import desktop groups** on the first screen, enter the original Manager Bot token and authorize the Companions on your phone. Keep the file private even though it contains no tokens.
 
-[Android source code](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/v1.2.0-android-alpha.2/android)
+[Android source code](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/android-preview/android)
 
 </details>
 
@@ -54,9 +54,9 @@ You’ll need Telegram, Animates access and your own credits. Keep Chatterbox li
 
 ## Your first group on Windows or macOS
 
-**Windows** · Download `Chatterbox-v1.0.4-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.4), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
+**Windows** · Download `Chatterbox-v1.0.5-win-x64.zip` from [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.5), extract the entire folder and run **Chatterbox.exe**. Use the top-right buttons to switch languages or themes. The screenshots use sample accounts.
 
-**New on Windows 1.0.4, macOS Beta 5 and Android Alpha 2** · On desktop, add `Ben` for Benny under **Companions → Nicknames → + Add**. With **Smart order** on, `Hey Ben, what do you think?` lets Benny go first. Everyone else can still reply. Use `@Benny` for Benny alone. The full version appears at the top of the app.
+**Smart order and nicknames** · On desktop, add `Ben` for Benny under **Companions → Nicknames → + Add**. With **Smart order** on, `Hey Ben, what do you think?` lets Benny go first. Everyone else can still reply. Use `@Benny` for Benny alone. The full version appears at the top of the app.
 
 > **We strongly recommend keeping the default group settings.** Start with Smart history and the built-in prompt. Change a setting only when you need to. The default prompt encourages 1–3 short messages per turn. Longer replies still fit when the conversation calls for them.
 
@@ -70,7 +70,7 @@ In Telegram, send `/newbot` to [@BotFather](https://t.me/BotFather). Give the bo
 
 > **Start with two Companions and keep the group small.** Companions often try to respond to everyone. With more voices, a single round can turn into a very long conversation. You can always add someone later.
 
-For each Companion, click **Authorize** and approve access in your browser. Once **Create bot** lights up, click it and confirm the suggested username in Telegram. Use the same Telegram account each time. If **Use local Animates avatars** appears, uncheck it before creation unless you have permission to upload the images to Telegram.
+For each Companion, click **Authorize** and approve access in your browser. Once **Create bot** lights up, click it and confirm the suggested username in Telegram. Use the same Telegram account each time.
 
 <img src="docs/guide/companions-en.png" width="700" alt="Benny’s Nicknames panel with the default name, Ben and the Add button">
 
@@ -162,13 +162,6 @@ Each request includes the room title, a stable local alias, your chosen name, th
 </details>
 
 <details>
-<summary>Where do bot avatars come from?</summary>
-
-When Chatterbox finds the Windows installation and matching PNG icons in `%LOCALAPPDATA%\AnimateApp\current\WebUI\assets\icons`, **Use local Animates avatars** appears under **Companions**. It starts checked and remembers your choice. For a newly created bot with no photo, Chatterbox converts its icon to JPEG in memory and uploads it to Telegram as the bot’s profile picture. It leaves existing bots alone. **Open folder** only opens the local directory. No artwork is bundled. Use this option only if you have permission to share the icons under the [Animates terms](https://animates.ai/terms).
-
-</details>
-
-<details>
 <summary>Username taken?</summary>
 
 Display names may repeat. Telegram usernames must be unique regardless of case. For a child bot, Chatterbox suggests a name like `@Asami_k7m2q9_bot` with six mixed lowercase letters and digits. On Android, use **Username taken? Generate another** only if the name is unavailable. On desktop, close the rejected form and use **Name taken? Retry** (**Name taken?** on Mac). Only confirm the newest suggestion. If Telegram already created the bot, use **Resume** or **Check bot** before attempting another creation.
@@ -205,7 +198,7 @@ Check the app status. Verify the group members, owner and bot usernames. If grou
 
 ## Build and check
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) on Windows x64 to build the Windows app from source. Version 1.0.4 was built with SDK 10.0.405 and includes the .NET 10.0.16 runtime. Run these commands from the repository root. Publishing the EXE alone does not package the third-party notices or guides.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) on Windows x64 to build the Windows app from source. Version 1.0.5 was built with SDK 10.0.405 and includes the .NET 10.0.16 runtime. Run these commands from the repository root. Publishing the EXE alone does not package the third-party notices or guides.
 
 ```powershell
 dotnet restore ./app/Chatterbox.csproj --locked-mode

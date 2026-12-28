@@ -38,7 +38,6 @@ public partial class MainWindow
             T("Authorize each Companion, then confirm their bot in Telegram. Use the same Telegram account each time. Keep the suggested username.",
             "逐个授权要加入的角色，再用同一个 Telegram 账号确认创建各自的 Bot。请保留预填的用户名。",
             "参加させるコンパニオンごとに認証し、同じ Telegram アカウントで Bot 作成を確定します。ユーザー名は変更しないでください。"));
-        if (avatars is { Available:true }) AvatarOptions(avatars);
         var pending = PendingLogins();
         if (pending.Length > 0)
             Add(Item(Label(T("Approve offline access once for automatic renewal.",
@@ -57,25 +56,19 @@ public partial class MainWindow
             var create = Btn(bot != null ? T("Check bot","检查 Bot","Bot 確認") : account.Pending.ContainsKey(name) ? T("Resume","继续创建","再開") : T("Create bot","创建 Bot","Bot 作成"),
                 () => Run(async ct =>
                 {
-                    var photo = PhotoResult.Skipped;
                     if (bot == null)
                     {
                         Report("creating|"+name);
-                        photo = await gateway.Create(name, uri =>
+                        await gateway.Create(name, uri =>
                         {
                             creatingBot = name;
                             DrawRunningActions();
                             Program.Open(uri);
-                        },ct,avatars);
+                        },ct);
                     }
                     else await gateway.Configure(name,ct);
                     if (!selected.Contains(name)) selected.Add(name);
-                    Report((photo switch
-                    {
-                        PhotoResult.Uploaded => "photoAdded|",
-                        PhotoResult.Failed => "photoFailed|",
-                        _ => "bot|"
-                    })+name);
+                    Report("bot|"+name);
                 }));
             if (signed && !Ready(name)) Tint(create);
             create.IsEnabled = signed;
@@ -86,33 +79,6 @@ public partial class MainWindow
         next.IsEnabled = account.Bots.Keys.Any(Ready);
         if (running == null) Actions.Children.Add(next);
         Add(Label(T("Use dedicated bots only. They will receive group messages.","只使用专用角色 Bot，它们将接收群消息。","グループの発言を受信する専用 Bot です。"),13),14);
-    }
-
-    void AvatarOptions(LocalAvatars source)
-    {
-        var option = new CheckBox
-        {
-            Content=T("Use local Animates avatars","使用本地 Animates 头像","ローカルの Animates 画像を使う"),
-            Style=(Style)Resources["AvatarOption"], IsChecked=account.UseLocalAvatars
-        };
-        var open = Btn(T("Open folder","打开头像目录","フォルダーを開く"),() =>
-        {
-            if (!Directory.Exists(source.Folder)) throw new ProbeError(T("Folder not found","找不到头像目录","フォルダーが見つかりません"));
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(source.Folder) { UseShellExecute=true });
-        });
-        open.ToolTip = source.Folder;
-        open.FontSize=12;
-        open.Padding=new Thickness(10,6,10,6);
-        option.Click += (_,_) =>
-        {
-            account.UseLocalAvatars = option.IsChecked==true;
-            Save();
-        };
-        Add(Item(option,open),14);
-        Add(Label(T("When enabled, new bots use local icons uploaded to Telegram. Existing photos stay unchanged.",
-            "勾选后，创建角色 Bot 时会把本地头像上传到 Telegram。已有头像不会被覆盖。",
-            "有効にすると Bot 作成時に画像を Telegram に送信します。設定済みの画像は変わりません。"),12),4);
-        Divider(12);
     }
 
     void GroupsPage()
@@ -160,7 +126,7 @@ public partial class MainWindow
         {
             var captionText = muted ? name + T(" · silent"," · 不发言"," · 休止") : name;
             var label = Label(captionText,14,owner ? Mint : muted ? Muted : TextColor,true);
-            var entry = WithAvatar(name,label,owner);
+            var entry = WithInitialBadge(name,label,owner);
             entry.Margin = new Thickness(0,0,24,10);
             members.Children.Add(entry);
             return label;

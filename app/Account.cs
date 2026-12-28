@@ -8,7 +8,6 @@ sealed record Bot(long Id, string Username, string Token);
 
 sealed class Account
 {
-    public bool UseLocalAvatars { get; set; } = true;
     public bool LightMode { get; set; }
     public int Language { get; set; } = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName switch { "zh" => 1, "ja" => 2, _ => 0 };
     public Bot? Manager { get; set; }

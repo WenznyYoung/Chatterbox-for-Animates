@@ -4,7 +4,7 @@
 
 把喜欢的 Animates 角色放进同一个 Telegram 私人群。发一句话让大家轮流接话，也可以回复某个 Bot 或输入 `@Asami`，只让 Asami 回答。每轮对话都由你发起。
 
-[**v1.0.4 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.4/Chatterbox-v1.0.4-win-x64.zip) · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
+[**v1.0.5 · Windows x64**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.0.5/Chatterbox-v1.0.5-win-x64.zip) · 免费开源的社区工具，由社区独立开发，非 Animates 官方插件，也未获官方背书。
 
 [**macOS 测试版 5**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5) · [**Apple Silicon · M 系列**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-arm64.zip) · [**Intel**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/download/v1.1.0-macos-beta.5/Chatterbox-v1.1.0-macos-beta.5-osx-x64.zip)
 
@@ -14,9 +14,9 @@
 1. 打开「 → 关于本机」。芯片为 Apple M 系列就选 **Apple Silicon**，处理器为 Intel 就选 **Intel**。
 2. 在「访达」中双击 ZIP 解压，把 **Chatterbox.app** 拖到「应用程序」，从那里打开。
 3. 这个社区测试版使用临时签名，尚未经过 Apple 公证。若系统提示无法验证开发者，请先核对来源和 [SHA-256 校验值](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.1.0-macos-beta.5)。仅在确认可信后，进入「系统设置 → 隐私与安全性 → 仍要打开」并确认。若系统提示文件损坏或发现恶意软件，请停止安装。[Apple 指南](https://support.apple.com/en-us/102445)
-4. 按下方「第一次群聊」继续。截图来自 Windows 版。Mac 版通过菜单栏图标重新显示或退出。建议使用专门的测试 Bot，同一个 Bot 只运行一个客户端。本地头像导入仅限 Windows。
+4. 按下方「第一次群聊」继续。截图来自 Windows 版。Mac 版通过菜单栏图标重新显示或退出。建议使用专门的测试 Bot，同一个 Bot 只运行一个客户端。
 
-即使没能启动，也欢迎反馈芯片型号、macOS 版本和卡在哪一步。[Mac 源码与构建说明](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.1.0-macos-beta.5/desktop/README.md)
+即使没能启动，也欢迎反馈芯片型号、macOS 版本和卡在哪一步。[Mac 源码与构建说明](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/macos-preview/desktop/README.md)
 
 </details>
 
@@ -42,7 +42,7 @@
 
 **想复用 Windows 上的群？** 先暂停电脑端监听，用同一个 Windows 账号在 PowerShell 7 运行 [Export-Rooms.ps1](https://github.com/WenznyYoung/Chatterbox-for-Animates/blob/v1.2.0-android-alpha.2/android/Export-Rooms.ps1)，只把生成的 `Chatterbox-rooms.json` 私下传到手机。首次配置页点「导入桌面端群聊」，填入原管理 Bot 的 Token，再逐位授权即可。文件不含 Token，但包含群和账号标识，请勿公开分享。
 
-[Android 版源码](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/v1.2.0-android-alpha.2/android)
+[Android 版源码](https://github.com/WenznyYoung/Chatterbox-for-Animates/tree/android-preview/android)
 
 </details>
 
@@ -54,9 +54,9 @@
 
 ## 第一次群聊（Windows 和 macOS）
 
-**Windows** · 在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.4) 下载 `Chatterbox-v1.0.4-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
+**Windows** · 在 [**Releases → Assets**](https://github.com/WenznyYoung/Chatterbox-for-Animates/releases/tag/v1.0.5) 下载 `Chatterbox-v1.0.5-win-x64.zip`，完整解压后打开 **Chatterbox.exe**。右上角可以切换语言和日夜模式。下图均使用模拟账号。
 
-**Windows 1.0.4、macOS 测试版 5 和 Android Alpha 2 新增** · 在桌面端的「角色 → 昵称 → + 添加」给 Benny 加上 `Ben`。开启「智能发言顺序」（Mac 和 Android 上叫「智能顺序」）后，发 `Hey Ben, what do you think?` 会让 Benny 先说，其他角色仍可接话。只想让他回复就用 `@Benny`。完整版本号显示在应用顶部。
+**智能发言顺序和昵称** · 在桌面端的「角色 → 昵称 → + 添加」给 Benny 加上 `Ben`。开启「智能发言顺序」（Mac 和 Android 上叫「智能顺序」）后，发 `Hey Ben, what do you think?` 会让 Benny 先说，其他角色仍可接话。只想让他回复就用 `@Benny`。完整版本号显示在应用顶部。
 
 > **强烈推荐群聊保留默认配置，只在需要时调整。** 先试试智能历史和默认提示词。默认提示词鼓励角色用 1～3 条短消息接话，遇到值得展开的话题也可以多说几句。
 
@@ -70,7 +70,7 @@
 
 > **建议先选两位，尽量别把太多角色放进同一个群。** 角色常常想给每个人都回上一句。群里人一多，你只问一句，大家轮流接话就可能聊上很长一轮。想邀请新角色，随时可以再加。
 
-逐个点「授权」，在浏览器批准后，「创建 Bot」就会亮起。点击后，始终使用同一个 Telegram 账号确认预填的用户名。如果出现「使用本地 Animates 头像」，请先确认有权把图片上传到 Telegram，否则在创建前取消勾选。
+逐个点「授权」，在浏览器批准后，「创建 Bot」就会亮起。点击后，始终使用同一个 Telegram 账号确认预填的用户名。
 
 <img src="docs/guide/companions-zh.png" width="700" alt="Benny 的昵称栏，显示原名、昵称 Ben 和添加按钮">
 
@@ -158,13 +158,6 @@ Android 端在「其他群聊」切群，停止监听后可编辑「群聊设置
 每次都带上群名、固定群标识、你的称呼、角色名单和当前发言者。Smart 补发该角色没收到的最近消息，包括上一轮最后的回复。手动模式可设 0–200，0 不带历史段落。历史仅在内存保留最近 200 条，还受提示词长度限制。电脑端暂停后仍保留上下文。Android 端点「停止监听」会清空所有群的临时历史，若只想打断回复并保留上下文，请点「停止当前群的本轮回复」。退出程序、解绑或点「清空上下文」后清除，不补发离线消息。Animates 的服务端记忆可能跨群、私聊或通话。
 
 **切换历史模式前请注意。** 手动设为 0 条时，当次请求不附带历史。你的发言仍可能保存在内存里，重新开启历史后可能发给其他角色。若不想保留，电脑端请先点「编辑成员 → 清空上下文」，Android 端点「清空临时上下文」。此操作不清除 Telegram 记录或 Animates 的服务端记忆。
-
-</details>
-
-<details>
-<summary>Bot 头像从哪里来？</summary>
-
-检测到 Windows 版 Animates 和 `%LOCALAPPDATA%\AnimateApp\current\WebUI\assets\icons` 中的对应 PNG 后，「角色」页会显示「使用本地 Animates 头像」，默认勾选并记住选择。仅在创建新 Bot 且确认没有头像时，程序才会将对应图片在内存中转成 JPEG 并上传到 Telegram 作为 Bot 头像。已有 Bot 保持原样。「打开头像目录」只打开本地文件夹。安装包不含官方图片。请在有权按 [Animates 条款](https://animates.ai/terms) 分享图片时使用此选项。
 
 </details>
 

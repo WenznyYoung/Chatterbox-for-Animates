@@ -31,7 +31,7 @@ public partial class MainWindow
         toggle.Background = Brushes.Transparent;
         toggle.Padding = new Thickness(6,7,6,7);
         Describe(toggle,role+" · "+title);
-        Add(Item(WithAvatar(role,info),toggle,auth,create),11);
+        Add(Item(WithInitialBadge(role,info),toggle,auth,create),11);
         Body.Children.Add(editor);
         editor.Margin = new Thickness(44,6,0,4);
         var tags = new WrapPanel();
